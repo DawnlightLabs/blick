@@ -1,0 +1,580 @@
+{
+  "dataset": "Kinetics-GEBD validation (kfkas/streaming-gebd-causal)",
+  "n_clips": 51,
+  "total_frames": 13499,
+  "total_primary_gt_boundaries": 265,
+  "summary": [
+    {
+      "dataset": "Kinetics-GEBD Val (N=51)",
+      "method_key": "blick_045",
+      "method": "Blick v1.0.1 INT8 (0.45)",
+      "n_clips": 51,
+      "n_pred": 328,
+      "prec_rel005": 0.482,
+      "rec_rel005": 0.629,
+      "f1_rel005": 0.546,
+      "prec_05s": 0.399,
+      "rec_05s": 0.494,
+      "f1_05s": 0.442,
+      "med_latency_ms": 139.8,
+      "cpu_ms_per_frame": 0.91
+    },
+    {
+      "dataset": "Kinetics-GEBD Val (N=51)",
+      "method_key": "blick_035",
+      "method": "Blick v1.0.1 INT8 (0.35)",
+      "n_clips": 51,
+      "n_pred": 475,
+      "prec_rel005": 0.415,
+      "rec_rel005": 0.716,
+      "f1_rel005": 0.525,
+      "prec_05s": 0.345,
+      "rec_05s": 0.619,
+      "f1_05s": 0.443,
+      "med_latency_ms": 120.2,
+      "cpu_ms_per_frame": 0.91
+    },
+    {
+      "dataset": "Kinetics-GEBD Val (N=51)",
+      "method_key": "1_fps",
+      "method": "1 FPS Baseline",
+      "n_clips": 51,
+      "n_pred": 496,
+      "prec_rel005": 0.583,
+      "rec_rel005": 0.944,
+      "f1_rel005": 0.721,
+      "prec_05s": 0.496,
+      "rec_05s": 0.928,
+      "f1_05s": 0.647,
+      "med_latency_ms": 247.9,
+      "cpu_ms_per_frame": null
+    },
+    {
+      "dataset": "Kinetics-GEBD Val (N=51)",
+      "method_key": "rgb_diff",
+      "method": "OpenCV RGB-Diff",
+      "n_clips": 51,
+      "n_pred": 820,
+      "prec_rel005": 0.373,
+      "rec_rel005": 0.956,
+      "f1_rel005": 0.537,
+      "prec_05s": 0.306,
+      "rec_05s": 0.947,
+      "f1_05s": 0.463,
+      "med_latency_ms": 110.7,
+      "cpu_ms_per_frame": 2.8
+    }
+  ],
+  "per_clip": [
+    {
+      "video_id": "DYqY60po2ts",
+      "category": "playing_cards",
+      "dur_s": 9.97,
+      "n_gt_prim": 9,
+      "f1_05_blick_045": 0.0,
+      "f1_05_blick_035": 0.308,
+      "f1_05_1_fps": 0.842,
+      "f1_05_rgb_diff": 0.667
+    },
+    {
+      "video_id": "_cHyoOCs8iQ",
+      "category": "folding_napkins",
+      "dur_s": 9.97,
+      "n_gt_prim": 3,
+      "f1_05_blick_045": 0.25,
+      "f1_05_blick_035": 0.364,
+      "f1_05_1_fps": 0.462,
+      "f1_05_rgb_diff": 0.375
+    },
+    {
+      "video_id": "gSMM1fjD_xE",
+      "category": "passing_American_football_(in_game)",
+      "dur_s": 9.94,
+      "n_gt_prim": 3,
+      "f1_05_blick_045": 0.316,
+      "f1_05_blick_035": 0.286,
+      "f1_05_1_fps": 0.462,
+      "f1_05_rgb_diff": 0.261
+    },
+    {
+      "video_id": "rQmC7xWIiDo",
+      "category": "catching_fish",
+      "dur_s": 7.63,
+      "n_gt_prim": 6,
+      "f1_05_blick_045": 0.625,
+      "f1_05_blick_035": 0.632,
+      "f1_05_1_fps": 0.75,
+      "f1_05_rgb_diff": 0.571
+    },
+    {
+      "video_id": "fDlYSPVro0Q",
+      "category": "texting",
+      "dur_s": 9.93,
+      "n_gt_prim": 8,
+      "f1_05_blick_045": 0.889,
+      "f1_05_blick_035": 0.727,
+      "f1_05_1_fps": 0.778,
+      "f1_05_rgb_diff": 0.64
+    },
+    {
+      "video_id": "nnYTXXx4wrU",
+      "category": "skateboarding",
+      "dur_s": 9.96,
+      "n_gt_prim": 7,
+      "f1_05_blick_045": 0.706,
+      "f1_05_blick_035": 0.538,
+      "f1_05_1_fps": 0.824,
+      "f1_05_rgb_diff": 0.5
+    },
+    {
+      "video_id": "kAVmg9Wmtok",
+      "category": "cooking_egg",
+      "dur_s": 9.96,
+      "n_gt_prim": 5,
+      "f1_05_blick_045": 0.333,
+      "f1_05_blick_035": 0.333,
+      "f1_05_1_fps": 0.667,
+      "f1_05_rgb_diff": 0.435
+    },
+    {
+      "video_id": "YxZtr9Kon68",
+      "category": "frying_vegetables",
+      "dur_s": 9.96,
+      "n_gt_prim": 4,
+      "f1_05_blick_045": 0.75,
+      "f1_05_blick_035": 0.667,
+      "f1_05_1_fps": 0.571,
+      "f1_05_rgb_diff": 0.3
+    },
+    {
+      "video_id": "RL16kQZcfTw",
+      "category": "riding_mechanical_bull",
+      "dur_s": 9.97,
+      "n_gt_prim": 4,
+      "f1_05_blick_045": 0.4,
+      "f1_05_blick_035": 0.4,
+      "f1_05_1_fps": 0.571,
+      "f1_05_rgb_diff": 0.364
+    },
+    {
+      "video_id": "5if6_kbe2aA",
+      "category": "using_computer",
+      "dur_s": 9.98,
+      "n_gt_prim": 4,
+      "f1_05_blick_045": 0.286,
+      "f1_05_blick_035": 0.5,
+      "f1_05_1_fps": 0.571,
+      "f1_05_rgb_diff": 0.421
+    },
+    {
+      "video_id": "6-nb9jJi_Vo",
+      "category": "breakdancing",
+      "dur_s": 9.96,
+      "n_gt_prim": 9,
+      "f1_05_blick_045": 0.2,
+      "f1_05_blick_035": 0.2,
+      "f1_05_1_fps": 0.737,
+      "f1_05_rgb_diff": 0.692
+    },
+    {
+      "video_id": "4gGPVcFzI-M",
+      "category": "sniffing",
+      "dur_s": 9.93,
+      "n_gt_prim": 6,
+      "f1_05_blick_045": 0.522,
+      "f1_05_blick_035": 0.5,
+      "f1_05_1_fps": 0.75,
+      "f1_05_rgb_diff": 0.48
+    },
+    {
+      "video_id": "hlUDq3QKZo8",
+      "category": "faceplanting",
+      "dur_s": 6.34,
+      "n_gt_prim": 4,
+      "f1_05_blick_045": 0.667,
+      "f1_05_blick_035": 0.615,
+      "f1_05_1_fps": 0.727,
+      "f1_05_rgb_diff": 0.471
+    },
+    {
+      "video_id": "I2VuMJVd4e4",
+      "category": "celebrating",
+      "dur_s": 9.96,
+      "n_gt_prim": 5,
+      "f1_05_blick_045": 0.5,
+      "f1_05_blick_035": 0.444,
+      "f1_05_1_fps": 0.667,
+      "f1_05_rgb_diff": 0.385
+    },
+    {
+      "video_id": "xPYKPbEN6Wc",
+      "category": "flying_kite",
+      "dur_s": 9.98,
+      "n_gt_prim": 4,
+      "f1_05_blick_045": 0.471,
+      "f1_05_blick_035": 0.364,
+      "f1_05_1_fps": 0.571,
+      "f1_05_rgb_diff": 0.333
+    },
+    {
+      "video_id": "0f0sVob1QHU",
+      "category": "tap_dancing",
+      "dur_s": 9.98,
+      "n_gt_prim": 8,
+      "f1_05_blick_045": 0.545,
+      "f1_05_blick_035": 0.429,
+      "f1_05_1_fps": 0.667,
+      "f1_05_rgb_diff": 0.571
+    },
+    {
+      "video_id": "rl9KKEaeGzA",
+      "category": "tickling",
+      "dur_s": 9.98,
+      "n_gt_prim": 7,
+      "f1_05_blick_045": 0.25,
+      "f1_05_blick_035": 0.444,
+      "f1_05_1_fps": 0.706,
+      "f1_05_rgb_diff": 0.8
+    },
+    {
+      "video_id": "dQH784Wd-Dk",
+      "category": "brushing_teeth",
+      "dur_s": 5.35,
+      "n_gt_prim": 5,
+      "f1_05_blick_045": 0.4,
+      "f1_05_blick_035": 0.286,
+      "f1_05_1_fps": 0.667,
+      "f1_05_rgb_diff": 0.25
+    },
+    {
+      "video_id": "IfhxOy2uTeM",
+      "category": "eating_hotdog",
+      "dur_s": 6.53,
+      "n_gt_prim": 5,
+      "f1_05_blick_045": 0.0,
+      "f1_05_blick_035": 0.333,
+      "f1_05_1_fps": 0.833,
+      "f1_05_rgb_diff": 0.5
+    },
+    {
+      "video_id": "kvMqEqooTr4",
+      "category": "snowboarding",
+      "dur_s": 9.94,
+      "n_gt_prim": 3,
+      "f1_05_blick_045": 0.6,
+      "f1_05_blick_035": 0.545,
+      "f1_05_1_fps": 0.462,
+      "f1_05_rgb_diff": 0.333
+    },
+    {
+      "video_id": "7VNTbIBX2mE",
+      "category": "plastering",
+      "dur_s": 9.96,
+      "n_gt_prim": 4,
+      "f1_05_blick_045": 0.364,
+      "f1_05_blick_035": 0.308,
+      "f1_05_1_fps": 0.571,
+      "f1_05_rgb_diff": 0.4
+    },
+    {
+      "video_id": "syLS5UqF9ZY",
+      "category": "squat",
+      "dur_s": 9.97,
+      "n_gt_prim": 3,
+      "f1_05_blick_045": 0.286,
+      "f1_05_blick_035": 0.261,
+      "f1_05_1_fps": 0.462,
+      "f1_05_rgb_diff": 0.261
+    },
+    {
+      "video_id": "0gR5FP7HpZ4",
+      "category": "laughing",
+      "dur_s": 9.97,
+      "n_gt_prim": 3,
+      "f1_05_blick_045": 0.429,
+      "f1_05_blick_035": 0.3,
+      "f1_05_1_fps": 0.462,
+      "f1_05_rgb_diff": 0.261
+    },
+    {
+      "video_id": "GS-PcxmaHmQ",
+      "category": "hitting_baseball",
+      "dur_s": 9.98,
+      "n_gt_prim": 5,
+      "f1_05_blick_045": 0.333,
+      "f1_05_blick_035": 0.333,
+      "f1_05_1_fps": 0.533,
+      "f1_05_rgb_diff": 0.462
+    },
+    {
+      "video_id": "V5I2G4v4Dhg",
+      "category": "shredding_paper",
+      "dur_s": 9.97,
+      "n_gt_prim": 4,
+      "f1_05_blick_045": 0.462,
+      "f1_05_blick_035": 0.364,
+      "f1_05_1_fps": 0.571,
+      "f1_05_rgb_diff": 0.333
+    },
+    {
+      "video_id": "Epm2c6l1Md8",
+      "category": "dunking_basketball",
+      "dur_s": 9.98,
+      "n_gt_prim": 5,
+      "f1_05_blick_045": 0.0,
+      "f1_05_blick_035": 0.25,
+      "f1_05_1_fps": 0.533,
+      "f1_05_rgb_diff": 0.625
+    },
+    {
+      "video_id": "IPOxlJCTJ1U",
+      "category": "wrestling",
+      "dur_s": 9.94,
+      "n_gt_prim": 8,
+      "f1_05_blick_045": 0.5,
+      "f1_05_blick_035": 0.6,
+      "f1_05_1_fps": 0.778,
+      "f1_05_rgb_diff": 0.571
+    },
+    {
+      "video_id": "q-QOU4kjUCQ",
+      "category": "riding_scooter",
+      "dur_s": 9.97,
+      "n_gt_prim": 7,
+      "f1_05_blick_045": 0.571,
+      "f1_05_blick_035": 0.48,
+      "f1_05_1_fps": 0.824,
+      "f1_05_rgb_diff": 0.519
+    },
+    {
+      "video_id": "-cTzRqHS9yo",
+      "category": "washing_feet",
+      "dur_s": 9.96,
+      "n_gt_prim": 5,
+      "f1_05_blick_045": 0.4,
+      "f1_05_blick_035": 0.5,
+      "f1_05_1_fps": 0.667,
+      "f1_05_rgb_diff": 0.4
+    },
+    {
+      "video_id": "592x25apz0s",
+      "category": "sharpening_pencil",
+      "dur_s": 6.01,
+      "n_gt_prim": 4,
+      "f1_05_blick_045": 0.0,
+      "f1_05_blick_035": 0.667,
+      "f1_05_1_fps": 0.727,
+      "f1_05_rgb_diff": 0.5
+    },
+    {
+      "video_id": "4vqno9mmRvU",
+      "category": "climbing_a_rope",
+      "dur_s": 9.97,
+      "n_gt_prim": 6,
+      "f1_05_blick_045": 0.5,
+      "f1_05_blick_035": 0.545,
+      "f1_05_1_fps": 0.75,
+      "f1_05_rgb_diff": 0.462
+    },
+    {
+      "video_id": "0OGDlNNH14Y",
+      "category": "unboxing",
+      "dur_s": 9.96,
+      "n_gt_prim": 4,
+      "f1_05_blick_045": 0.333,
+      "f1_05_blick_035": 0.444,
+      "f1_05_1_fps": 0.571,
+      "f1_05_rgb_diff": 0.286
+    },
+    {
+      "video_id": "EL0Loz417hU",
+      "category": "eating_burger",
+      "dur_s": 9.97,
+      "n_gt_prim": 8,
+      "f1_05_blick_045": 0.4,
+      "f1_05_blick_035": 0.5,
+      "f1_05_1_fps": 0.889,
+      "f1_05_rgb_diff": 0.64
+    },
+    {
+      "video_id": "OnfgY84e8DE",
+      "category": "knitting",
+      "dur_s": 9.97,
+      "n_gt_prim": 7,
+      "f1_05_blick_045": 0.25,
+      "f1_05_blick_035": 0.2,
+      "f1_05_1_fps": 0.706,
+      "f1_05_rgb_diff": 0.609
+    },
+    {
+      "video_id": "qWGypGTHnfY",
+      "category": "playing_trombone",
+      "dur_s": 9.97,
+      "n_gt_prim": 6,
+      "f1_05_blick_045": 0.625,
+      "f1_05_blick_035": 0.632,
+      "f1_05_1_fps": 0.625,
+      "f1_05_rgb_diff": 0.462
+    },
+    {
+      "video_id": "HpnuCO7skxc",
+      "category": "sign_language_interpreting",
+      "dur_s": 9.98,
+      "n_gt_prim": 11,
+      "f1_05_blick_045": 0.167,
+      "f1_05_blick_035": 0.308,
+      "f1_05_1_fps": 0.857,
+      "f1_05_rgb_diff": 0.667
+    },
+    {
+      "video_id": "T3Ba9GbQn7g",
+      "category": "applying_cream",
+      "dur_s": 9.96,
+      "n_gt_prim": 4,
+      "f1_05_blick_045": 0.4,
+      "f1_05_blick_035": 0.4,
+      "f1_05_1_fps": 0.571,
+      "f1_05_rgb_diff": 0.889
+    },
+    {
+      "video_id": "QTuSXrQbLzA",
+      "category": "biking_through_snow",
+      "dur_s": 9.96,
+      "n_gt_prim": 5,
+      "f1_05_blick_045": 0.5,
+      "f1_05_blick_035": 0.4,
+      "f1_05_1_fps": 0.667,
+      "f1_05_rgb_diff": 0.385
+    },
+    {
+      "video_id": "rNLiuRBwlrY",
+      "category": "hurling_(sport)",
+      "dur_s": 9.97,
+      "n_gt_prim": 1,
+      "f1_05_blick_045": 0.667,
+      "f1_05_blick_035": 0.667,
+      "f1_05_1_fps": 0.182,
+      "f1_05_rgb_diff": 0.667
+    },
+    {
+      "video_id": "Fx8rJn8KRZM",
+      "category": "bartending",
+      "dur_s": 9.98,
+      "n_gt_prim": 8,
+      "f1_05_blick_045": 0.6,
+      "f1_05_blick_035": 0.64,
+      "f1_05_1_fps": 0.778,
+      "f1_05_rgb_diff": 0.571
+    },
+    {
+      "video_id": "nzYwrVR8LsI",
+      "category": "extinguishing_fire",
+      "dur_s": 9.94,
+      "n_gt_prim": 4,
+      "f1_05_blick_045": 0.4,
+      "f1_05_blick_035": 0.267,
+      "f1_05_1_fps": 0.571,
+      "f1_05_rgb_diff": 0.348
+    },
+    {
+      "video_id": "EQ_cfTXhA18",
+      "category": "catching_or_throwing_softball",
+      "dur_s": 9.97,
+      "n_gt_prim": 6,
+      "f1_05_blick_045": 0.5,
+      "f1_05_blick_035": 0.462,
+      "f1_05_1_fps": 0.5,
+      "f1_05_rgb_diff": 0.462
+    },
+    {
+      "video_id": "N2RI3nEQQ3I",
+      "category": "feeding_birds",
+      "dur_s": 9.98,
+      "n_gt_prim": 4,
+      "f1_05_blick_045": 0.182,
+      "f1_05_blick_035": 0.348,
+      "f1_05_1_fps": 0.429,
+      "f1_05_rgb_diff": 0.333
+    },
+    {
+      "video_id": "bCAdG65qK7w",
+      "category": "bending_metal",
+      "dur_s": 9.94,
+      "n_gt_prim": 2,
+      "f1_05_blick_045": 0.0,
+      "f1_05_blick_035": 0.0,
+      "f1_05_1_fps": 0.333,
+      "f1_05_rgb_diff": 0.5
+    },
+    {
+      "video_id": "QrWquDo7TzE",
+      "category": "drinking",
+      "dur_s": 6.8,
+      "n_gt_prim": 4,
+      "f1_05_blick_045": 0.0,
+      "f1_05_blick_035": 0.0,
+      "f1_05_1_fps": 0.545,
+      "f1_05_rgb_diff": 0.4
+    },
+    {
+      "video_id": "9GVYpaTSNcs",
+      "category": "deadlifting",
+      "dur_s": 7.74,
+      "n_gt_prim": 6,
+      "f1_05_blick_045": 0.286,
+      "f1_05_blick_035": 0.5,
+      "f1_05_1_fps": 0.857,
+      "f1_05_rgb_diff": 0.545
+    },
+    {
+      "video_id": "BgAm_L544l4",
+      "category": "petting_cat",
+      "dur_s": 9.97,
+      "n_gt_prim": 4,
+      "f1_05_blick_045": 0.727,
+      "f1_05_blick_035": 0.667,
+      "f1_05_1_fps": 0.571,
+      "f1_05_rgb_diff": 0.4
+    },
+    {
+      "video_id": "V1_NjGVFmvs",
+      "category": "milking_cow",
+      "dur_s": 9.97,
+      "n_gt_prim": 1,
+      "f1_05_blick_045": 0.167,
+      "f1_05_blick_035": 0.154,
+      "f1_05_1_fps": 0.182,
+      "f1_05_rgb_diff": 0.095
+    },
+    {
+      "video_id": "FcyIa1Fmg9A",
+      "category": "applying_cream",
+      "dur_s": 9.6,
+      "n_gt_prim": 6,
+      "f1_05_blick_045": 0.0,
+      "f1_05_blick_035": 0.364,
+      "f1_05_1_fps": 0.75,
+      "f1_05_rgb_diff": 0.5
+    },
+    {
+      "video_id": "h9GuC-ImM1U",
+      "category": "feeding_fish",
+      "dur_s": 9.97,
+      "n_gt_prim": 5,
+      "f1_05_blick_045": 0.533,
+      "f1_05_blick_035": 0.455,
+      "f1_05_1_fps": 0.667,
+      "f1_05_rgb_diff": 0.4
+    },
+    {
+      "video_id": "02EEyBC8aac",
+      "category": "building_cabinet",
+      "dur_s": 9.96,
+      "n_gt_prim": 6,
+      "f1_05_blick_045": 0.6,
+      "f1_05_blick_035": 0.615,
+      "f1_05_1_fps": 0.75,
+      "f1_05_rgb_diff": 0.5
+    }
+  ]
+}

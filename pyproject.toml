@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blick"
+version = "0.1.0"
+description = "Codec-native peripheral vision for streaming Video-LLMs and screen agents — zero RGB pixel decoding on CPU."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Dawnlight Labs", email = "contact@dawnlightlabs.com" },
+]
+requires-python = ">=3.10"
+keywords = [
+    "video",
+    "vlm",
+    "multimodal",
+    "onnx",
+    "compressed-domain",
+    "motion-vectors",
+    "peripheral-vision",
+    "mcp",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "onnxruntime>=1.18.0",
+    "av>=12.0.0",
+    "numpy>=1.26.0",
+    "pillow>=10.0.0",
+    "huggingface-hub>=0.24.0",
+]
+
+[project.optional-dependencies]
+mcp = [
+    "mcp>=1.0.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+blick = "blick.cli:main"
+blick-mcp = "blick.mcp_server:main"
+
+[project.urls]
+Homepage = "https://dawnlightlabs.com"
+Repository = "https://github.com/DawnlightLabs/blick"
+Models = "https://huggingface.co/DawnlightLabs/blick-nano"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

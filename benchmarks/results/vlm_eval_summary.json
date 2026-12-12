@@ -1,0 +1,758 @@
+{
+  "eval_model": "gemini-3.5-flash-lite",
+  "qa_gen_models": {
+    "05_dynamic_island_ui.mp4": "gemini-4-hydrogen",
+    "11_pc_recording.mp4": "gemini-4-hydrogen",
+    "10_hawkeye_opening_credits.mp4": "gemini-3.5-flash-lite",
+    "03_skyfall.mp4": "gemini-3.5-flash-lite"
+  },
+  "balanced_thr": 0.45,
+  "aggregate": [
+    {
+      "scope": "AGGREGATE",
+      "condition": "1 FPS",
+      "cond_key": "1_fps",
+      "frames_sent": 461,
+      "n_cropped": 0,
+      "prompt_tokens": 511635,
+      "tok_reduction_pct": 0.0,
+      "correct": 16,
+      "total_q": 20,
+      "accuracy_pct": 80.0,
+      "retention_pct": 100.0,
+      "latency_s": 57.55
+    },
+    {
+      "scope": "AGGREGATE",
+      "condition": "Blick Full-Frame",
+      "cond_key": "blick_full",
+      "frames_sent": 170,
+      "n_cropped": 0,
+      "prompt_tokens": 189198,
+      "tok_reduction_pct": 63.0,
+      "correct": 11,
+      "total_q": 20,
+      "accuracy_pct": 55.0,
+      "retention_pct": 68.8,
+      "latency_s": 81.46
+    },
+    {
+      "scope": "AGGREGATE",
+      "condition": "Blick + ROI Crop",
+      "cond_key": "blick_roi",
+      "frames_sent": 170,
+      "n_cropped": 91,
+      "prompt_tokens": 188427,
+      "tok_reduction_pct": 63.2,
+      "correct": 11,
+      "total_q": 20,
+      "accuracy_pct": 55.0,
+      "retention_pct": 68.8,
+      "latency_s": 27.67
+    }
+  ],
+  "per_video": [
+    {
+      "scope": "05_dynamic_island_ui.mp4",
+      "condition": "1 FPS",
+      "cond_key": "1_fps",
+      "frames_sent": 106,
+      "n_cropped": 0,
+      "prompt_tokens": 117858,
+      "tok_reduction_pct": 0.0,
+      "correct": 3,
+      "total_q": 5,
+      "accuracy_pct": 60.0,
+      "retention_pct": 100.0,
+      "latency_s": 13.3
+    },
+    {
+      "scope": "05_dynamic_island_ui.mp4",
+      "condition": "Blick Full-Frame",
+      "cond_key": "blick_full",
+      "frames_sent": 48,
+      "n_cropped": 0,
+      "prompt_tokens": 53480,
+      "tok_reduction_pct": 54.6,
+      "correct": 2,
+      "total_q": 5,
+      "accuracy_pct": 40.0,
+      "retention_pct": 66.7,
+      "latency_s": 6.03
+    },
+    {
+      "scope": "05_dynamic_island_ui.mp4",
+      "condition": "Blick + ROI Crop",
+      "cond_key": "blick_roi",
+      "frames_sent": 48,
+      "n_cropped": 30,
+      "prompt_tokens": 53022,
+      "tok_reduction_pct": 55.0,
+      "correct": 2,
+      "total_q": 5,
+      "accuracy_pct": 40.0,
+      "retention_pct": 66.7,
+      "latency_s": 5.15
+    },
+    {
+      "scope": "11_pc_recording.mp4",
+      "condition": "1 FPS",
+      "cond_key": "1_fps",
+      "frames_sent": 121,
+      "n_cropped": 0,
+      "prompt_tokens": 133584,
+      "tok_reduction_pct": 0.0,
+      "correct": 4,
+      "total_q": 5,
+      "accuracy_pct": 80.0,
+      "retention_pct": 100.0,
+      "latency_s": 20.7
+    },
+    {
+      "scope": "11_pc_recording.mp4",
+      "condition": "Blick Full-Frame",
+      "cond_key": "blick_full",
+      "frames_sent": 47,
+      "n_cropped": 0,
+      "prompt_tokens": 52028,
+      "tok_reduction_pct": 61.1,
+      "correct": 2,
+      "total_q": 5,
+      "accuracy_pct": 40.0,
+      "retention_pct": 50.0,
+      "latency_s": 24.67
+    },
+    {
+      "scope": "11_pc_recording.mp4",
+      "condition": "Blick + ROI Crop",
+      "cond_key": "blick_roi",
+      "frames_sent": 47,
+      "n_cropped": 32,
+      "prompt_tokens": 51992,
+      "tok_reduction_pct": 61.1,
+      "correct": 2,
+      "total_q": 5,
+      "accuracy_pct": 40.0,
+      "retention_pct": 50.0,
+      "latency_s": 9.26
+    },
+    {
+      "scope": "10_hawkeye_opening_credits.mp4",
+      "condition": "1 FPS",
+      "cond_key": "1_fps",
+      "frames_sent": 113,
+      "n_cropped": 0,
+      "prompt_tokens": 125657,
+      "tok_reduction_pct": 0.0,
+      "correct": 4,
+      "total_q": 5,
+      "accuracy_pct": 80.0,
+      "retention_pct": 100.0,
+      "latency_s": 13.6
+    },
+    {
+      "scope": "10_hawkeye_opening_credits.mp4",
+      "condition": "Blick Full-Frame",
+      "cond_key": "blick_full",
+      "frames_sent": 47,
+      "n_cropped": 0,
+      "prompt_tokens": 52390,
+      "tok_reduction_pct": 58.3,
+      "correct": 4,
+      "total_q": 5,
+      "accuracy_pct": 80.0,
+      "retention_pct": 100.0,
+      "latency_s": 31.21
+    },
+    {
+      "scope": "10_hawkeye_opening_credits.mp4",
+      "condition": "Blick + ROI Crop",
+      "cond_key": "blick_roi",
+      "frames_sent": 47,
+      "n_cropped": 25,
+      "prompt_tokens": 52167,
+      "tok_reduction_pct": 58.5,
+      "correct": 4,
+      "total_q": 5,
+      "accuracy_pct": 80.0,
+      "retention_pct": 100.0,
+      "latency_s": 6.94
+    },
+    {
+      "scope": "03_skyfall.mp4",
+      "condition": "1 FPS",
+      "cond_key": "1_fps",
+      "frames_sent": 121,
+      "n_cropped": 0,
+      "prompt_tokens": 134536,
+      "tok_reduction_pct": 0.0,
+      "correct": 5,
+      "total_q": 5,
+      "accuracy_pct": 100.0,
+      "retention_pct": 100.0,
+      "latency_s": 9.95
+    },
+    {
+      "scope": "03_skyfall.mp4",
+      "condition": "Blick Full-Frame",
+      "cond_key": "blick_full",
+      "frames_sent": 28,
+      "n_cropped": 0,
+      "prompt_tokens": 31300,
+      "tok_reduction_pct": 76.7,
+      "correct": 3,
+      "total_q": 5,
+      "accuracy_pct": 60.0,
+      "retention_pct": 60.0,
+      "latency_s": 19.55
+    },
+    {
+      "scope": "03_skyfall.mp4",
+      "condition": "Blick + ROI Crop",
+      "cond_key": "blick_roi",
+      "frames_sent": 28,
+      "n_cropped": 4,
+      "prompt_tokens": 31246,
+      "tok_reduction_pct": 76.8,
+      "correct": 3,
+      "total_q": 5,
+      "accuracy_pct": 60.0,
+      "retention_pct": 60.0,
+      "latency_s": 6.32
+    }
+  ],
+  "api_calls": [
+    {
+      "tag": "qagen_05_dynamic_island_ui.mp4",
+      "model": "gemini-4-hydrogen",
+      "prompt_tokens": 234958,
+      "out_tokens": 418,
+      "sec": 138.0
+    },
+    {
+      "tag": "qagen_11_pc_recording.mp4",
+      "model": "gemini-4-hydrogen",
+      "prompt_tokens": 266417,
+      "out_tokens": 424,
+      "sec": 255.33
+    },
+    {
+      "tag": "qagen_10_hawkeye_opening_credits.mp4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 251105,
+      "out_tokens": 402,
+      "sec": 15.68
+    },
+    {
+      "tag": "qagen_03_skyfall.mp4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 267762,
+      "out_tokens": 395,
+      "sec": 20.82
+    },
+    {
+      "tag": "1_fps_05_dynamic_island_ui.mp4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 117858,
+      "out_tokens": 153,
+      "sec": 13.3
+    },
+    {
+      "tag": "1_fps_11_pc_recording.mp4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 133584,
+      "out_tokens": 105,
+      "sec": 20.7
+    },
+    {
+      "tag": "1_fps_10_hawkeye_opening_credits.mp4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 125657,
+      "out_tokens": 102,
+      "sec": 13.6
+    },
+    {
+      "tag": "1_fps_03_skyfall.mp4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 134536,
+      "out_tokens": 104,
+      "sec": 9.95
+    },
+    {
+      "tag": "blick_full_05_dynamic_island_ui.mp4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 53480,
+      "out_tokens": 95,
+      "sec": 6.03
+    },
+    {
+      "tag": "blick_full_11_pc_recording.mp4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 52028,
+      "out_tokens": 91,
+      "sec": 24.67
+    },
+    {
+      "tag": "blick_full_10_hawkeye_opening_credits.mp4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 52390,
+      "out_tokens": 152,
+      "sec": 31.21
+    },
+    {
+      "tag": "blick_full_03_skyfall.mp4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 31300,
+      "out_tokens": 180,
+      "sec": 19.55
+    },
+    {
+      "tag": "blick_roi_05_dynamic_island_ui.mp4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 53022,
+      "out_tokens": 160,
+      "sec": 5.15
+    },
+    {
+      "tag": "blick_roi_11_pc_recording.mp4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 51992,
+      "out_tokens": 162,
+      "sec": 9.26
+    },
+    {
+      "tag": "blick_roi_10_hawkeye_opening_credits.mp4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 52167,
+      "out_tokens": 148,
+      "sec": 6.94
+    },
+    {
+      "tag": "blick_roi_03_skyfall.mp4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 31246,
+      "out_tokens": 115,
+      "sec": 6.32
+    },
+    {
+      "tag": "judge_05_dynamic_island_ui.mp4_1_fps_q1",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 157,
+      "out_tokens": 44,
+      "sec": 0.59
+    },
+    {
+      "tag": "judge_05_dynamic_island_ui.mp4_blick_full_q1",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 155,
+      "out_tokens": 51,
+      "sec": 0.7
+    },
+    {
+      "tag": "judge_05_dynamic_island_ui.mp4_blick_roi_q1",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 167,
+      "out_tokens": 40,
+      "sec": 0.91
+    },
+    {
+      "tag": "judge_05_dynamic_island_ui.mp4_1_fps_q2",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 141,
+      "out_tokens": 32,
+      "sec": 0.77
+    },
+    {
+      "tag": "judge_05_dynamic_island_ui.mp4_blick_full_q2",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 140,
+      "out_tokens": 32,
+      "sec": 0.59
+    },
+    {
+      "tag": "judge_05_dynamic_island_ui.mp4_blick_roi_q2",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 140,
+      "out_tokens": 32,
+      "sec": 0.49
+    },
+    {
+      "tag": "judge_05_dynamic_island_ui.mp4_1_fps_q3",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 157,
+      "out_tokens": 41,
+      "sec": 0.56
+    },
+    {
+      "tag": "judge_05_dynamic_island_ui.mp4_blick_full_q3",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 156,
+      "out_tokens": 37,
+      "sec": 0.46
+    },
+    {
+      "tag": "judge_05_dynamic_island_ui.mp4_blick_roi_q3",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 150,
+      "out_tokens": 37,
+      "sec": 0.71
+    },
+    {
+      "tag": "judge_05_dynamic_island_ui.mp4_1_fps_q4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 158,
+      "out_tokens": 37,
+      "sec": 0.48
+    },
+    {
+      "tag": "judge_05_dynamic_island_ui.mp4_blick_full_q4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 157,
+      "out_tokens": 36,
+      "sec": 0.55
+    },
+    {
+      "tag": "judge_05_dynamic_island_ui.mp4_blick_roi_q4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 159,
+      "out_tokens": 43,
+      "sec": 0.63
+    },
+    {
+      "tag": "judge_05_dynamic_island_ui.mp4_1_fps_q5",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 147,
+      "out_tokens": 36,
+      "sec": 0.54
+    },
+    {
+      "tag": "judge_05_dynamic_island_ui.mp4_blick_full_q5",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 150,
+      "out_tokens": 36,
+      "sec": 0.6
+    },
+    {
+      "tag": "judge_05_dynamic_island_ui.mp4_blick_roi_q5",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 149,
+      "out_tokens": 32,
+      "sec": 0.74
+    },
+    {
+      "tag": "judge_11_pc_recording.mp4_1_fps_q1",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 155,
+      "out_tokens": 35,
+      "sec": 4.47
+    },
+    {
+      "tag": "judge_11_pc_recording.mp4_blick_full_q1",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 155,
+      "out_tokens": 41,
+      "sec": 1.63
+    },
+    {
+      "tag": "judge_11_pc_recording.mp4_blick_roi_q1",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 165,
+      "out_tokens": 30,
+      "sec": 0.56
+    },
+    {
+      "tag": "judge_11_pc_recording.mp4_1_fps_q2",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 159,
+      "out_tokens": 44,
+      "sec": 0.63
+    },
+    {
+      "tag": "judge_11_pc_recording.mp4_blick_full_q2",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 154,
+      "out_tokens": 31,
+      "sec": 0.67
+    },
+    {
+      "tag": "judge_11_pc_recording.mp4_blick_roi_q2",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 153,
+      "out_tokens": 28,
+      "sec": 0.68
+    },
+    {
+      "tag": "judge_11_pc_recording.mp4_1_fps_q3",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 144,
+      "out_tokens": 33,
+      "sec": 0.86
+    },
+    {
+      "tag": "judge_11_pc_recording.mp4_blick_full_q3",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 146,
+      "out_tokens": 38,
+      "sec": 0.7
+    },
+    {
+      "tag": "judge_11_pc_recording.mp4_blick_roi_q3",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 145,
+      "out_tokens": 34,
+      "sec": 0.5
+    },
+    {
+      "tag": "judge_11_pc_recording.mp4_1_fps_q4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 141,
+      "out_tokens": 21,
+      "sec": 0.51
+    },
+    {
+      "tag": "judge_11_pc_recording.mp4_blick_full_q4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 144,
+      "out_tokens": 31,
+      "sec": 0.57
+    },
+    {
+      "tag": "judge_11_pc_recording.mp4_blick_roi_q4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 144,
+      "out_tokens": 36,
+      "sec": 1.3
+    },
+    {
+      "tag": "judge_11_pc_recording.mp4_1_fps_q5",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 183,
+      "out_tokens": 31,
+      "sec": 0.52
+    },
+    {
+      "tag": "judge_11_pc_recording.mp4_blick_full_q5",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 169,
+      "out_tokens": 33,
+      "sec": 0.57
+    },
+    {
+      "tag": "judge_11_pc_recording.mp4_blick_roi_q5",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 176,
+      "out_tokens": 36,
+      "sec": 0.55
+    },
+    {
+      "tag": "judge_10_hawkeye_opening_credits.mp4_1_fps_q1",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 142,
+      "out_tokens": 26,
+      "sec": 0.58
+    },
+    {
+      "tag": "judge_10_hawkeye_opening_credits.mp4_blick_full_q1",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 140,
+      "out_tokens": 24,
+      "sec": 0.51
+    },
+    {
+      "tag": "judge_10_hawkeye_opening_credits.mp4_blick_roi_q1",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 142,
+      "out_tokens": 25,
+      "sec": 0.65
+    },
+    {
+      "tag": "judge_10_hawkeye_opening_credits.mp4_1_fps_q2",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 155,
+      "out_tokens": 34,
+      "sec": 0.69
+    },
+    {
+      "tag": "judge_10_hawkeye_opening_credits.mp4_blick_full_q2",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 155,
+      "out_tokens": 33,
+      "sec": 0.67
+    },
+    {
+      "tag": "judge_10_hawkeye_opening_credits.mp4_blick_roi_q2",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 155,
+      "out_tokens": 33,
+      "sec": 0.61
+    },
+    {
+      "tag": "judge_10_hawkeye_opening_credits.mp4_1_fps_q3",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 139,
+      "out_tokens": 31,
+      "sec": 0.67
+    },
+    {
+      "tag": "judge_10_hawkeye_opening_credits.mp4_blick_full_q3",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 139,
+      "out_tokens": 30,
+      "sec": 0.65
+    },
+    {
+      "tag": "judge_10_hawkeye_opening_credits.mp4_blick_roi_q3",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 139,
+      "out_tokens": 29,
+      "sec": 0.53
+    },
+    {
+      "tag": "judge_10_hawkeye_opening_credits.mp4_1_fps_q4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 168,
+      "out_tokens": 34,
+      "sec": 0.62
+    },
+    {
+      "tag": "judge_10_hawkeye_opening_credits.mp4_blick_full_q4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 160,
+      "out_tokens": 39,
+      "sec": 0.63
+    },
+    {
+      "tag": "judge_10_hawkeye_opening_credits.mp4_blick_roi_q4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 160,
+      "out_tokens": 49,
+      "sec": 0.79
+    },
+    {
+      "tag": "judge_10_hawkeye_opening_credits.mp4_1_fps_q5",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 152,
+      "out_tokens": 38,
+      "sec": 0.7
+    },
+    {
+      "tag": "judge_10_hawkeye_opening_credits.mp4_blick_full_q5",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 155,
+      "out_tokens": 44,
+      "sec": 0.53
+    },
+    {
+      "tag": "judge_10_hawkeye_opening_credits.mp4_blick_roi_q5",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 149,
+      "out_tokens": 36,
+      "sec": 0.51
+    },
+    {
+      "tag": "judge_03_skyfall.mp4_1_fps_q1",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 158,
+      "out_tokens": 27,
+      "sec": 0.56
+    },
+    {
+      "tag": "judge_03_skyfall.mp4_blick_full_q1",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 158,
+      "out_tokens": 26,
+      "sec": 0.57
+    },
+    {
+      "tag": "judge_03_skyfall.mp4_blick_roi_q1",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 154,
+      "out_tokens": 30,
+      "sec": 0.46
+    },
+    {
+      "tag": "judge_03_skyfall.mp4_1_fps_q2",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 135,
+      "out_tokens": 30,
+      "sec": 0.7
+    },
+    {
+      "tag": "judge_03_skyfall.mp4_blick_full_q2",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 138,
+      "out_tokens": 32,
+      "sec": 0.52
+    },
+    {
+      "tag": "judge_03_skyfall.mp4_blick_roi_q2",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 138,
+      "out_tokens": 36,
+      "sec": 0.46
+    },
+    {
+      "tag": "judge_03_skyfall.mp4_1_fps_q3",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 160,
+      "out_tokens": 27,
+      "sec": 1.04
+    },
+    {
+      "tag": "judge_03_skyfall.mp4_blick_full_q3",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 168,
+      "out_tokens": 24,
+      "sec": 0.52
+    },
+    {
+      "tag": "judge_03_skyfall.mp4_blick_roi_q3",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 168,
+      "out_tokens": 24,
+      "sec": 0.56
+    },
+    {
+      "tag": "judge_03_skyfall.mp4_1_fps_q4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 160,
+      "out_tokens": 36,
+      "sec": 0.61
+    },
+    {
+      "tag": "judge_03_skyfall.mp4_blick_full_q4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 165,
+      "out_tokens": 36,
+      "sec": 0.65
+    },
+    {
+      "tag": "judge_03_skyfall.mp4_blick_roi_q4",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 159,
+      "out_tokens": 37,
+      "sec": 0.63
+    },
+    {
+      "tag": "judge_03_skyfall.mp4_1_fps_q5",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 141,
+      "out_tokens": 40,
+      "sec": 0.53
+    },
+    {
+      "tag": "judge_03_skyfall.mp4_blick_full_q5",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 144,
+      "out_tokens": 33,
+      "sec": 0.66
+    },
+    {
+      "tag": "judge_03_skyfall.mp4_blick_roi_q5",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 144,
+      "out_tokens": 35,
+      "sec": 0.65
+    }
+  ]
+}

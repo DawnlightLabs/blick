@@ -1,0 +1,36 @@
+# Model weights, media, and datasets (fetched from Hugging Face / generated locally)
+*.onnx
+*.pt
+*.pth
+*.safetensors
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.npz
+*.npy
+checkpoints/
+
+# Python packaging & environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.installed.cfg
+*.egg
+build/
+dist/
+wheels/
+.venv/
+venv/
+ENV/
+
+# Tooling & OS artifacts
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.DS_Store
+Thumbs.db
+.env

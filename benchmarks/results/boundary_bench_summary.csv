@@ -1,0 +1,5 @@
+dataset,method_key,method,n_clips,n_pred,prec_rel005,rec_rel005,f1_rel005,prec_05s,rec_05s,f1_05s,med_latency_ms,cpu_ms_per_frame
+Kinetics-GEBD Val (N=51),blick_045,Blick v1.0.1 INT8 (0.45),51,328,0.482,0.629,0.546,0.399,0.494,0.442,139.8,0.91
+Kinetics-GEBD Val (N=51),blick_035,Blick v1.0.1 INT8 (0.35),51,475,0.415,0.716,0.525,0.345,0.619,0.443,120.2,0.91
+Kinetics-GEBD Val (N=51),1_fps,1 FPS Baseline,51,496,0.583,0.944,0.721,0.496,0.928,0.647,247.9,
+Kinetics-GEBD Val (N=51),rgb_diff,OpenCV RGB-Diff,51,820,0.373,0.956,0.537,0.306,0.947,0.463,110.7,2.8
