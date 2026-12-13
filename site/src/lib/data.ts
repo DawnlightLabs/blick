@@ -5,7 +5,7 @@
 export const LINKS = {
   github: "https://github.com/DawnlightLabs/blick",
   hf: "https://huggingface.co/DawnlightLabs/blick-nano",
-  pypi: "https://pypi.org/project/blick/",
+  pypi: "https://pypi.org/project/blick-sdk/",
   dawnlight: "https://dawnlightlabs.com",
   dawnroom: "https://dawnroom.dawnlightlabs.com",
   examples: "https://github.com/DawnlightLabs/blick/tree/main/examples/before_after",
@@ -194,7 +194,7 @@ export const QUICKSTART = [
   {
     id: "py",
     tab: "Python SDK",
-    code: `# pip install blick
+    code: `# pip install blick-sdk
 import blick
 
 for ev in blick.watch("recording.mp4", preset="balanced"):
@@ -211,7 +211,7 @@ blick bench recording.mp4`,
   {
     id: "mcp",
     tab: "MCP server",
-    code: `pip install "blick[mcp]"
+    code: `pip install "blick-sdk[mcp]"
 
 # Connect the local Blick MCP server to Claude Code
 claude mcp add blick -- blick-mcp

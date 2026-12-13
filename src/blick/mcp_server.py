@@ -1,6 +1,6 @@
 """`blick-mcp`: MCP server giving agents peripheral vision over videos and the screen.
 
-Requires `pip install "blick[mcp]"`. Two transports:
+Requires `pip install "blick-sdk[mcp]"`. Two transports:
 
     blick-mcp                                   # stdio (default): local files and the screen
     blick-mcp --transport streamable-http       # remote: public http(s) video URLs only
@@ -42,7 +42,7 @@ MAX_DOWNLOAD_BYTES = 50 * 1024 * 1024
 DOWNLOAD_TIMEOUT_SEC = 30.0
 MAX_REDIRECTS = 3
 LOCAL_ONLY = ('the live screen, stream URLs and local files need the local stdio server: '
-              'pip install "blick[mcp]" and run blick-mcp')
+              'pip install "blick-sdk[mcp]" and run blick-mcp')
 
 _remote = False  # set by build_server(remote=True): URL-only, no shared history
 _session: BlickNanoSession | None = None
@@ -329,7 +329,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         server = build_server(remote=remote)
     except ImportError:
-        print('blick-mcp needs the MCP extra: pip install "blick[mcp]"')
+        print('blick-mcp needs the MCP extra: pip install "blick-sdk[mcp]"')
         return 1
     if remote:  # stateless: no per-client state is kept between requests
         server.run("streamable-http", host=args.host, port=args.port, stateless_http=True)

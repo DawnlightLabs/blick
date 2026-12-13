@@ -88,9 +88,9 @@ Measured across `05_dynamic_island_ui.mp4`, `11_pc_recording.mp4`, `10_hawkeye_o
 ## Quickstart
 
 ```bash
-pip install blick
+pip install blick-sdk          # imports as `blick`, adds the `blick` and `blick-mcp` commands
 # Optional MCP server support:
-pip install "blick[mcp]"
+pip install "blick-sdk[mcp]"
 ```
 
 On first use, Blick automatically downloads `blick_nano_v1.0.1_int8.onnx` (`2.35 MB`) from [`DawnlightLabs/blick-nano`](https://huggingface.co/DawnlightLabs/blick-nano) into your local Hugging Face cache.
