@@ -12,7 +12,8 @@ export const LINKS = {
   results: "https://github.com/DawnlightLabs/blick/tree/main/benchmarks/results",
 };
 
-export const VERSION = "v1.0.1";
+export const VERSION = "1";
+export const SDK_VERSION = "v1.0.0";
 
 // Locally measured: model-only from audit_v101_summary.json (onnx_benchmark.int8_ms / int8_fps);
 // full pipeline from `blick bench` / parity runs on 720p clips (slice 1).

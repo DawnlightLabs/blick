@@ -14,7 +14,7 @@
 ---
 
 <!-- HERO_VIDEO_PLACEHOLDER: Replace with 3-panel hero comparison asset (1 FPS vs RGB-Diff vs Blick-Nano + FiLM ROI) before public launch -->
-> **Demo Showcase (Coming Soon):** *[Placeholder — 3-panel hero video comparing `1 FPS` polling vs. `OpenCV RGB-Diff` vs. `Blick-Nano v1.0.1` codec-domain triggers + FiLM ROI crop]*
+> **Demo Showcase (Coming Soon):** *[Placeholder — 3-panel hero video comparing `1 FPS` polling vs. `OpenCV RGB-Diff` vs. `Blick-Nano 1` codec-domain triggers + FiLM ROI crop]*
 
 ---
 
@@ -30,7 +30,7 @@ Today's streaming Video-LLMs and computer-use agents have no peripheral vision. 
 
 <a id="benchmarks"></a>
 
-## Benchmarks (`Blick-Nano v1.0.1`)
+## Benchmarks (`Blick-Nano 1`)
 
 All evaluations below use the `2.35 MB` INT8 ONNX model (`blick_nano_v1.0.1_int8.onnx`) on CPU zero-shot — none of the evaluation videos appear in training. Raw JSON/CSV outputs and charts live in [`benchmarks/results/`](./benchmarks/results/).
 
@@ -54,8 +54,8 @@ Zero-shot human-annotated event boundary detection (`kfkas/streaming-gebd-causal
 
 | Method | `F1@Rel.Dis=0.05` | P / R (`@0.05`) | `±0.5s` F1 | Median Latency | CPU Cost |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `Blick v1.0.1 INT8 (0.45)` | **`0.546`** | `0.482 / 0.629` | `0.442` | `140 ms` | **`0.91 ms/frame`** |
-| `Blick v1.0.1 INT8 (0.35)` | `0.525` | `0.415 / 0.716` | `0.443` | `120 ms` | **`0.91 ms/frame`** |
+| `Blick-Nano 1 INT8 (0.45)` | **`0.546`** | `0.482 / 0.629` | `0.442` | `140 ms` | **`0.91 ms/frame`** |
+| `Blick-Nano 1 INT8 (0.35)` | `0.525` | `0.415 / 0.716` | `0.443` | `120 ms` | **`0.91 ms/frame`** |
 | `OpenCV RGB-Diff` | `0.537` | `0.373 / 0.956` | `0.463` | `111 ms` | `2.80 ms/frame` (`3.08x` slower) |
 | `1 FPS Baseline` | `0.721` | `0.583 / 0.944` | `0.647` | `248 ms` | `—` |
 
@@ -65,7 +65,7 @@ Zero-shot stream audit across 11 unseen MP4s spanning Hollywood films, F1 onboar
 
 | Method | Event P / R / F1 | Median Latency | Idle FP | Static I-FP | ROI Token Savings | Mean CPU |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `Blick v1.0.1 INT8 (0.45)` | **`0.512 / 0.626 / 0.564`** | `80 ms` | `83` | `14 / 327` (`0` Hawkeye `92.5s+`) | **`+86.8%`** | **`1.09 ms/frame`** |
+| `Blick-Nano 1 INT8 (0.45)` | **`0.512 / 0.626 / 0.564`** | `80 ms` | `83` | `14 / 327` (`0` Hawkeye `92.5s+`) | **`+86.8%`** | **`1.09 ms/frame`** |
 | `1 FPS` | `0.308 / 0.854 / 0.453` | `208 ms` | `—` | `—` | `0.0%` | `—` |
 | `OpenCV RGB-Diff` | `0.319 / 0.959 / 0.478` | `62 ms` | `—` | `—` | `-8.7%` | `—` |
 
@@ -94,6 +94,8 @@ pip install "blick[mcp]"
 ```
 
 On first use, Blick automatically downloads `blick_nano_v1.0.1_int8.onnx` (`2.35 MB`) from [`DawnlightLabs/blick-nano`](https://huggingface.co/DawnlightLabs/blick-nano) into your local Hugging Face cache.
+Blick SDK `v1.0.0` ships the Blick-Nano 1 model; its checkpoint files keep their original
+`v1.0.1` build tag in the filename.
 
 ```python
 import blick

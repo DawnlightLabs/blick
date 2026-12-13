@@ -71,7 +71,7 @@ screenshot every second.
 
 **Blick does not notice terminal text appearing.** New lines are intra-coded (no motion vectors), and a
 large scroll was encoded as a scene-cut keyframe; raw scores stayed at ~0.05. Its only wake-up came
-from the next prompt line. Do not use v1.0.1 alone to watch a terminal for new output.
+from the next prompt line. Do not use Blick-Nano 1 alone to watch a terminal for new output.
 
 **Real desktop session (browsing), 244 s, 96 change windows, 60% idle:**
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "blick"
-version = "0.1.0"
+version = "1.0.0"
 description = "Codec-native peripheral vision for streaming Video-LLMs and screen agents — no RGB conversion or pixel analysis, on CPU."
 readme = "README.md"
 license = "Apache-2.0"

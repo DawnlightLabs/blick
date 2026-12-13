@@ -1,4 +1,4 @@
-"""ONNX Runtime streaming inference wrapper for Blick-Nano v1.0.1."""
+"""ONNX Runtime streaming inference wrapper for Blick-Nano 1 (checkpoint files tagged v1.0.1)."""
 
 from __future__ import annotations
 
