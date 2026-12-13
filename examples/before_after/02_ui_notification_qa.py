@@ -95,7 +95,8 @@ def main(video: str, events_path: str, preset: str = "balanced") -> None:
     tok1 = len(fps1) * claude_image_tokens(W, H)
     tokb = sum(claude_image_tokens(e.roi_box[2] - e.roi_box[0], e.roi_box[3] - e.roi_box[1]) for e in events)
     other = len([e for e in trig if e.frame_index not in used])
-    mean = lambda xs: f"{1000 * sum(xs) / len(xs):.0f} ms" if xs else "-"
+    def mean(xs):
+        return f"{1000 * sum(xs) / len(xs):.0f} ms" if xs else "-"
     print()
     print(table([
         ("UI elements caught", f"{seen1}/{n} ({pct(seen1, n)})", f"{seenb}/{n} ({pct(seenb, n)}) within {DETECT_WINDOW_SEC:.0f} s"),

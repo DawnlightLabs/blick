@@ -107,7 +107,7 @@
 #comparisons .outputs .observation{font-size:15px}
 #comparisons .budget{margin:24px 0;font-size:16px}
 #comparisons .proof,.use{border-top:1px solid var(--line)}
-#comparisons .proof>summary,.use summary{display:flex;align-items:center;gap:20px;cursor:pointer;list-style:none;color:var(--ink);padding:17px 0;font-size:18px}
+#comparisons .proof>summary{display:flex;align-items:center;gap:20px;cursor:pointer;list-style:none;color:var(--ink);padding:17px 0;font-size:18px}
 .applications summary::-webkit-details-marker{display:none}
 .applications summary:after{content:"+";font:300 24px/1 var(--font-text);color:var(--sage);margin-left:auto}
 .applications details[open]>summary:after{content:"−"}
@@ -119,12 +119,6 @@
 #comparisons .proof>p{max-width:75ch;font-size:16px}
 #uses{display:block}
 #uses h2{margin-bottom:24px}
-.use summary{display:grid;grid-template-columns:40% 1fr auto;font-size:clamp(21px,2vw,28px);padding:22px 0}
-.use small{font:16px/1.35 var(--font-text);color:#405b45}
-.use-body{display:grid;grid-template-columns:43fr 50fr;gap:7%;padding:4px 0 32px}
-.applications .use-body h3{font-size:21px}
-.applications .use-body p:first-child{margin-top:0}
-.applications .use-body p{font-size:16px;line-height:1.5}
 #limits{grid-template-columns:30fr 63fr}
 #limits h2{max-width:11ch}
 #limits h3{font-size:20px}
@@ -134,10 +128,7 @@
  .app-intro .sequence{display:none}
  .app-intro h1{font-size:clamp(46px,12vw,68px)}
  .app-intro p{font-size:17px;margin-top:10px}
- .use-body,#limits{grid-template-columns:minmax(0,1fr);gap:20px}
- .use summary{grid-template-columns:1fr auto;gap:6px 16px;padding:16px 0}
- .use small{grid-column:1;font-size:15px}
- .use summary:after{grid-column:2;grid-row:1/3}
+ #limits{grid-template-columns:minmax(0,1fr);gap:20px}
  #limits h2{max-width:none}
  #comparisons .proof>summary{font-size:16px}
 }
@@ -169,4 +160,60 @@
  .film .still{border-radius:9px}
  .film-controls{gap:10px}
  .film-controls button{min-width:80px;padding-inline:12px}
+}
+
+/* Pipeline: the same row of frames, thinned at each step. */
+.pipeline{list-style:none;margin:0;padding:22px 0 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);counter-reset:none}
+.pipeline li{display:flex;flex-direction:column;gap:6px;padding-right:clamp(28px,4vw,72px);position:relative;min-width:0}
+.pipeline li+li{padding-left:clamp(28px,4vw,72px);border-left:1px solid var(--line)}
+.pipeline li+li:before{content:"→";position:absolute;left:-.6em;top:-2px;background:var(--paper);color:var(--sage);font-size:20px;line-height:1;padding:0 .15em}
+.pipeline b{font-weight:400;font-size:clamp(20px,1.6vw,26px);letter-spacing:-.015em;margin-top:14px}
+.pipeline li>span:last-child{font-size:16px;line-height:1.45;color:#454d47;max-width:34ch}
+.pipeline .is-blick b{color:var(--sage)}
+.frames{display:flex;gap:3px;height:22px;align-items:stretch}
+.frames i{flex:0 0 4px;background:#d9d5cc}
+.frames .on{background:var(--sage)}
+.pipeline li:last-child .frames i{flex-basis:4px}
+
+/* The input decision sits above the outputs it produced. */
+.decision{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px;align-items:end}
+.takeaway{align-self:start}
+#comparisons .takeaway p{font-size:16px;line-height:1.5;margin:0}
+#comparisons .takeaway p:first-child{font-size:clamp(20px,1.6vw,25px);line-height:1.3;letter-spacing:-.01em;margin-bottom:10px}
+.input{margin:0;min-width:0}
+.input figcaption{display:flex;flex-direction:column;font-size:17px;margin-bottom:8px}
+#comparisons .input small{font-size:13px;color:var(--muted)}
+.input a{display:block}
+.input img{width:100%;height:auto;aspect-ratio:420/260;object-fit:cover;object-position:top;background:#111;border-radius:6px}
+.input-blick figcaption{color:var(--sage)}
+.input-blick img{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--sage)}
+.film{margin-top:22px}
+
+/* Use cases: one scannable row each. */
+.use-head,.use{display:grid;grid-template-columns:23fr 24fr 24fr 29fr;gap:3%}
+.use-head{font:13px var(--font-mono);color:var(--muted);padding-bottom:10px}
+.use{border-top:1px solid var(--line);padding:24px 0 26px}
+.applications .use h3{font-size:clamp(20px,1.6vw,25px);display:flex;flex-direction:column;gap:6px}
+.use h3 small{font:15px/1.35 var(--font-text);color:#405b45}
+.use b{display:none}
+.applications .use p{font-size:16px;line-height:1.5;margin-top:0}
+.applications .use p.caveat{font-size:14px;margin-top:10px}
+.applications .use pre{margin-top:10px;font-size:14px}
+#uses .basis{border-top:1px solid var(--line);padding-top:20px;margin-top:0;font-size:15px}
+.install{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:28px}
+.install code{background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:4px;font-size:15px}
+.applications .install a{margin:0}
+@media(max-width:900px){
+ .pipeline{grid-template-columns:minmax(0,1fr);padding:14px 0 24px}
+ .pipeline li,.pipeline li+li{padding:16px 0;border-left:0}
+ .pipeline li+li{border-top:1px solid var(--line)}
+ .pipeline li+li:before{content:"↓";left:0;top:-.6em}
+ .pipeline b{margin-top:10px}
+ .decision{grid-template-columns:1fr 1fr;gap:14px 8px}
+ .takeaway{grid-column:1/-1}
+ .input figcaption{font-size:15px}
+ #comparisons .input small{font-size:12px}
+ .use-head{display:none}
+ .use{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px 0}
+ .use b{display:block;font:12px var(--font-mono);color:var(--muted);font-weight:400;margin-bottom:4px}
 }

@@ -105,7 +105,8 @@ def main(video: str, events: list[float], label: str) -> None:
     fps1_idle = [x for x in fps1 if not any(s <= x <= e for s, e in wins)]
     tok1 = len(fps1) * claude_image_tokens(W, H)
     tokb = sum(claude_image_tokens(e.roi_box[2] - e.roi_box[0], e.roi_box[3] - e.roi_box[1]) for e in trig)
-    ms = lambda xs: f"{1000 * float(np.median(xs)):.0f} ms" if xs else "-"
+    def ms(xs):
+        return f"{1000 * float(np.median(xs)):.0f} ms" if xs else "-"
 
     print(f"\n{label}\n{video}\n{dur:.1f}s, {W}x{H}, {len(events)} events, screen changing "
           f"{100 * busy / dur:.0f}% of the time\n")

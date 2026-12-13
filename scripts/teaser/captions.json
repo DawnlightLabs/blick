@@ -1,0 +1,10 @@
+[
+  {"start": 0.3, "end": 4.6, "text": "At one frame per second, your vision model pays for every second, even when nothing moves."},
+  {"start": 4.9, "end": 6.9, "text": "Then a one-second animation flies past, and 1 FPS keeps 1 frame of 30."},
+  {"start": 7.3, "end": 11.8, "text": "Blick reads motion vectors on the CPU. While the screen is still, it sends nothing."},
+  {"start": 12.0, "end": 14.3, "text": "When motion starts, it wakes and crops the active region,"},
+  {"start": 14.5, "end": 17.8, "text": "then hands your model one contact sheet of the whole second."},
+  {"start": 18.3, "end": 22.4, "text": "From that one sheet, the model recreated a comparable animation."},
+  {"start": 22.8, "end": 26.8, "text": "On Video-MME, higher accuracy with 41.9% fewer prompt tokens."},
+  {"start": 27.3, "end": 30.6, "text": "Open source. One install, as a Python SDK or an MCP server."}
+]

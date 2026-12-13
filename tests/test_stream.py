@@ -149,6 +149,7 @@ def test_pipe_reader_streams_without_seek(clip):
 
     proc = subprocess.Popen(
         ["ffmpeg", "-loglevel", "error", "-i", str(clip), "-c:v", "copy", "-f", "mpegts", "-"],
+        stdin=subprocess.DEVNULL,
         stdout=subprocess.PIPE,
     )
     reader = _PipeReader(proc.stdout)

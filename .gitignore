@@ -52,6 +52,9 @@ site/.astro/
 !site/public/demos/*.mp4
 !site/public/proof/*.mp4
 
+# Teaser render scratch (frames, intermediates)
+scripts/teaser/tmp/
+
 # Local tooling
 .claude/
 site/.claude/

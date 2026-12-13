@@ -199,7 +199,8 @@ class BlickWatcher:
         if src == "screen" or src.startswith("screen:"):
             display = src.split(":", 1)[1] if ":" in src else None
             proc = subprocess.Popen(
-                screen_capture_command(display=display), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL
+                screen_capture_command(display=display),
+                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
             )
             opts = {"probesize": "32768", "analyzeduration": "0", "fflags": "nobuffer"}
             return _PipeReader(proc.stdout), {"format": "mpegts", "options": opts, "fps": self.fps or SCREEN_FPS}, proc

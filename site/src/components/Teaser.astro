@@ -1,0 +1,25 @@
+---
+// 35-second teaser, rendered by scripts/teaser/render.py. Captions are burned in, so it reads muted.
+---
+<section class="shell teaser" id="teaser" aria-labelledby="teaser-title">
+  <div class="teaser-text">
+    <h2 id="teaser-title">Blick in 35 seconds</h2>
+    <p>What 1 FPS sends, what Blick decides to send instead, and what that saves.</p>
+    <p class="teaser-note">Captions are part of the picture, so it works with the sound off.</p>
+  </div>
+  <video controls playsinline preload="none" poster="/demos/blick_teaser_poster.jpg" width="1280" height="720"
+    aria-label="Blick teaser: 1 FPS sampling versus Blick, with burned-in captions">
+    <source src="/demos/blick_teaser.mp4" type="video/mp4" />
+  </video>
+</section>
+<style>
+  .teaser{display:grid;grid-template-columns:minmax(0,30fr) minmax(0,66fr);column-gap:4%;align-items:center;padding-block:clamp(40px,4.5vw,84px)}
+  .teaser h2{font-size:clamp(30px,2.6vw,44px)}
+  .teaser p{margin-top:14px;font-size:clamp(16px,1.2vw,19px);max-width:34ch;text-wrap:pretty}
+  .teaser .teaser-note{font:13px/1.5 var(--font-mono);color:var(--muted)}
+  .teaser video{width:100%;height:auto;aspect-ratio:16/9;background:#eee9df;border-radius:4px;box-shadow:0 0 0 1px var(--line)}
+  @media(max-width:820px){
+    .teaser{grid-template-columns:minmax(0,1fr);row-gap:20px;padding-block:32px}
+    .teaser p{max-width:none}
+  }
+</style>
