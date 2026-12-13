@@ -13,8 +13,8 @@
 
 ---
 
-<!-- HERO_VIDEO_PLACEHOLDER: Replace with 3-panel hero comparison asset (1 FPS vs RGB-Diff vs Blick-Nano + FiLM ROI) before public launch -->
-> **Demo Showcase (Coming Soon):** *[Placeholder — 3-panel hero video comparing `1 FPS` polling vs. `OpenCV RGB-Diff` vs. `Blick-Nano 1` codec-domain triggers + FiLM ROI crop]*
+**Live demos:** [blick.dawnlightlabs.com](https://blick.dawnlightlabs.com) compares source video, `1 FPS` sampling and Blick side by side.
+[Applications](https://blick.dawnlightlabs.com/applications) shows UI animation, desktop-agent and live-video use cases.
 
 ---
 
