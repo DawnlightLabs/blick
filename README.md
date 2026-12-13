@@ -32,7 +32,7 @@ Today's streaming Video-LLMs and computer-use agents have no peripheral vision. 
 
 ## Benchmarks (`Blick-Nano 1`)
 
-All evaluations below use the `2.35 MB` INT8 ONNX model (`blick_nano_v1.0.1_int8.onnx`) on CPU zero-shot — none of the evaluation videos appear in training. Raw JSON/CSV outputs and charts live in [`benchmarks/results/`](./benchmarks/results/).
+All evaluations below use the `2.35 MB` INT8 ONNX model (`blick_nano_v1.0.1_int8.onnx`) on CPU zero-shot — none of the evaluation videos appear in training. Raw JSON/CSV outputs and charts live in [`benchmarks/results/`](https://github.com/DawnlightLabs/blick/tree/main/benchmarks/results).
 
 ### 1. Official Video-MME (35 Videos, 105 Official MCQs, Pure Visual)
 
@@ -45,7 +45,7 @@ Evaluated with `gemini-3.5-flash-lite` (`thinking_level="MINIMAL"`, subtitles di
 | `Blick High-Recall (0.35) + 6s HB` | `2,278` | `2,535,056` | **`-21.9%`** | **`80.0%`** (`84/105`) | **`106.3%`** | `23.37s` |
 
 <p align="center">
-  <img src="./benchmarks/results/videomme_pareto.png" alt="Video-MME Accuracy vs Prompt Tokens Pareto Plot" width="88%">
+  <img src="https://raw.githubusercontent.com/DawnlightLabs/blick/main/benchmarks/results/videomme_pareto.png" alt="Video-MME Accuracy vs Prompt Tokens Pareto Plot" width="88%">
 </p>
 
 ### 2. Kinetics-GEBD Validation (`N=51` Clips, Human-Annotated Boundaries, No Heartbeat)
@@ -200,7 +200,7 @@ print(dense.metadata())
 Blick is built for inter-predicted H.264 video streams (`P`/`B`-frames carrying macroblock motion vectors). Do **not** expect good results when:
 
 - **Your input has no motion vectors:** RAW image sequences, MJPEG streams, PNG screencasts, or all-intra (`I-frame-only`) encodes force Blick to fall back on packet-size heuristics alone.
-- **You need to know when new text appears in a terminal:** new lines are intra-coded with no motion vectors, and large scrolls can be encoded as keyframes. In our rendered-terminal test Blick noticed `0/5` build-output events (see [`examples/before_after`](./examples/before_after/)).
+- **You need to know when new text appears in a terminal:** new lines are intra-coded with no motion vectors, and large scrolls can be encoded as keyframes. In our rendered-terminal test Blick noticed `0/5` build-output events (see [`examples/before_after`](https://github.com/DawnlightLabs/blick/tree/main/examples/before_after)).
 - **A flat element pops in instantly on an otherwise perfectly static screen:** with no motion vectors, a synthetic instant toast on a frozen frame scored only `~0.1` in our tests (a real Windows notification on a live desktop was caught at appearance). Brief flashes can trigger on their *disappearance*, so the selected frame may no longer show them.
 - **Events have near-zero visual motion *and* require sub-second latency:** A silent 1-pixel status dot flip or subtle pure-luminance color change on a static screen may wait until the next `max_idle_sec` anchor heartbeat unless bitrate spikes sharply.
 - **You rely on audio or subtitles:** Blick analyzes the compressed video stream only (`pure visual`); speech cues and caption events need ASR or subtitle parsing.
@@ -229,4 +229,4 @@ blick/
 
 ## License
 
-Apache-2.0 — see [LICENSE](./LICENSE). Model checkpoints are hosted on Hugging Face at [`DawnlightLabs/blick-nano`](https://huggingface.co/DawnlightLabs/blick-nano).
+Apache-2.0 — see [LICENSE](https://github.com/DawnlightLabs/blick/blob/main/LICENSE). Model checkpoints are hosted on Hugging Face at [`DawnlightLabs/blick-nano`](https://huggingface.co/DawnlightLabs/blick-nano).

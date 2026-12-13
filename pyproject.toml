@@ -61,6 +61,7 @@ blick-mcp = "blick.mcp_server:main"
 Homepage = "https://dawnlightlabs.com"
 Repository = "https://github.com/DawnlightLabs/blick"
 Models = "https://huggingface.co/DawnlightLabs/blick-nano"
+Demos = "https://blick.dawnlightlabs.com"
 
 [tool.setuptools.packages.find]
 where = ["src"]
