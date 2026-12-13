@@ -1,0 +1,45 @@
+---
+import Flight from "./Flight.astro";
+import { LINKS, VERSION } from "../lib/data";
+
+const groups = [
+  { title: "Blick", links: [
+    { label: "Benchmarks", href: "/#benchmarks" },
+    { label: "Compare", href: "/#compare" },
+    { label: "Applications", href: "/applications" },
+  ] },
+  { title: "Get it", links: [
+    { label: "GitHub", href: LINKS.github },
+    { label: "Hugging Face", href: LINKS.hf },
+    { label: "PyPI", href: LINKS.pypi },
+  ] },
+  { title: "Dawnlight Labs", links: [
+    { label: "dawnlightlabs.com", href: LINKS.dawnlight },
+    { label: "Dawnroom", href: LINKS.dawnroom },
+  ] },
+];
+---
+<footer class="site-footer">
+  <Flight />
+  <div class="shell">
+    <div class="footer-main">
+      <div>
+        <p class="footer-name"><img src="/brand/blick-mark-paper.svg" alt="" width="28" height="28" />BLICK</p>
+        <a class="endorse" href={LINKS.dawnlight}>by <img class="orb" src="/brand/dawnlight-orb.svg" alt="" width="18" height="18" /> Dawnlight Labs</a>
+      </div>
+      {groups.map((g) => (
+        <nav aria-label={g.title}>
+          <p>{g.title}</p>
+          {g.links.map((l) => <a href={l.href} aria-current={l.href === Astro.url.pathname.replace(/\/$/, "") ? "page" : undefined}>{l.label}</a>)}
+        </nav>
+      ))}
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Dawnlight Labs</span>
+      <span>Blick-Nano {VERSION} · Apache-2.0</span>
+    </div>
+  </div>
+</footer>
+
+
+

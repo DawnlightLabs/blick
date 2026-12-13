@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Card authentication</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000}body{display:grid;place-items:center}svg{display:block;width:min(420px,100vw);height:auto;overflow:hidden;font-family:Arial,sans-serif}
+.phone,.card,.island,.face,.spin,.verified{animation-duration:1s;animation-iteration-count:infinite;animation-delay:0s;animation-timing-function:linear}
+.phone{transform-origin:210px 56px;animation-name:turn}
+@keyframes turn{0%,10%{transform:none}23.333%{transform:translate(-3px,-3px) rotate(1deg) scale(1.015)}40%{transform:translate(-7px,-7px) rotate(3deg) scale(1.055)}60%{transform:translate(-10px,-11px) rotate(4.6deg) scale(1.075)}100%{transform:translate(-11px,-12px) rotate(5deg) scale(1.08)}}
+.card{animation-name:slide}
+@keyframes slide{0%{transform:translateY(-87px)}3.333%{transform:translateY(-59px)}6.667%{transform:translateY(-40px)}10%{transform:translateY(-24px)}13.333%{transform:translateY(-13px)}16.667%{transform:translateY(-6px)}23.333%,100%{transform:none}}
+.island{animation-name:open;transform-box:fill-box;transform-origin:50% 0}
+@keyframes open{0%,13.333%{transform:scale(.87,.226)}16.667%{transform:scale(.89,.30)}20%{transform:scale(.91,.44)}23.333%{transform:scale(.94,.61)}26.667%{transform:scale(.97,.74)}30%{transform:scale(.99,.86)}36.667%{transform:scale(1,.97)}43.333%,100%{transform:scale(1,1)}}
+.face{animation-name:scan}
+@keyframes scan{0%,26%{opacity:0;filter:blur(4px)}33.333%{opacity:.33;filter:blur(2px)}40%,63.333%{opacity:1;filter:blur(0)}68%,100%{opacity:0}}
+.spin{animation-name:orbit;transform-origin:210px 103px}
+@keyframes orbit{0%,63.333%{opacity:0;transform:scale(.88)}66.667%{opacity:.55;transform:skewY(0deg) scaleX(.92)}70%{opacity:1;transform:rotate(-13deg) scaleX(.84)}73.333%{opacity:1;transform:rotate(22deg) scaleX(.35)}76.667%{opacity:1;transform:rotate(48deg) scaleX(.20)}80%{opacity:1;transform:rotate(-37deg) scaleX(.28)}83.333%{opacity:1;transform:rotate(-24deg) scaleX(.34)}86.667%{opacity:1;transform:rotate(-14deg) scaleX(.69)}90%{opacity:1;transform:rotate(10deg) scaleX(.88)}93.333%,100%{opacity:1;transform:none}}
+.verified{animation-name:smile}
+@keyframes smile{0%,92%{opacity:0}97%,100%{opacity:1}}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 420 260" role="img" aria-label="A payment card slides down on a turning phone. The Dynamic Island expands and Face ID resolves into a green smile.">
+<defs>
+<linearGradient id="metal"><stop stop-color="#261a2a"/><stop offset=".026" stop-color="#caa1d0"/><stop offset=".052" stop-color="#493949"/><stop offset=".12" stop-color="#f8e5fc"/><stop offset=".68" stop-color="#817384"/><stop offset=".96" stop-color="#efddeb"/><stop offset="1" stop-color="#322a32"/></linearGradient>
+<linearGradient id="wall" x2=".7" y2="1"><stop stop-color="#b1b5ff"/><stop offset=".45" stop-color="#ed9be7"/><stop offset="1" stop-color="#4e418e"/></linearGradient>
+<linearGradient id="paper" x2="1" y2=".7"><stop stop-color="#f4faff"/><stop offset=".4" stop-color="#e3d6fa"/><stop offset=".73" stop-color="#f9c1dc"/><stop offset="1" stop-color="#ffcb79"/></linearGradient>
+<radialGradient id="blue"><stop stop-color="#809ff5"/><stop offset="1" stop-color="#809ff5" stop-opacity="0"/></radialGradient>
+<radialGradient id="pink"><stop stop-color="#ec8bd8"/><stop offset="1" stop-color="#ec8bd8" stop-opacity="0"/></radialGradient>
+<clipPath id="screen"><rect x="77" y="53" width="266" height="530" rx="38"/></clipPath>
+<clipPath id="cc"><rect x="88" y="-27" width="244" height="268" rx="8"/></clipPath>
+<g id="apps"><g fill="#faf7fb"><rect width="38" height="38" rx="9"/><rect x="61" width="38" height="38" rx="9" fill="#86ce9a"/><rect x="122" width="38" height="38" rx="9" fill="#539be3"/><rect x="183" width="38" height="38" rx="9"/></g><circle cx="19" cy="19" r="17" fill="#fff" stroke="#484452" stroke-width="2"/><circle cx="19" cy="19" r="14" fill="none" stroke="#555" stroke-dasharray="1 6"/><path d="M19 6v13l-10 6" fill="none" stroke="#222" stroke-width="2"/><path d="m65 1 26 36m-28-8 33-15" stroke="#fff" stroke-width="6"/><path d="m79 7 9 23-10-5-6 5z" fill="#3086e9"/><circle cx="146" cy="14" r="6" fill="#ffda62"/><path d="M130 26q-5-9 4-10 6-10 13-2 10-1 8 9-1 4-8 4z" fill="white"/><path d="m187 17 15-13 15 13h-4v13h-22V17z" fill="#ffbd4d"/><g fill="white" font-size="8" text-anchor="middle"><text x="19" y="51">Clock</text><text x="80" y="51">Maps</text><text x="141" y="51">Weather</text><text x="202" y="51">Home</text></g></g>
+</defs>
+<g class="phone">
+<rect x="64" y="42" width="288" height="557" rx="46" fill="url(#metal)" stroke="#dfcfe0" stroke-width="1.7"/>
+<rect x="69" y="45" width="281" height="552" rx="43" fill="#0a080c" stroke="#262128" stroke-width="2"/>
+<path d="M63 151v23m0 23v34" stroke="#977b98" stroke-width="3"/>
+<g clip-path="url(#screen)">
+<rect x="77" y="53" width="266" height="530" fill="url(#wall)"/>
+<use href="#apps" x="98" y="116"/><g fill="white" font-size="8" text-anchor="middle"><text x="118" y="171">Calendar</text><text x="180" y="171">Photos</text><text x="240" y="171">Camera</text><text x="300" y="171">Mail</text></g>
+<use href="#apps" x="98" y="185"/><use href="#apps" x="98" y="253"/>
+<g class="card" clip-path="url(#cc)">
+<rect x="88" y="-27" width="244" height="268" fill="url(#paper)"/>
+<ellipse cx="149" cy="202" rx="126" ry="103" fill="url(#blue)"/><ellipse cx="241" cy="151" rx="97" ry="87" fill="url(#pink)"/>
+<g fill="none" stroke="#846d55" opacity=".62"><circle cx="283" cy="207" r="16"/><circle cx="302" cy="207" r="16"/></g><text x="293" y="232" fill="#987a62" text-anchor="middle" font-size="7">mastercard</text>
+<path d="M110 87q-6-5-10 0-4 6 1 14 3 5 6 2 3-1 6 1 4 0 7-7-7-4-1-11-4-3-9 1zm-1-3q0-6 6-8 0 6-6 8z" fill="none" stroke="#9f9aa8" stroke-width=".8"/>
+</g>
+<text x="115" y="76" font-size="12" font-weight="600">9:41</text>
+<g fill="#17151b"><path d="M267 74v-3h3v3zm4 0v-5h3v5zm4 0v-7h3v7zm4 0v-9h3v9z"/><path d="M286 68q8-6 15 0l-2 2q-5-4-11 0zm4 4q4-4 8 0l-4 4z"/><rect x="305" y="66" width="15" height="8" rx="2"/><rect x="321" y="68" width="1.5" height="4"/></g>
+<rect class="island" x="164" y="59" width="92" height="109" rx="24" fill="#08060d"/>
+<g transform="translate(0 9)">
+<g class="face" fill="none" stroke="#dfdae6" stroke-width="2.3" stroke-linecap="round"><path d="M189 97v-5q0-8 9-8m24 0q9 0 9 8v5m0 15v6q0 8-9 8m-24 0q-9 0-9-8v-6m12-15v5m18-5v5m-9-7v12l-3 2m-5 5q8 8 16-1"/></g>
+<g class="spin" fill="none" stroke="#3aef65"><ellipse cx="210" cy="103" rx="19" ry="23" stroke-width="4"/><ellipse cx="210" cy="103" rx="17" ry="22" stroke-width="1" opacity=".5"/></g>
+<path class="verified" d="M203 96v5m14-5v5m-7-5v9l-2 1m-6 4q8 8 16-1" fill="none" stroke="#41eb69" stroke-width="2" stroke-linecap="round"/>
+</g></g></g>
+</svg>
+</body>
+</html>

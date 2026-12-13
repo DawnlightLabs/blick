@@ -1,0 +1,54 @@
+[
+  {
+    "question_id": "251-1",
+    "question": "Which daily activity is not shown in the video?",
+    "options": [
+      "A. Cleaning the floor.",
+      "B. Eating a meal.",
+      "C. Ironing clothes.",
+      "D. Cooking."
+    ],
+    "answer": "B",
+    "url": "https://www.youtube.com/watch?v=1sTQOxXFO44",
+    "runs": [
+      {
+        "condition": "1_fps",
+        "pred_choice": "C",
+        "frames_sent": 82,
+        "prompt_tokens": 91275
+      },
+      {
+        "condition": "blick_bal_hb",
+        "pred_choice": "B",
+        "frames_sent": 55,
+        "prompt_tokens": 61311
+      }
+    ]
+  },
+  {
+    "question_id": "268-2",
+    "question": "What color clothing is the protagonist wearing while carrying a tripod over his shoulder?",
+    "options": [
+      "A. Yellow.",
+      "B. Black.",
+      "C. Orange.",
+      "D. Blue."
+    ],
+    "answer": "B",
+    "url": "https://www.youtube.com/watch?v=27YZLpw0M98",
+    "runs": [
+      {
+        "condition": "1_fps",
+        "pred_choice": "A",
+        "frames_sent": 103,
+        "prompt_tokens": 114567
+      },
+      {
+        "condition": "blick_bal_hb",
+        "pred_choice": "B",
+        "frames_sent": 54,
+        "prompt_tokens": 60172
+      }
+    ]
+  }
+]

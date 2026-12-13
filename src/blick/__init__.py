@@ -2,29 +2,43 @@
 
 from __future__ import annotations
 
-from blick.codec import CodecFrameSignals, CodecSignalExtractor
+from blick.codec import (
+    CodecFrameSignals,
+    CodecSignalExtractor,
+    UnsupportedCodecError,
+    extract_codec_signals_v3,
+    transcode_to_h264,
+)
 from blick.model import (
     DEFAULT_MODEL_FILENAME,
     DEFAULT_MODEL_REPO,
     OPERATING_POINTS,
     BlickNanoSession,
     BlickPrediction,
+    crop_box,
     download_model,
 )
-from blick.stream import BlickStream, StreamConfig, TriggerEvent
+from blick.sheet import ContactSheet
+from blick.stream import PRESETS, BlickEvent, BlickWatcher, watch
 
 __all__ = [
-    "BlickNanoSession",
-    "BlickPrediction",
-    "BlickStream",
-    "CodecFrameSignals",
-    "CodecSignalExtractor",
     "DEFAULT_MODEL_FILENAME",
     "DEFAULT_MODEL_REPO",
     "OPERATING_POINTS",
-    "StreamConfig",
-    "TriggerEvent",
+    "PRESETS",
+    "BlickEvent",
+    "BlickNanoSession",
+    "BlickPrediction",
+    "BlickWatcher",
+    "CodecFrameSignals",
+    "CodecSignalExtractor",
+    "ContactSheet",
+    "UnsupportedCodecError",
+    "crop_box",
     "download_model",
+    "extract_codec_signals_v3",
+    "transcode_to_h264",
+    "watch",
 ]
 
 __version__ = "0.1.0"

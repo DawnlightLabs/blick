@@ -1,0 +1,40 @@
+---
+// Video-MME accuracy against prompt tokens, drawn from the same numbers as the ledger above it.
+import { VIDEOMME } from "../lib/data";
+const W = 560, H = 300, L = 48, R = 24, T = 18, B = 44;
+const X0 = 1.5, X1 = 3.5, Y0 = 70, Y1 = 85;
+const x = (v: number) => L + ((v - X0) / (X1 - X0)) * (W - L - R);
+const y = (v: number) => T + (1 - (v - Y0) / (Y1 - Y0)) * (H - T - B);
+const place: Record<string, { dx: number; dy: number; anchor: string }> = {
+  "1 FPS": { dx: -14, dy: 5, anchor: "end" },
+  "Blick balanced": { dx: 14, dy: 18, anchor: "start" },
+  "Blick high-recall": { dx: 14, dy: -10, anchor: "start" },
+};
+---
+<figure class="chart">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Video-MME accuracy against prompt tokens. Both Blick settings sit above and to the left of 1 FPS.">
+    {[70, 75, 80, 85].map((v) => (
+      <g>
+        <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="rgba(25,27,29,.14)" />
+        <text x={L - 10} y={y(v) + 4} text-anchor="end" font-size="12" fill="rgba(25,27,29,.68)">{v}%</text>
+      </g>
+    ))}
+    {[1.5, 2, 2.5, 3, 3.5].map((v) => (
+      <text x={x(v)} y={H - B + 22} text-anchor="middle" font-size="12" fill="rgba(25,27,29,.68)">{v.toFixed(1)}M</text>
+    ))}
+    {VIDEOMME.points.map((p,i) => {
+      const at = place[p.label];
+      return (
+        <g class="point" style={"--delay:"+(i*150)+"ms"}>
+          <path class="guides" d={`M ${L} ${y(p.acc)} H ${x(p.tokensM)} V ${H-B}`} pathLength="1" fill="none" stroke="#59715C" stroke-opacity=".46"/>
+          <circle cx={x(p.tokensM)} cy={y(p.acc)} r="7" fill={p.blick ? "#59715C" : "#FCF8F5"} stroke={p.blick ? "#59715C" : "#191B1D"} stroke-width="1.5" />
+          <text x={x(p.tokensM) + at.dx} y={y(p.acc) + at.dy} text-anchor={at.anchor} font-size="14" fill={p.blick ? "#59715C" : "#191B1D"}>
+            {p.label} · {p.acc.toFixed(1)}%
+          </text>
+        </g>
+      );
+    })}
+  </svg>
+  <figcaption>Accuracy against total prompt tokens for 35 videos. Up and to the left is better.</figcaption>
+</figure>
+

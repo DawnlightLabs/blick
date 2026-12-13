@@ -1,0 +1,86 @@
+---
+/* Draw the two wings at successive phases of a banked swallow's downstroke. */
+function pose(i:number){
+  const phase=i*Math.PI/4;
+  const wing=(far:boolean)=>{
+    const lift=Math.cos(phase+(far ? .28 : 0))*(far ? .84 : 1);
+    const tipX=far ? 30 : 10;
+    const rootY=56, elbowY=rootY-32*lift;
+    const tipY=rootY-48*lift+6*Math.sin(phase);
+    const side=lift>0 ? -1 : 1;
+    return [
+      "M 73 55",
+      "Q 60 "+(elbowY+side*8)+" 48 "+elbowY,
+      "Q 35 "+(elbowY+2*side)+" "+tipX+" "+tipY,
+      "Q 34 "+(elbowY-10*side)+" 46 "+(elbowY-12*side),
+      "L 45 "+(elbowY-14*side),
+      "Q 52 "+(rootY-side*6)+" 68 "+(rootY-side*3)+" Z"
+    ].join(" ");
+  };
+  return {near:wing(false),far:wing(true),rise:Math.round(6*Math.cos(phase))};
+}
+const flight=Array.from({length:9},(_,i)=>pose(i));
+---
+<figure class="flight" aria-label="Swallow in flight">
+  <div aria-hidden="true">
+    {flight.map((bird,i)=>(
+      <svg viewBox="0 0 110 122" style={"--step:"+i}>
+        <g transform={"translate(0,"+bird.rise+")"}>
+          <path d={bird.far} opacity=".65"/>
+          <path d="M 2 47 Q 26 54 44 53 C 61 50 66 52 75 49 Q 84 44 90 51 L 102 53 L 90 55 Q 79 64 55 61 L 39 59 L 4 72 L 27 56 Z"/>
+          <path d={bird.near}/>
+          <circle cx="85" cy="51" r="1.2" fill="var(--ink)"/>
+        </g>
+      </svg>
+    ))}
+  </div>
+</figure>
+<style>
+  .flight{padding:0 var(--gutter) 0;border-bottom:1px solid var(--paper-line)}
+  .flight div{display:flex;gap:1.4vw;padding:2vw 0}
+  svg{width:100%;min-width:0;fill:var(--paper);overflow:visible}
+  .flight{overflow:hidden}
+  .flight svg:hover{fill:var(--sky)}
+  @media(prefers-reduced-motion:no-preference){
+    .exposed svg{animation:arrive 1.1s cubic-bezier(.16,.78,.26,1) calc(var(--step)*75ms) backwards}
+    @keyframes arrive{
+      from{transform:translate(-125%,40%) rotate(-14deg);opacity:0}
+      60%{opacity:1}
+      to{transform:none}
+    }
+  }
+  @media(max-width:700px){
+    .flight div{padding:22px 0}
+    svg:nth-child(even){display:none}
+  }
+</style>
+<script>
+  const flock=document.querySelector<HTMLElement>(".flight")!;
+  const birds=Array.from(flock.querySelectorAll("g"));
+  const poses=birds.map(group=>({
+    y:group.getAttribute("transform")!,
+    wings:Array.from(group.querySelectorAll("path"),p=>p.getAttribute("d")!)
+  }));
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+  let tick=0, timer=0, visible=false;
+  function flap(){
+    birds.forEach((group,i)=>{
+      const pose=poses[(i+tick)%8];
+      group.setAttribute("transform",pose.y);
+      const paths=group.querySelectorAll("path");
+      for(const n of [0,2]) paths[n].setAttribute("d",pose.wings[n]);
+    });
+  }
+  function sync(){
+    clearInterval(timer);
+    if(reduce.matches){tick=0;flap();return;}
+    if(visible && !document.hidden && !flock.matches(":hover")){
+      timer=window.setInterval(()=>{tick=(tick+1)%8;flap();},130);
+    }
+  }
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(flock);
+  flock.addEventListener("mouseenter",sync);
+  flock.addEventListener("mouseleave",sync);
+  document.addEventListener("visibilitychange",sync);
+  reduce.addEventListener("change",sync);
+</script>

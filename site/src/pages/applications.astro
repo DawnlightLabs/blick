@@ -1,0 +1,132 @@
+---
+import UsageMark from "../components/UsageMark.astro";
+import Comparisons from "../components/Comparisons.astro";
+import Site from "../layouts/Site.astro";
+import { LINKS, SPEED } from "../lib/data";
+import "../styles/applications.css";
+
+
+const limits = [
+  ["Terminal and CI output", "Blick missed all five updates. x264 can encode text without motion vectors. Read the process output directly."],
+  ["Flat pop-ins and flashes under 200 ms", "With little motion, Blick may trigger when a flash disappears."],
+  ["PNG screenshots and non-H.264 streams", "Blick needs H.264 motion vectors."],
+  ["One-off clips under 30 seconds", "Upload the clip directly to your vision model."]
+];
+---
+<Site path="/applications" title="Applications · Blick" description="Where Blick helps video and desktop agents, what we measured on CPU, and which changes it misses.">
+  <div class="applications shell">
+    <header class="app-intro">
+      <div>
+        <h1>Applications</h1>
+        <p>From UI testing to live video, see where motion matters.</p>
+      </div>
+      <figure class="sequence" aria-label="Four successive exposures of a galloping horse">
+        {[0,3,6,9].map((n,i)=><span aria-hidden="true" style={"--x:"+(n%4)*100/3+"%;--y:"+Math.floor(n/4)*50+"%;--i:"+i}></span>)}
+        <figcaption><a href="https://commons.wikimedia.org/wiki/File:Muybridge_horse_gallop_animated.gif">Horse in motion by Eadweard Muybridge</a></figcaption>
+      </figure>
+    </header>
+    <Comparisons />
+    <section id="uses" aria-labelledby="use-title">
+      <h2 id="use-title">Where Blick helps</h2>
+
+      <details id="ui" class="use">
+        <summary><span>UI testing</span><small>3+ frames for 10 of 13 changes lasting at least 0.5 s</small></summary>
+        <div class="use-body">
+      <div>
+        <p>One screenshot per second can miss the start of a notification or skip straight to the end of an animation.</p>
+        <p>Use a burst to capture the moving region at the trigger, then again 100 ms and 250 ms later.</p>
+        <pre><code>blick.watch("ui.mp4",
+    burst=3, crop_roi=True)</code></pre>
+      </div>
+      <div>
+        <h3>Dynamic Island</h3>
+        <p>In a 105-second recording, Blick captured at least three frames for <strong>10/13</strong> changes lasting 0.5 seconds or longer. Sampling at 1 FPS did so for <strong>3/13</strong>. Estimated LLM usage<UsageMark /> fell 28%, from 126,776 image tokens at 1 FPS to 91,761 with Blick.</p>
+        <p class="caveat">For animations under 0.5 seconds, only 2/19 yielded three frames.</p>
+        <h3>Windows notifications</h3>
+        <p>Blick caught <strong>3/3</strong> notifications. The first frame arrived in 25 ms versus 661 ms at 1 FPS. Over 40 seconds, estimated LLM usage<UsageMark /> fell 80%, from 53,360 image tokens at 1 FPS to 10,480 with <code>balanced</code>.</p>
+        <p class="caveat">Of three flat modals that appeared for one second, <code>balanced</code> missed two and <code>high_recall</code> missed one.</p>
+        <p class="basis"><a href={LINKS.examples}>View the comparisons</a></p>
+      </div>
+        </div>
+      </details>
+
+      <details id="desktop" class="use">
+        <summary><span>Desktop agents</span><small>18 idle wake-ups instead of 143</small></summary>
+        <div class="use-body">
+      <div>
+        <p>Computer-use agents can spend most of a session checking a screen that hasn’t changed.</p>
+        <p>Call <code>wait_for_visual_change()</code> through <code>blick-mcp</code>. A 6-second heartbeat supplies a fresh reference frame during quiet periods.</p>
+        <p class="caveat">Screen watching needs the local server (<code>stdio</code>, the default). Web chat apps can connect to <code>blick-mcp --transport streamable-http</code>, which reads public H.264 video URLs only.</p>
+      </div>
+      <div>
+        <h3>Four minutes on a real desktop</h3>
+        <p>Blick made <strong>18</strong> idle wake-ups versus <strong>143</strong> at 1 FPS, about 8× fewer. Median detection time fell from 433 ms to 100 ms. Estimated LLM usage<UsageMark /> fell 74%, from 266,448 image tokens at 1 FPS to 68,759 with Blick.</p>
+        <p class="caveat">Blick caught 60/96 changes within 1.5 seconds. Sampling at 1 FPS eventually caught all 96/96.</p>
+      </div>
+        </div>
+      </details>
+
+      <details id="streams" class="use">
+        <summary><span>Multi-stream video</span><small>1.5–1.7× the throughput of RGB-Diff</small></summary>
+        <div class="use-body">
+      <div>
+        <p>Converting every frame to RGB for comparison takes CPU time on each camera feed.</p>
+        <p>Read motion vectors from concurrent H.264 streams on the CPU. Blick still decodes to YUV to access those vectors.</p>
+      </div>
+      <div>
+        <h3>720p streams at 30 fps</h3>
+        <p>On our laptop CPU, throughput was equivalent to <strong>24</strong> real-time streams with Blick versus <strong>14</strong> with RGB-Diff. Across runs, Blick reached 1.5–1.7× the throughput.</p>
+        <p class="caveat">Both methods leveled off past four processes as H.264 decoding took most of the CPU time.</p>
+      </div>
+        </div>
+      </details>
+
+      <details id="devices" class="use">
+        <summary><span>Robotics & wearables</span><small>0.81 ms inference on a laptop CPU</small></summary>
+        <div class="use-body">
+      <div>
+        <p>A camera can keep producing frames while a robot is stationary. A larger vision model may only need to wake when something moves.</p>
+        <p>Use the 2.35 MB INT8 ONNX model as a visual interrupt. The trigger requires no RGB conversion or pixel analysis.</p>
+      </div>
+      <div>
+        <h3>CPU timing</h3>
+        <p>Model inference took <strong>{SPEED.modelMs}</strong> per frame. The full 720p pipeline took {SPEED.pipelineMs} per frame ({SPEED.pipelineFps}), including decoding, motion vectors and frame selection.</p>
+        <p class="caveat">These measurements come from a laptop CPU. Power use and performance on a robot or wearable remain untested.</p>
+      </div>
+        </div>
+      </details>
+
+      <details id="live" class="use">
+        <summary><span>Live video copilots</span><small>41.9% fewer Gemini prompt tokens on Video-MME</small></summary>
+        <div class="use-body">
+      <div>
+        <p>A copilot needs the action and enough context to answer questions about the rest of the scene.</p>
+        <p>Start with <code>balanced</code> at 0.45 and a 6-second heartbeat. Use the FiLM region of interest to bring a small moving detail into view.</p>
+      </div>
+      <div>
+        <h3>Video-MME</h3>
+        <p>Across 105 questions on 35 videos, Gemini 3.5 Flash-Lite scored <strong>78.1%</strong> with Blick versus <strong>75.2%</strong> at 1 FPS with 41.9% fewer prompt tokens. Average latency fell from 24.46 s to 13.86 s (1.76× faster).</p>
+        <p class="caveat">In this recorded-video test, Gemini counted 1,885,596 input tokens with Blick versus 3,244,897 at 1 FPS. The total includes the questions and images. Blick sent 1,692 frames instead of 2,918.</p>
+        <a href="/#benchmarks">See the benchmarks</a>
+      </div>
+        </div>
+      </details>
+
+    </section>
+    <section id="limits">
+      <div><h2>When Not to Use Blick</h2></div>
+      <div>
+        {limits.map(([title,detail])=><div class="exception"><h3>{title}</h3><p>{detail}</p></div>)}
+        <a href="/#start">Get started with Blick</a>
+      </div>
+    </section>
+  </div>
+</Site>
+<script>
+  function openLinkedUse() {
+    const item = document.getElementById(location.hash.slice(1));
+    if (item instanceof HTMLDetailsElement) item.open = true;
+  }
+  openLinkedUse();
+  window.addEventListener("hashchange",openLinkedUse);
+</script>

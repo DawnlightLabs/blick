@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Blick">
+  <title>Blick</title>
+  <path d="M8 128C58 44 198 44 248 128C198 212 58 212 8 128Z" fill="#59715C"/>
+  <circle cx="170" cy="128" r="46" fill="#A8DAF9"/>
+  <circle cx="157" cy="128" r="45" fill="#59715C"/>
+</svg>

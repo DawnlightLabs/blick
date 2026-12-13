@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use Blick-Nano, please cite it as below."
+type: software
+title: "Blick-Nano"
+abstract: "Codec-native peripheral vision for streaming Video-LLMs and screen agents: a 2.35 MB model that reads H.264 motion vectors on the CPU and selects only the frames that matter."
+version: "1.0.1"
+date-released: "2026-12-13"
+license: Apache-2.0
+repository-code: "https://github.com/DawnlightLabs/blick"
+url: "https://huggingface.co/DawnlightLabs/blick-nano"
+authors:
+  - given-names: Amaan
+    family-names: Syed
+    affiliation: "Dawnlight Labs"
+    orcid: "https://orcid.org/0009-0001-1206-7195"
+  - given-names: Sairaj
+    family-names: Jawalikar
+    affiliation: "Dawnlight Labs"
+keywords:
+  - video
+  - motion-vectors
+  - h264
+  - peripheral-vision
+  - vlm
+  - mcp

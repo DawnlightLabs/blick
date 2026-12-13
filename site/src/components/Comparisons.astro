@@ -1,0 +1,154 @@
+---
+import UsageMark from "./UsageMark.astro";
+import wins from "../lib/wins.json";
+import morph from "../lib/morph.json";
+import single from "../reconstructions/single.html?raw";
+import burst from "../reconstructions/burst.html?raw";
+const outputs = [single, burst];
+const format = (n:number)=>n.toLocaleString("en-US");
+const names = ["1 FPS", "Blick burst=3"];
+// Keep output inert and isolated, including before the first replay.
+const isolate = (html:string)=>html.replace(/<!doctype html>(?:<html><head>)?/i,`$&<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">`);
+---
+<section id="comparisons" aria-labelledby="comparison-title">
+  <h2 id="comparison-title">One second of motion</h2>
+  <p class="summary">Two GPT-6.3 Astra runs recreated the same payment animation. One used a frame layout the model chose. The other used a sheet built around a Blick trigger.</p>
+  <div class="film">
+    {[
+      ["reference","Original","30 fps"],
+      ["agent","Agent’s choice","16 frames"],
+      ["blick","Blick","1 sheet (30 frames)"]
+    ].map(([id,label,n])=><figure>
+      <figcaption>{label}<small>{n}</small></figcaption>
+      <div class="still" role="img" aria-label={label+" payment animation"} style={"--strip:url(/proof/"+id+".webp)"}></div>
+    </figure>)}
+  </div>
+  <div class="film-controls">
+    <button type="button" id="play-film" class="button button-sage">Play</button>
+    <input type="range" min="0" max="29" value="0" id="exposure" aria-label="Scrub all three animations"/>
+    <output id="timecode" for="exposure">0.000 s</output>
+  </div>
+  <p class="finding">Both caught the expanding pill and the final green smile. The agent’s sheet preserved more icon detail. Blick’s version kept the purple phone edge, but reduced the spinning rings to a single ellipse.</p>
+  <details class="proof">
+    <summary>Input sheets, usage and timing</summary>
+    <p>We specified the same second in a 105-second recording. The baseline model chose 16 frames and a three-column layout. A local script extracted them. For Blick we took the first balanced trigger after 18 s, backed up three frames and packed 30 consecutive full frames into a sheet.</p>
+    <div class="questions">
+      {[
+        ["agent","Agent’s choice","16 × 640 px","21,887 input tokens (0 cached) · 5,177 output","125.2 s to generate HTML. Planning took 17.1 s and extraction took 0.6 s."],
+        ["blick","Blick","30 × 256 px","20,507 input tokens (17,920 cached) · 2,696 output","78.3 s to generate HTML. Trigger detection and sheet creation took 3.0 s."]
+      ].map(([id,label,tiles,tokens,timing])=><article>
+        <h4>{label}</h4>
+        <p><a href={"/proof/"+id+"-input.jpg"}>View sheet</a> · {tiles} wide per frame</p>
+        <p>{tokens}</p>
+        <p>{timing}</p>
+        <p><a href={"/proof/"+id+".html.txt"}>Read generated HTML</a></p>
+      </article>)}
+    </div>
+    <p class="caveat">The separate planning call used 18,972 input tokens (14,080 cached) and 47 output tokens. Codex CLI reported input tokens including cached context and instructions. Times include CLI startup and network delays. One run per sheet, with different tile sizes, cache hits and output lengths. This tests a known moment and cannot establish a general speed or cost advantage.</p>
+    <p>Both runs used GPT-6.3 Astra at medium reasoning effort with this prompt.</p>
+    <blockquote>Recreate the one-second UI animation in the attached timestamped sheet end to end. The source spans 18.166667 to 19.166667 seconds (30 fps). Read left to right, then down. Use only the attached image, no tools or external assets. Return only a complete standalone HTML document as your final response. Use HTML, inline SVG and CSS only. Fit 420x260 on black. Use CSS keyframes with a one-second duration, infinite loop, zero delays, so playback can be scrubbed. Do not embed source frames.</blockquote>
+  </details>
+  <details class="proof">
+    <summary>Earlier blind test · 1 FPS versus a three-frame burst</summary>
+    <div class="comparison-head">
+      <p class="summary">Two {morph.model} agents saw only the frames below.</p>
+      <button class="button button-sage" type="button" id="replay">Replay both</button>
+    </div>
+    <div class="outputs">
+      {morph.runs.map((run,i)=><article>
+        <h3>{names[i]}</h3>
+        <p class="cost">{run.frames.length} {i?"ROI crops":"frame"}</p>
+        <div class="window">
+          <iframe sandbox="" title={names[i]+" reconstruction"} referrerpolicy="no-referrer" srcdoc={isolate(outputs[i])} width="420" height="260"></iframe>
+        </div>
+        <p class="observation">{run.observation}</p>
+        <button type="button" class="single" aria-label={"Replay "+names[i]}>Replay</button>
+      </article>)}
+    </div>
+
+  <p class="budget"><strong>28% lower estimated LLM usage<UsageMark /></strong> over the full 105 seconds. Smaller crops reduced image tokens from 126,776 at 1 FPS to 91,761 with Blick.</p>
+  <details class="proof">
+    <summary>Original clip and input frames</summary>
+    <div class="evidence">
+      <figure>
+        <video controls playsinline muted preload="metadata" src="/proof/source.mp4" aria-label="Original one-second animation"></video>
+        <figcaption>Source recording · 18.15–19.15 s at 30 fps</figcaption>
+      </figure>
+      <div>
+        {morph.runs.map((run,i)=><div>
+          <h4>{names[i]}</h4>
+        <div class="inputs">
+          {run.frames.map(f=><a href={"/proof/"+f.index+".png"} aria-label={"Open frame "+f.index+" at "+f.seconds+" seconds"}>
+            <img width={f.width} height={f.height} loading="lazy" alt={"Input frame "+f.index} src={"/proof/"+f.index+".png"}/>
+            <small>{f.seconds.toFixed(3)} s</small>
+          </a>)}
+        </div>
+
+        </div>)}
+      </div>
+    </div>
+    <p class="caveat">The baseline sampled frame 570 at 1280 × 720. Blick selected frames 548, 551 and 556, cropped to 1000 × 639 from (140, 24). <a href="/proof/frames.json">Frame metadata</a></p>
+  </details>
+  <details class="proof">
+    <summary>Blind test prompt and settings</summary>
+    <p>Each agent received the same prompt and neutral filenames, without timestamps, the video, repository context or the other output.</p>
+    <blockquote>{morph.prompt}</blockquote>
+    <p>We ran <code>blick.watch(..., burst=3, crop_roi=True)</code> on the full recording with the balanced preset.</p>
+  </details>
+  </details>
+  <details class="proof">
+    <summary>Two Video-MME questions Blick got right</summary>
+  <p class="summary">These are two of five questions where Gemini 3.5 Flash-Lite switched to the correct answer with fewer frames and prompt tokens. Gemini reported one input total for all three questions about each video.</p>
+  <div class="questions">
+    {wins.map(q=>(
+      <article>
+        <a class="source" href={q.url}>Video-MME {q.question_id}</a>
+        <h4>{q.question}</h4>
+        <ul>{q.options.map(option=><li>{option}</li>)}</ul>
+        <p class="truth">Ground truth <b>{q.answer}</b></p>
+        <div class="pair">
+          {q.runs.map((r,i)=><div>
+            <h5>{i?"Blick Balanced":"1 FPS"}</h5>
+            <p class="answer">{r.pred_choice} <span>{r.pred_choice===q.answer?"Correct":"Incorrect"}</span></p>
+            <small>{r.frames_sent} frames<br/>{format(r.prompt_tokens)} prompt tokens</small>
+          </div>)}
+        </div>
+      </article>
+    ))}
+  </div>
+  <p class="basis">Balanced used a 0.45 threshold and a 6-second heartbeat. <a href="https://huggingface.co/datasets/lmms-lab/Video-MME">Official questions</a> · <a href="/#benchmarks">All benchmark results</a></p>
+
+  </details>
+</section>
+<script>
+  import "../lib/comparisonFilm";
+  const frames = document.querySelectorAll<HTMLIFrameElement>(".window iframe");
+  const replay = document.querySelector<HTMLButtonElement>("#replay")!;
+  const original = document.querySelector<HTMLVideoElement>(".evidence video")!;
+  const sources = Array.from(frames,f=>f.srcdoc);
+  // Scale the rendered page without changing its 420 × 260 layout.
+  const resize = new ResizeObserver(entries=>{
+    for (const entry of entries) {
+      const iframe = entry.target.querySelector("iframe")!;
+      iframe.style.transform = "scale(" + entry.contentRect.width / 420 + ")";
+    }
+  });
+  frames.forEach(frame=>resize.observe(frame.parentElement!));
+  function playPair(){
+    frames.forEach((frame,i)=>{frame.srcdoc=sources[i];});
+    if (original.closest("details")?.open) {
+      original.currentTime=0;
+      original.play().catch(()=>{});
+    }
+  }
+  replay.onclick=playPair;
+  document.querySelectorAll<HTMLButtonElement>("#comparisons .single").forEach((button,i)=>{
+    button.onclick=()=>{frames[i].srcdoc=sources[i];};
+  });
+  const observer = new IntersectionObserver(entries=>{
+    if(!entries[0].isIntersecting)return;
+    observer.disconnect();
+    if(matchMedia("(min-width:821px) and (prefers-reduced-motion:no-preference)").matches)playPair();
+  },{threshold:.35});
+  observer.observe(frames[0]);
+</script>

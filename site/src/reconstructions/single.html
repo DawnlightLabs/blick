@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wallet</title>
+<style>
+*{margin:0}body{background:black;overflow:hidden}svg{display:block;width:100vw;height:100vh}
+#ring{transform-origin:670px 335px;animation:turn 3.4s linear infinite}
+@keyframes turn{0%,100%{transform:rotate(-22deg) scaleX(.29)}25%{transform:rotate(68deg) scaleX(.88)}50%{transform:rotate(158deg) scaleX(.29)}75%{transform:rotate(248deg) scaleX(.88)}}
+#glow{animation:pulse 1.7s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.53}}
+@media(prefers-reduced-motion:reduce){#ring,#glow{animation-play-state:paused}}
+</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="none" role="img" aria-label="Purple phone displaying a payment card and a spinning green ring">
+<defs>
+<linearGradient id="bg" x2=".4" y2="1"><stop stop-color="#02060c"/><stop offset="1"/></linearGradient>
+<linearGradient id="edge" x2=".12" y2="1"><stop stop-color="#100b18"/><stop offset=".045" stop-color="#96769a"/><stop offset=".056" stop-color="#080510"/><stop offset=".07" stop-color="#c5a0d2"/><stop offset=".095" stop-color="#ffeaff"/><stop offset=".124" stop-color="#fce7ff"/><stop offset=".13" stop-color="#0d0816"/><stop offset=".18" stop-color="#0e0916"/><stop offset=".19" stop-color="#553857"/><stop offset=".31" stop-color="#af8eb6"/><stop offset="1" stop-color="#806489"/></linearGradient>
+<linearGradient id="rim"><stop stop-color="#ffedff"/><stop offset=".015" stop-color="#262032"/><stop offset=".07" stop-color="#fff"/><stop offset=".55" stop-color="#eae3ff"/><stop offset=".97" stop-color="#4e4157"/><stop offset="1" stop-color="#cec0df"/></linearGradient>
+<linearGradient id="black"><stop stop-color="#191029"/><stop offset=".84" stop-color="#030006"/></linearGradient>
+<linearGradient id="card" x2="1" y2=".6"><stop stop-color="#edf6ff"/><stop offset=".38" stop-color="#f3e1ff"/><stop offset=".74" stop-color="#fff4fa"/><stop offset="1" stop-color="#ffdfcc"/></linearGradient>
+<radialGradient id="blue"><stop stop-color="#6794fc"/><stop offset="1" stop-color="#659bff" stop-opacity="0"/></radialGradient>
+<radialGradient id="rose"><stop stop-color="#e77abc"/><stop offset="1" stop-color="#e676bf" stop-opacity="0"/></radialGradient>
+<radialGradient id="orange"><stop stop-color="#ffac57"/><stop offset="1" stop-color="#ffa457" stop-opacity="0"/></radialGradient>
+<radialGradient id="lens"><stop stop-color="#25224c"/><stop offset=".18" stop-color="#040419"/><stop offset=".72" stop-color="#0f0a19"/><stop offset="1" stop-color="#080411"/></radialGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="2.5"/></filter><filter id="blur" x="-100%" width="300%" y="-100%" height="300%"><feGaussianBlur stdDeviation="12"/></filter>
+<filter id="shadow" x="-60%" y="-60%" width="220%" height="250%"><feDropShadow dx="8" dy="45" stdDeviation="55" flood-color="#291432" flood-opacity=".52"/></filter>
+<filter id="shade"><feDropShadow dy="2" stdDeviation="25" flood-opacity=".3"/></filter>
+<path id="panel" d="M271 765L273 272Q273 241 301 244L1011 304Q1035 306 1035 337L1039 765Z"/>
+<clipPath id="mask"><use href="#panel"/></clipPath>
+<clipPath id="orb"><rect x="613" y="252" width="114" height="167" rx="55" transform="rotate(-17 670 335)"/></clipPath>
+</defs>
+<path fill="url(#bg)" d="M0 0H1280V720H0Z"/>
+<path fill="url(#edge)" d="M130 725L132 268Q130 95 241 72L332 55 312 725Z"/>
+<path fill="#080610" stroke="url(#rim)" stroke-width="5" d="M191 745L194 252Q194 42 373 58L941 119Q1091 132 1092 334L1096 745"/>
+<path fill="url(#black)" stroke="#302939" stroke-width="2" d="M206 745L208 244Q208 55 360 69L946 129Q1081 146 1085 326L1088 745"/>
+<path fill="#f6f5f6" d="M235 745L236 255Q236 87 370 102L951 160Q1063 170 1065 321L1069 745Z"/>
+<path fill="#62507d" opacity=".5" d="M132 285L207 275V292L132 302Z"/><path stroke="#92879c" stroke-width="12" opacity=".55" d="M929 115L930 129"/>
+<path stroke="#15121a" stroke-width="6" d="M591 96L748 113"/>
+<g stroke="#120919" stroke-width="5" fill="url(#rim)"><rect x="154" y="479" width="19" height="86" rx="8"/><rect x="148" y="643" width="25" height="140" rx="15"/></g>
+<g fill="#94789e" stroke="#c6a7ce"><rect x="149" y="479" width="13" height="86" rx="7"/><rect x="143" y="645" width="22" height="140" rx="14"/></g>
+<g filter="url(#soft)" transform="skewY(5)"><text x="400" y="157" text-anchor="middle" font-family="Arial,sans-serif" font-size="40" font-weight="700" fill="#1d1926" transform="translate(0 -15) scale(1 1.1)">9:41</text>
+<path stroke="#111" stroke-width="7" stroke-linecap="round" d="M848 158v-6m10 6v-11m11 11v-18m12 18v-27M902 137q12-11 26 0M909 146q6-6 13 0M915 155h1"/>
+<rect x="950" y="135" width="44" height="22" rx="5"/><rect x="996" y="141" width="4" height="9"/></g>
+<use href="#panel" fill="url(#card)" filter="url(#shade)" stroke="#c3bcc7" stroke-width="2"/>
+<g clip-path="url(#mask)"><ellipse cx="430" cy="717" rx="399" ry="415" fill="url(#blue)"/><ellipse cx="899" cy="769" rx="257" ry="316" fill="url(#orange)"/><ellipse cx="727" cy="564" rx="328" ry="352" fill="url(#rose)"/></g>
+<g stroke="#534e60" stroke-width="2" fill="none"><path d="M350 304Q348 286 366 282Q364 300 350 304ZM380 319Q369 303 353 311C343 316 335 295 321 316C308 338 327 374 336 378C341 380 346 370 359 378Q370 388 382 360C366 348 367 327 376 319"/><g stroke="#643320"><circle cx="893" cy="737" r="47"/><circle cx="951" cy="738" r="46"/></g></g>
+<path fill="url(#black)" filter="url(#shadow)" d="M531 240Q531 139 606 145L735 159Q806 166 807 264L808 410Q808 513 729 506L609 500Q530 495 530 387Z"/>
+<ellipse fill="url(#lens)" cx="753" cy="211" rx="22" ry="28"/>
+<g clip-path="url(#orb)"><g id="ring" fill="none" stroke="#22ff62"><ellipse id="glow" cx="670" cy="335" rx="66" ry="78" stroke-width="68" filter="url(#blur)" opacity=".77"/><ellipse cx="670" cy="335" rx="66" ry="78" stroke-width="25" filter="url(#soft)"/><ellipse cx="670" cy="335" rx="66" ry="78" stroke="#4fff74" stroke-width="10"/></g></g>
+<circle cx="1276" cy="4" r="1.6" fill="#da7623"/></svg></body></html>

@@ -1,0 +1,19 @@
+---
+import type { Row } from "../lib/data";
+interface Props { head: string[]; rows: Row[]; caption: string }
+const { head, rows, caption } = Astro.props;
+---
+<div class="ledger-wrap">
+  <table class="ledger">
+    <caption class="sr-only">{caption}</caption>
+    <thead><tr>{head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr class={r.blick ? "is-blick" : undefined}>
+          {r.cells.map((c, i) => (i === 0 ? <th scope="row">{c}</th> : <td data-column={head[i]}>{c}</td>))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+

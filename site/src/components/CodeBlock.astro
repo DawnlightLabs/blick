@@ -1,0 +1,11 @@
+---
+interface Props { code: string; label: string; before?: boolean; copy?: boolean }
+const { code, label, before = false, copy = true } = Astro.props;
+---
+<div class:list={["code", { "is-before": before }]}>
+  <div class="code-label">
+    <span>{label}</span>
+    {copy && <button class="copy" type="button" data-copy={code}>Copy</button>}
+  </div>
+  <pre><code>{code}</code></pre>
+</div>

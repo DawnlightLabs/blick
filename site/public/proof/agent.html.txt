@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card authentication</title>
+<style>
+* { box-sizing: border-box }
+html, body { margin: 0; min-height: 100%; background: #000 }
+body { min-height: 100vh; display: grid; place-items: center }
+.scene {
+  position: relative;
+  width: min(420px, 100vw);
+  aspect-ratio: 420 / 260;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 28% 12%, #02050a, #000 82%);
+  container-type: inline-size;
+}
+.camera {
+  position: absolute;
+  width: 420px;
+  height: 260px;
+  transform-origin: top left;
+  transform: scale(calc(100cqw / 420px));
+}
+.phone {
+  position: absolute;
+  left: 64px;
+  top: 29px;
+  width: 292px;
+  height: 585px;
+  transform-origin: 53% 7%;
+  transform-style: preserve-3d;
+  animation: turn 1s linear 0s infinite;
+}
+svg { display: block; overflow: visible }
+.body, .island { position: absolute; inset: 0; width: 100%; height: 100% }
+.body { transform: translateZ(-.2px) }
+.screen {
+  position: absolute;
+  inset: 11px 12px 11px 13px;
+  overflow: hidden;
+  border-radius: 43px;
+  background: linear-gradient(170deg,#f4edf7,#a34dca 21%,#393347 52%,#17141d);
+}
+.home, .wash, .status { position: absolute; inset: 0; width: 100%; height: 100% }
+.wash { background: linear-gradient(125deg,#ece7ef,#fff 62%,#e5e4e8); animation: wash 1s linear 0s infinite }
+.card {
+  position: absolute;
+  left: 11px;
+  top: 0;
+  width: 245px;
+  height: 163px;
+  border-radius: 7px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px #32243238, inset 0 0 0 .7px #ffffff61;
+  background:
+    radial-gradient(ellipse at 2% 12%,#f6f7fc 1%,transparent 37%),
+    radial-gradient(ellipse at 15% 74%,#8ea9fa 2%,transparent 47%),
+    radial-gradient(ellipse at 53% 39%,#d893eb 4%,transparent 48%),
+    radial-gradient(ellipse at 98% 80%,#ffc688 0%,transparent 54%),
+    radial-gradient(ellipse at 63% 118%,#ede473,transparent 42%),
+    linear-gradient(120deg,#d4e3fb,#c9b4e9 39%,#f49daf 74%,#fce8d4);
+  animation: slide 1s linear 0s infinite;
+}
+.card svg { width: 100%; height: 100% }
+.status { filter: blur(.28px) }
+.island { pointer-events: none; overflow: visible }
+.tile { transform-origin: 146px 19px; animation: grow 1s linear 0s infinite }
+.face { animation: face 1s linear 0s infinite }
+.scan { animation: scan 1s linear 0s infinite }
+.orbit { transform-origin: 146px 62px; animation: spin 1s linear 0s infinite }
+.orbit.second { animation-name: spinTwo }
+.smile { animation: success 1s linear 0s infinite }
+@keyframes turn {
+  0%,6.66% { transform: perspective(850px) translate(0,0) rotateY(0deg) rotateZ(0deg) scale(1) }
+  13.33% { transform: perspective(850px) translate(0,0) rotateY(4deg) rotateZ(.5deg) scale(1.008) }
+  26.67% { transform: perspective(850px) translate(-1px,-2px) rotateY(13deg) rotateZ(2deg) scale(1.045) }
+  40% { transform: perspective(850px) translate(-2px,-3px) rotateY(19deg) rotateZ(3.3deg) scale(1.09) }
+  60% { transform: perspective(850px) translate(-2px,-4px) rotateY(21deg) rotateZ(3.8deg) scale(1.105) }
+  100% { transform: perspective(850px) translate(-2px,-5px) rotateY(22deg) rotateZ(4deg) scale(1.115) }
+}
+@keyframes slide {
+  0% { transform: translateY(-72px) }
+  6.67% { transform: translateY(-24px) }
+  13.33% { transform: translateY(5px) }
+  20% { transform: translateY(24px) }
+  26.67% { transform: translateY(34px) }
+  33.33% { transform: translateY(40px) }
+  40%,100% { transform: translateY(43px) }
+}
+@keyframes wash { 0%,5% {opacity:0} 16% {opacity:.37} 25%,100% {opacity:1} }
+@keyframes grow {
+  0%,12% { transform: scale(1,.24) }
+  16.67% { transform: scale(1.01,.29) }
+  20% { transform: scale(1.04,.46) }
+  26.67% { transform: scale(1.085,.76) }
+  33.33% { transform: scale(1.10,.94) }
+  40%,100% { transform: scale(1.11,1) }
+}
+.pill { animation: pill 1s linear 0s infinite }
+@keyframes pill {0%,13%{opacity:1} 20%,100%{opacity:0}}
+@keyframes face {
+  0%,27% { opacity:0; filter:blur(5px) }
+  33.33% { opacity:.21; filter:blur(2.6px) }
+  40%,60% { opacity:1; filter:blur(.35px) }
+  66%,100% { opacity:0; filter:blur(1px) }
+}
+@keyframes scan { 0%,60%{opacity:0} 66.67%{opacity:.56} 73.33%,100%{opacity:1} }
+@keyframes spin {
+  0%,60% {transform:rotate(-6deg) scaleX(.88)}
+  66.67% {transform:rotate(-12deg) scaleX(.95)}
+  73.33% {transform:rotate(16deg) scaleX(.29)}
+  80% {transform:rotate(-42deg) scaleX(.18)}
+  86.67% {transform:rotate(-13deg) scaleX(.66)}
+  93.33% {transform:rotate(4deg) scaleX(.96)}
+  100% {transform:rotate(0deg) scaleX(1)}
+}
+@keyframes spinTwo {
+  0%,60% {transform:rotate(12deg) scaleX(.75);opacity:0}
+  66.67% {transform:rotate(8deg) scaleX(.82);opacity:.7}
+  73.33% {transform:rotate(27deg) scaleX(.43);opacity:1}
+  80% {transform:rotate(12deg) scaleX(.26);opacity:1}
+  86.67% {transform:rotate(-20deg) scaleX(.29);opacity:1}
+  93.33% {transform:rotate(12deg) scaleX(.80);opacity:.9}
+  98%,100% {transform:scaleX(1);opacity:0}
+}
+@keyframes success { 0%,93%{opacity:0} 97%,100%{opacity:1} }
+</style>
+</head>
+<body>
+<main class="scene" aria-label="A payment card slides onto an iPhone screen. The Dynamic Island expands and Face ID glows green.">
+<div class="camera"><div class="phone">
+<svg class="body" viewBox="0 0 292 585" aria-hidden="true">
+<defs>
+  <linearGradient id="steel" x2="1" y2=".25" gradientUnits="objectBoundingBox">
+    <stop stop-color="#17111c"/><stop offset=".018" stop-color="#dec4e4"/><stop offset=".035" stop-color="#765780"/><stop offset=".09" stop-color="#291e34"/><stop offset=".26" stop-color="#e6cde9"/><stop offset=".44" stop-color="#796580"/><stop offset=".84" stop-color="#241f29"/><stop offset=".978" stop-color="#bbabbd"/><stop offset="1" stop-color="#322a36"/>
+  </linearGradient>
+  <linearGradient id="rail" x2=".08" y2="1"><stop stop-color="#f0def2"/><stop offset=".065" stop-color="#49394e"/><stop offset=".086" stop-color="#e8c9ef"/><stop offset=".12" stop-color="#442b51"/><stop offset=".21" stop-color="#a67aac"/><stop offset=".55" stop-color="#503a58"/></linearGradient>
+</defs>
+<g style="transform:translateZ(-18px)"><rect x="-1" y="1" width="292" height="582" rx="55" fill="url(#rail)"/></g>
+<rect x="-2.1" y="107" width="2.8" height="21" rx="1.2" fill="url(#rail)"/>
+<rect x="-2.2" y="146" width="3" height="43" rx="1.3" fill="url(#rail)"/>
+<rect x="-2.2" y="201" width="3" height="42" rx="1.3" fill="url(#rail)"/>
+<rect width="292" height="585" rx="55" fill="url(#steel)"/>
+<rect x="2.4" y="2.8" width="287.2" height="579" rx="53" fill="#060509" stroke="#b3a5b7" stroke-width=".7"/>
+<rect x="6.5" y="5.6" width="280" height="573" rx="49" fill="#08070b"/>
+</svg>
+<svg style="position:absolute;width:100%;height:100%;transform:translateZ(-15px)" viewBox="0 0 292 585" aria-hidden="true">
+<rect width="292" height="585" rx="55" fill="url(#rail)"/>
+<path d="M0 109h4m-4 6h3" stroke="#342436" stroke-width="2"/>
+<rect x="-1" y="148" width="3" height="37" rx="1" fill="#453448" stroke="#c3a2c8" stroke-width=".6"/>
+</svg>
+<div class="screen">
+<svg class="home" viewBox="0 0 267 563" aria-hidden="true">
+<defs>
+  <linearGradient id="weather" x2="0" y2="1"><stop stop-color="#2b8ee6"/><stop offset="1" stop-color="#a5e5ff"/></linearGradient>
+  <linearGradient id="mail" x2="0" y2="1"><stop stop-color="#0175ef"/><stop offset="1" stop-color="#67d8ff"/></linearGradient>
+</defs>
+<g transform="translate(22 58)">
+<rect width="40" height="40" rx="10" fill="white"/><text x="20" y="13" text-anchor="middle" font-family="Arial" font-size="8" fill="#f04e54">MON</text><text x="20" y="32" text-anchor="middle" font-family="Arial" font-size="21">12</text>
+<g transform="translate(61)"><rect width="40" height="40" rx="10" fill="white"/><g transform="translate(20 20)">
+<ellipse cy="-7" rx="5" ry="8" fill="#ffc23d"/><ellipse cy="-7" rx="5" ry="8" fill="#ff8241" transform="rotate(45)"/><ellipse cy="-7" rx="5" ry="8" fill="#ec5779" transform="rotate(90)"/><ellipse cy="-7" rx="5" ry="8" fill="#ae73bf" transform="rotate(135)"/><ellipse cy="-7" rx="5" ry="8" fill="#72a4dc" transform="rotate(180)"/><ellipse cy="-7" rx="5" ry="8" fill="#63cdbd" transform="rotate(225)"/><ellipse cy="-7" rx="5" ry="8" fill="#b3d55d" transform="rotate(270)"/></g></g>
+<g transform="translate(122)"><rect width="40" height="40" rx="10" fill="#c9c9cf"/><rect x="5" y="12" width="30" height="21" rx="5" fill="#50505a"/><circle cx="20" cy="22" r="8" fill="#171824"/></g>
+<g transform="translate(183)"><rect width="40" height="40" rx="10" fill="url(#mail)"/><rect x="5" y="10" width="30" height="21" rx="2" fill="#fff"/><path d="m6 12 14 11 14-11" fill="none" stroke="#45a2f2"/></g>
+<g transform="translate(0 66)">
+<rect width="40" height="40" rx="10" fill="#29292c"/><circle cx="20" cy="20" r="17" fill="#faf9f6"/><circle cx="20" cy="20" r="14" fill="none" stroke="#434346" stroke-width="2.5" stroke-dasharray="1 6.33"/><path d="m10 24 10-4-6-8" fill="none" stroke="#171719" stroke-width="1.6"/>
+<g transform="translate(61)"><rect width="40" height="40" rx="10" fill="#e8e4d8"/><path d="M8 0h22l-5 17-14-4z" fill="#96dc84"/><path d="m0 13 40 19M18 0v40" stroke="white" stroke-width="6"/><circle cx="12" cy="25" r="10" fill="#45a1f0"/><path d="m12 17 6 15-6-4-5 4z" fill="white"/></g>
+<g transform="translate(122)"><rect width="40" height="40" rx="10" fill="url(#weather)"/><circle cx="25" cy="15" r="7" fill="#ffd064"/><path d="M9 29a6 6 0 0 1-1-12 9 9 0 0 1 16-1 7 7 0 1 1 4 13z" fill="#f4f7fa"/></g>
+<g transform="translate(183)"><rect width="40" height="40" rx="10" fill="#fff9ef"/><path d="m4 17 16-13 16 13h-4v16H9V17z" fill="#f5aa39"/><path d="m11 18 9-8 9 8v12H11z" fill="#ffd571"/></g>
+</g>
+<g fill="white" font-family="Arial,sans-serif" font-size="8" text-anchor="middle"><text x="20" y="51">Calendar</text><text x="81" y="51">Photos</text><text x="142" y="51">Camera</text><text x="203" y="51">Mail</text><text x="20" y="117">Clock</text><text x="81" y="117">Maps</text><text x="142" y="117">Weather</text><text x="203" y="117">Home</text></g>
+<g transform="translate(0 132)"><rect width="40" height="40" rx="10" fill="#bd7ae4"/><rect x="61" width="40" height="40" rx="10" fill="#77787c"/><rect x="122" width="40" height="40" rx="10" fill="white"/><rect x="183" width="40" height="40" rx="10" fill="#51c6e4"/></g>
+</g></svg>
+<div class="wash"></div>
+<div class="card"><svg viewBox="0 0 245 163" aria-hidden="true">
+<g transform="translate(12 10) scale(.91)" fill="none" stroke="#626471" stroke-width=".65">
+<path d="M13 7C7 3 2 7 2 14c0 5 3 11 6 13 2 1 4-1 6-1s4 2 6 0c2-2 4-5 5-8-5-2-6-8-2-11-3-3-6-3-10 0Z M13 6c0-4 2-6 6-7 0 4-2 7-6 7Z"/>
+</g>
+<g fill="none" stroke="#817363" stroke-width=".68"><circle cx="195" cy="130" r="16.6"/><circle cx="216" cy="130" r="16.6"/></g>
+<text x="205.5" y="153" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" letter-spacing="-.4" fill="#8e8074">mastercard</text>
+</svg></div>
+<svg class="status" viewBox="0 0 267 563" aria-hidden="true">
+<text x="38" y="23" fill="#19151d" font-family="Arial,sans-serif" font-size="12" font-weight="700">9:41</text>
+<g fill="#141116" transform="translate(189 13)"><rect y="6" width="2.4" height="3" rx=".6"/><rect x="3.7" y="4" width="2.4" height="5" rx=".6"/><rect x="7.4" y="2" width="2.4" height="7" rx=".6"/><rect x="11.1" width="2.4" height="9" rx=".6"/></g>
+<g fill="none" stroke="#171418" stroke-width="1.65" stroke-linecap="round"><path d="M208 16q5-4 10 0m-8 2q3-2.6 6 0m-4 2q1-.8 2 0"/></g>
+<rect x="224" y="15" width="16" height="7" rx="2" fill="none" stroke="#59565a" stroke-width=".65"/><rect x="225.4" y="16.2" width="13" height="4.6" rx=".9" fill="#171418"/><path d="M241 17v3" stroke="#777" stroke-width="1.1"/>
+</svg></div>
+<svg class="island" viewBox="0 0 292 585" aria-hidden="true">
+<defs>
+  <linearGradient id="glass" x2=".9" y2="1"><stop stop-color="#080610"/><stop offset=".52" stop-color="#0b0713"/><stop offset="1" stop-color="#06040c"/></linearGradient>
+  <filter id="shadow" x="-.5" y="-.3" width="2" height="1.9"><feGaussianBlur stdDeviation="5"/></filter>
+  <filter id="glow" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="1.8"/></filter>
+  <radialGradient id="lens"><stop stop-color="#191631"/><stop offset=".42" stop-color="#100c21"/><stop offset="1" stop-color="#080610"/></radialGradient>
+</defs>
+<g class="tile"><rect x="106" y="24" width="80" height="103" rx="24" fill="#28132f" opacity=".28" filter="url(#shadow)"/><rect x="106" y="19" width="80" height="105" rx="24" fill="url(#glass)"/></g>
+<rect class="pill" x="106" y="19" width="80" height="25" rx="12.5" fill="#050409"/>
+<circle cx="173" cy="31" r="5" fill="url(#lens)" opacity=".68"/>
+<g class="face" fill="none" stroke="#aaa5b4" stroke-width="2.65" stroke-linecap="round">
+<path d="M126 59v-5q0-7 7-7h3m20 0h3q7 0 7 7v5m0 20v4q0 8-8 8h-2m-20 0h-3q-7 0-7-8v-4"/>
+<path d="M138 62v4m17-4v4m-9-4v8q0 2-2 2m-6 5q8 8 16-1"/>
+</g>
+<g transform="translate(0 7)"><g class="scan" fill="none" stroke="#40f362" stroke-width="3.4">
+<ellipse class="orbit" cx="146" cy="62" rx="18.8" ry="22.7"/>
+<ellipse class="orbit second" cx="146" cy="62" rx="18.8" ry="22.7" stroke="#6cfe80" stroke-width="3.7"/>
+<ellipse class="orbit second" cx="146" cy="62" rx="18.8" ry="22.7" filter="url(#glow)"/>
+</g></g>
+<g class="smile" stroke="#47ec66" stroke-width="2" stroke-linecap="round" fill="none"><path d="M139 63v4m14-4v4m-8-4v6q0 2-2 2m-3 5q6 5 12-1"/></g>
+</svg></div></div>
+</main>
+</body>
+</html>

@@ -20,11 +20,11 @@
 
 ## Why Peripheral Vision?
 
-Today's streaming Video-LLMs and computer-use agents have no peripheral vision. Most pipelines run a blind **1 FPS full-frame loop** — shipping redundant high-resolution screenshots to a heavy vision encoder even while the screen sits idle, burning prompt tokens and latency on unchanged pixels. Pixel-diff heuristics help, yet still force CPU decoding of every single frame just to subtract consecutive RGB arrays.
+Today's streaming Video-LLMs and computer-use agents have no peripheral vision. Most pipelines run a blind **1 FPS full-frame loop** — shipping redundant high-resolution screenshots to a heavy vision encoder even while the screen sits idle, burning prompt tokens and latency on unchanged pixels. Pixel-diff heuristics help, yet still convert every frame to RGB and subtract consecutive arrays on the CPU.
 
 **Blick** sits ahead of the VLM like human peripheral vision:
 
-1. **Zero full-frame pixel work on CPU (`~0.81 ms/frame`).** Blick reads H.264 macroblock motion vectors (`AV_FRAME_DATA_MOTION_VECTORS`) and 8 lightweight bitstream telemetry features directly from compressed packets (`spatial_t: [1, 6, 22, 40]`, `tele_t: [1, 8]`).
+1. **No RGB conversion or pixel analysis.** Blick reads the H.264 macroblock motion vectors the decoder exports (`AV_FRAME_DATA_MOTION_VECTORS`) plus 8 lightweight bitstream telemetry features (`spatial_t: [1, 6, 22, 40]`, `tele_t: [1, 8]`). PyAV still decodes each frame to YUV to export the vectors; RGB conversion happens only for the frames Blick selects. Model inference takes `0.81 ms/frame` on CPU; the full PyAV + ONNX pipeline runs at `~520 FPS` on 720p (`~1.9 ms/frame`, measured locally).
 2. **Event-driven foveal saccades (`p_trigger`) + anchor heartbeat.** A custom 2.18M-parameter CoordConv CNN + 2-layer causal GRU (`hidden=384`) fires only on genuine visual state changes or camera cuts, paired with an optional anchor heartbeat (e.g., every `6s`) so long-form VLM memory never goes stale.
 3. **Where, not just when (`roi_mask`).** A FiLM-conditioned spatial head predicts a `22×40` ROI mask identifying the active region of the screen (a sliding dialog, terminal output, or UI pill) so variable-tile VLMs can inspect the foveated crop instead of the entire desktop.
 
@@ -96,26 +96,97 @@ pip install "blick[mcp]"
 On first use, Blick automatically downloads `blick_nano_v1.0.1_int8.onnx` (`2.35 MB`) from [`DawnlightLabs/blick-nano`](https://huggingface.co/DawnlightLabs/blick-nano) into your local Hugging Face cache.
 
 ```python
-from blick import BlickStream, StreamConfig
+import blick
 
-stream = BlickStream(
-    StreamConfig(
-        mode="balanced",      # "high_recall" (0.35), "balanced" (0.45), or "ultra_saver" (0.60)
-        cooldown_sec=0.5,
-        max_idle_sec=6.0,     # anchor heartbeat keeps static VLM context fresh
-    )
-)
-
-for event in stream.iter_events("recording.mp4"):
-    # Forward event.image (full frame or padded FiLM ROI crop) + event.timestamp_sec to your VLM
-    print(f"[{event.timestamp_sec:.2f}s] reason={event.reason} p={event.p_trigger:.2f} roi={event.roi_box_px}")
+# Presets: "balanced" (0.45, default), "high_recall" (0.35), "ultra_saver" (0.60)
+for event in blick.watch("recording.mp4", preset="balanced", burst=1):
+    # event.image is the padded FiLM ROI crop (or the full frame when the change is large)
+    print(f"[{event.timestamp_sec:.2f}s] {event.reason} score={event.score:.2f} box={event.roi_box}")
 ```
 
-CLI and MCP entrypoints:
+`source` can be a file, an `rtsp://` URL, or `"screen"` (desktop capture through ffmpeg:
+`gdigrab` on Windows, `avfoundation` on macOS, `x11grab` on Linux). Each `BlickEvent` carries
+`timestamp_sec`, `frame_index`, `score`, `reason` (`"trigger"` or `"heartbeat"`), `roi_box`,
+`frame_rgb`, `roi_crop` and `burst_frames`. With `burst=3`, a trigger also returns follow-up
+crops at `+100 ms` and `+250 ms` for sub-second UI animations.
+
+| Preset | Threshold | Cooldown | Heartbeat (`max_idle_sec`) |
+|---|---|---|---|
+| `balanced` *(default)* | `0.45` | `0.5 s` | `6 s` |
+| `high_recall` | `0.35` | `0.5 s` | `6 s` |
+| `ultra_saver` | `0.60` | `0.75 s` | `10 s` |
+
+Non-H.264 input raises `blick.UnsupportedCodecError`; convert it with
+`blick.transcode_to_h264(src, dst)` or `ffmpeg -i in.mov -c:v libx264 out.mp4`.
+
+### CLI
 
 ```bash
-blick scan recording.mp4 --mode balanced --json
-blick-mcp
+blick inspect recording.mp4 --preset balanced --burst 1 --out events.json   # add --save-frames DIR for JPEGs
+blick watch --source screen --preset balanced                               # or an rtsp:// URL / a file
+blick bench recording.mp4                                                   # CPU ms/frame + frames vs 1 FPS
+```
+
+### MCP server (Claude Code, Cursor, Codex)
+
+```bash
+claude mcp add blick -- blick-mcp
+```
+
+Tools: `inspect_video(path, preset="balanced", burst=1, max_frames=30)`,
+`wait_for_visual_change(source="screen", timeout_sec=30, preset="balanced", burst=1)`,
+`get_recent_keyframes(limit=5)`. Results are a JSON summary plus JPEG images.
+
+`blick-mcp` runs in two modes:
+
+- **Local (`stdio`, default)** for coding tools on your machine: local files, `rtsp://`
+  streams and the live screen. This is what `claude mcp add blick -- blick-mcp` starts.
+- **Remote (`streamable-http`)** for web chat apps that connect to a URL:
+
+  ```bash
+  blick-mcp --transport streamable-http --host 0.0.0.0 --port 8000   # also reads $PORT
+  # or: docker build -t blick-mcp . && docker run -p 8000:8000 blick-mcp
+  ```
+
+  Point the app at `http://<host>:8000/mcp`. Remote mode only reads public `http(s)://`
+  H.264 video URLs (50 MB max, 30 s download timeout, private and local addresses
+  refused, temp file deleted after each call). The screen, local paths and
+  `get_recent_keyframes` are local-only. Put it behind HTTPS and your own auth before
+  exposing it publicly.
+
+### Contact sheets
+
+Use MCP `inspect_video(path, burst=3, output="sheet")` to return one timestamped JPEG
+of the first 30 selected images, including burst follow-ups. For a live event use
+`wait_for_visual_change(burst=3, output="sheet")`. Both default to separate images.
+The JSON field `sheet.timestamps_sec` follows reading order across each row.
+Check `sheet.truncated` before assuming the sheet covers the recording. An empty
+selection returns no image.
+
+For a short H.264 animation, `inspect_video(path, output="dense_sheet")` takes
+the first 30 consecutive full frames, bypassing the model, crops and recent history.
+At 30 fps that covers one second. Set `max_frames` from 1 to 30 for either sheet mode.
+Each sheet fits within 1280 x 1280 pixels. Use separate images for fine text.
+
+```bash
+blick sheet recording.mp4 selected.jpg --burst 3
+blick sheet animation.mp4 dense.jpg --dense
+```
+
+```python
+import blick
+
+sheet = blick.ContactSheet(max_frames=30)
+for event in blick.watch("recording.mp4", burst=3):
+    sheet.add_event(event)
+    if sheet.truncated:
+        break
+image = sheet.render()  # PIL image, or None when there are no events
+if image is not None:
+    image.save("selected.png")
+
+dense = blick.ContactSheet.from_clip("animation.mp4")
+print(dense.metadata())
 ```
 
 ---
@@ -127,6 +198,8 @@ blick-mcp
 Blick is built for inter-predicted H.264 video streams (`P`/`B`-frames carrying macroblock motion vectors). Do **not** expect good results when:
 
 - **Your input has no motion vectors:** RAW image sequences, MJPEG streams, PNG screencasts, or all-intra (`I-frame-only`) encodes force Blick to fall back on packet-size heuristics alone.
+- **You need to know when new text appears in a terminal:** new lines are intra-coded with no motion vectors, and large scrolls can be encoded as keyframes. In our rendered-terminal test Blick noticed `0/5` build-output events (see [`examples/before_after`](./examples/before_after/)).
+- **A flat element pops in instantly on an otherwise perfectly static screen:** with no motion vectors, a synthetic instant toast on a frozen frame scored only `~0.1` in our tests (a real Windows notification on a live desktop was caught at appearance). Brief flashes can trigger on their *disappearance*, so the selected frame may no longer show them.
 - **Events have near-zero visual motion *and* require sub-second latency:** A silent 1-pixel status dot flip or subtle pure-luminance color change on a static screen may wait until the next `max_idle_sec` anchor heartbeat unless bitrate spikes sharply.
 - **You rely on audio or subtitles:** Blick analyzes the compressed video stream only (`pure visual`); speech cues and caption events need ASR or subtitle parsing.
 - **You only process tiny `<2s` clips infrequently:** Running FFmpeg + ONNX isn't bottlenecked there anyway, so sampling uniform frames may be simpler.
@@ -146,6 +219,9 @@ blick/
 │   ├── stream.py                # Trigger cooldown, noise gate, heartbeat & ROI cropping
 │   ├── cli.py                   # `blick` CLI
 │   └── mcp_server.py            # `blick-mcp` MCP server
+├── examples/before_after/       # Measured Without-vs-With Blick comparisons
+├── tests/                       # pytest suite + golden reference-parity fixture
+├── notebooks/                   # Research notebooks (training, audits, benchmarks)
 └── benchmarks/results/          # Locked JSON, CSV, and PNG benchmark artifacts
 ```
 

@@ -1,0 +1,134 @@
+---
+const frames = Array.from({length:12},(_,i)=>i);
+---
+<figure class="plate" aria-label="Interactive photographic motion study">
+  <figcaption class="shell">
+    <a href="https://commons.wikimedia.org/wiki/File:Muybridge_horse_gallop_animated.gif">Horse in motion<span class="credit"> by Eadweard Muybridge</span></a>
+    <div>
+      <button type="button" id="run">Play</button>
+      <output id="frame" aria-live="off">1 of 12</output>
+      <button type="button" id="prev" aria-label="Previous exposure">←</button>
+      <button type="button" id="next" aria-label="Next exposure">→</button>
+    </div>
+  </figcaption>
+  <div class="exposures">
+    {frames.map(i=><button type="button" aria-label={"Exposure "+(i+1)} data-frame={i}
+      style={"--index:"+i+";--x:"+(i%4)*100/3+"%;--y:"+Math.floor(i/4)*50+"%"}>
+      <span>{String(i+1).padStart(2,"0")}</span>
+    </button>)}
+  </div>
+  <div class="loupe" aria-hidden="true"><div></div></div>
+</figure>
+<script>
+  const plate = document.querySelector<HTMLElement>(".plate")!;
+  const strip = plate.querySelector<HTMLElement>(".exposures")!;
+  const frames = Array.from(strip.querySelectorAll("button"));
+  const run = plate.querySelector<HTMLButtonElement>("#run")!;
+  const frame = plate.querySelector("output")!;
+  const print = document.querySelector<HTMLButtonElement>(".projector")!;
+  const slider = document.querySelector<HTMLInputElement>(".print input")!;
+  const animate = document.querySelector<HTMLButtonElement>("#animate")!;
+  const vectors = document.querySelector<HTMLButtonElement>("#vectors")!;
+  const canvas = print.querySelector("canvas")!;
+  const note = document.querySelector<HTMLElement>(".vector-note")!;
+  let draw: ((index:number)=>void) | undefined;
+  vectors.onclick = async()=>{
+    vectors.disabled=true;
+    try {
+      draw ??= await (await import("../lib/plateMotion")).drawPlateMotion(canvas);
+      const enabled = vectors.getAttribute("aria-pressed") !== "true";
+      vectors.setAttribute("aria-pressed",String(enabled));
+      note.hidden = canvas.hidden = !enabled;
+      if (enabled) draw(current);
+    } finally { vectors.disabled=false; }
+  };
+  let current = 0, visible = false, timer = 0;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let running = !reduce.matches;
+  reduce.onchange=()=>{ if(reduce.matches){ running=false; refresh(); } };
+  function display(n:number) {
+    current = (n+frames.length)%frames.length;
+    frames.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===current)));
+    frame.textContent = (current+1)+" of "+frames.length;
+    const active = frames[current];
+    print.style.cssText = active.style.cssText;
+    if (!canvas.hidden) draw?.(current);
+    slider.value = String(current+1);
+
+  }
+  function refresh() {
+    clearInterval(timer);
+    run.textContent = running ? "Ⅱ Pause" : "▶ Play";
+    animate.textContent = running ? "Ⅱ Pause" : "▶ Play";
+    print.setAttribute("aria-label",running ? "Pause gallop" : "Play gallop");
+    if (running && visible) timer=window.setInterval(()=>display(current+1),145);
+  }
+  function select(n:number) {running=false;refresh();display(n);}
+  slider.oninput=()=>select(Number(slider.value)-1);
+  print.onclick=animate.onclick=run.onclick=()=>{running=!running;refresh();};
+  plate.querySelector<HTMLButtonElement>("#prev")!.onclick=()=>select(current-1);
+  plate.querySelector<HTMLButtonElement>("#next")!.onclick=()=>select(current+1);
+  frames.forEach((b,i)=>{b.onclick=()=>select(i);});
+  strip.onpointermove=e=>{
+    if(e.buttons===1 && e.pointerType==="mouse"){
+      const index=frames.findIndex(b=>b.contains(document.elementFromPoint(e.clientX,e.clientY)));
+      if(index>=0) select(index);
+    }
+  };
+  strip.ontouchstart=()=>{running=false;refresh();};
+  const loupe = plate.querySelector<HTMLElement>(".loupe")!;
+  const detail = loupe.firstElementChild as HTMLElement;
+  function inspect(button:HTMLButtonElement, x:number) {
+    const header = document.querySelector("header")!.getBoundingClientRect();
+    const tile = button.getBoundingClientRect();
+    const radius = loupe.offsetWidth/2;
+    const left = Math.min(document.documentElement.clientWidth-radius-8, Math.max(radius+8,x));
+    loupe.style.left = left+"px";
+    const above = tile.top - 2*radius - 8 > header.bottom;
+    loupe.style.top = (above ? tile.top-radius-8 : tile.bottom+radius+8)+"px";
+    detail.style.cssText = button.style.cssText;
+    loupe.classList.add("open");
+  }
+  const close = ()=>loupe.classList.remove("open");
+  frames.forEach(button=>{
+    button.addEventListener("pointermove",e=>{
+      if (e.pointerType==="mouse") inspect(button,e.clientX);
+    });
+    button.addEventListener("focus",()=>{
+      if(button.matches(":focus-visible")){
+        const box=button.getBoundingClientRect();
+        inspect(button,box.left+box.width/2);
+      }
+    });
+    button.addEventListener("blur",close);
+  });
+  strip.addEventListener("pointerleave",close);
+  strip.addEventListener("pointermove",e=>{
+    if(e.pointerType!=="touch")return;
+    const button = document.elementFromPoint(e.clientX,e.clientY)?.closest<HTMLButtonElement>("[data-frame]");
+    if(button){inspect(button,e.clientX);select(Number(button.dataset.frame));}
+  });
+  strip.addEventListener("pointercancel",close);
+  window.addEventListener("resize", close);
+  window.addEventListener("scroll",close,{passive:true});
+  const inView = new Set<Element>();
+  const observer = new IntersectionObserver(entries=>{
+    for(const entry of entries) {
+      if(entry.isIntersecting) inView.add(entry.target);
+      else inView.delete(entry.target);
+    }
+    visible = inView.size > 0;
+    refresh();
+  });
+  observer.observe(plate);
+  observer.observe(print);
+  display(0);
+  refresh();
+</script>
+
+
+
+
+
+
+

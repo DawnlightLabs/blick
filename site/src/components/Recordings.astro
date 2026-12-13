@@ -1,0 +1,102 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import { DEMOS } from "../lib/data";
+const dir = path.join(process.cwd(), "public", "demos");
+const has = (id: string) => ["webm", "mp4"].some((ext) => fs.existsSync(path.join(dir, id+"."+ext)));
+const first = DEMOS[0];
+---
+<section id="real" aria-label="Three-way video comparison">
+  <div class="screen">
+    <video id="demo" muted loop playsinline preload="metadata" poster={has(first.id) ? "/demos/"+first.id+"_poster.png" : undefined}
+      aria-label="Dynamic Island UI, source versus 1 FPS versus Blick" hidden={!has(first.id)}>
+      {has(first.id) && <><source src="/demos/hero_dynamic_island.webm" type="video/webm" /><source src="/demos/hero_dynamic_island.mp4" type="video/mp4" /></>}
+    </video>
+    <p class="screen-missing" hidden={has(first.id)}>Add {first.id}.webm or .mp4 to public/demos/.</p>
+  </div>
+  <div class="transport">
+    <button type="button" id="play" aria-label="Play recording">▶</button>
+    <input type="range" id="seek" min="0" max="20" step=".01" value="0" aria-label="Recording position in seconds"/>
+    <span id="time">00:00</span>
+    <button type="button" id="expand" aria-label="Full screen">
+      <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M1 6V1H6M10 1H15V6M15 10V15H10M6 15H1V10"/></svg>
+    </button>
+  </div>
+  <ul class="choices" data-select="demo" aria-label="Recordings">
+    {DEMOS.map((d, i) => (
+      <li>
+        <button class="choice" type="button" data-for={d.id} data-ok={has(d.id) ? "1" : "0"} aria-pressed={i === 0 ? "true" : "false"}>
+          <span class="choice-name">{d.label}</span>
+          <span class="choice-meta"><span>{d.dur} · </span>{d.saving} frames</span>
+        </button>
+      </li>
+    ))}
+  </ul>
+  {DEMOS.map((d,i) => <p class="screen-caption" data-panel={"demo:"+d.id} hidden={i!==0}>{d.frames}{d.events && " · " + d.events}</p>)}
+</section>
+<script>
+  const video = document.querySelector<HTMLVideoElement>("#demo")!;
+  const group = document.querySelector<HTMLElement>('[data-select="demo"]')!;
+  const play = document.querySelector<HTMLButtonElement>("#play")!;
+  const seek = document.querySelector<HTMLInputElement>("#seek")!;
+  const expand = document.querySelector<HTMLButtonElement>("#expand")!;
+  const time = document.querySelector("#time")!;
+  const missing = document.querySelector<HTMLElement>(".screen-missing")!;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let autoplay = !reduce.matches;
+  reduce.onchange=()=>{if(reduce.matches){autoplay=false; video.pause();}};
+  function sync() {
+    play.textContent = video.paused ? "▶" : "Ⅱ";
+    play.setAttribute("aria-label",video.paused ? "Play recording" : "Pause recording");
+    seek.max = String((video.duration || 20) - 0.04);
+    seek.value = String(video.currentTime);
+    time.textContent = "00:" + String(Math.floor(video.currentTime)).padStart(2,"0");
+  }
+  for (const name of ["play","pause","timeupdate","loadedmetadata"]) video.addEventListener(name,sync);
+  function toggle() {
+    autoplay = video.paused;
+    if (autoplay) video.play().catch(sync);
+    else video.pause();
+  }
+  play.onclick = video.onclick = toggle;
+  seek.oninput = () => { video.currentTime = Number(seek.value); };
+  expand.onclick = () => {
+    if (video.requestFullscreen) video.requestFullscreen().catch(()=>{video.controls=true;});
+    else (video as HTMLVideoElement & {webkitEnterFullscreen?:()=>void}).webkitEnterFullscreen?.();
+  };
+  video.addEventListener("fullscreenchange",()=>{video.controls=!!document.fullscreenElement;});
+  function update() {
+    seek.disabled = play.disabled = expand.disabled = video.hidden;
+    if (autoplay && !video.hidden) video.play().catch(sync);
+  }
+  update();
+  group.addEventListener("select",(e)=>{
+    const id = (e as CustomEvent<string>).detail;
+    const btn = group.querySelector<HTMLButtonElement>('[data-for="'+id+'"]')!;
+    video.pause();
+    video.hidden = btn.dataset.ok !== "1";
+    missing.hidden = !video.hidden;
+    missing.textContent = "Add "+id+".webm or "+id+".mp4 to public/demos/.";
+    video.replaceChildren();
+    if (!video.hidden) {
+      video.poster = "/demos/"+id+"_poster.png";
+      for (const ext of ["webm","mp4"]) {
+        const src = document.createElement("source");
+        src.src="/demos/"+id+"."+ext;
+        src.type="video/"+ext;
+        video.append(src);
+      }
+      video.setAttribute("aria-label",btn.querySelector(".choice-name")!.textContent+", source versus 1 FPS versus Blick");
+    }
+    video.load();
+    if (!reduce.matches && !video.hidden) {
+      video.animate([{clipPath:"inset(48% 0)"},{clipPath:"inset(0% 0)"}],
+        {duration:380,easing:"cubic-bezier(.16,.75,.25,1)"});
+    }
+    update();
+  });
+</script>
+
+
+
+

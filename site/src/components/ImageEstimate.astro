@@ -1,0 +1,20 @@
+---
+import { LINKS } from "../lib/data";
+---
+<aside class="shell usage-note" id="llm-usage" tabindex="-1" aria-label="LLM usage methodology">
+  <p><b>* Estimated LLM usage</b> covers image inputs only. Our <a href={LINKS.examples}>Blick comparison harness</a> uses Claude’s image-token formula offline. No images were sent to Claude. The figures exclude text, generated answers and API charges.</p>
+  <details>
+    <summary>How the harness counts tokens</summary>
+    <p>The script compares Blick’s selected images with full frames sampled once per second. It scales each image down as needed to fit a 1,568-pixel longest edge and a 1,568-token limit, then counts 28 × 28 pixel tiles, rounding up along each edge.</p>
+    <p>For the Dynamic Island example, one full frame counts as 1,196 tokens and three crops total 2,484. Over 105 seconds, Blick selected 147 images versus 106 at 1 FPS. Smaller crops reduced the total from 126,776 to 91,761 tokens (27.6%, rounded to 28%).</p>
+    <p>GPT-6.3 Astra generated the reconstructions. The Video-MME and four-video evaluations use prompt counts reported by Gemini 3.5 Flash-Lite.</p>
+  </details>
+</aside>
+<style>
+  .usage-note{border-top:1px solid var(--line);padding-block:28px 34px;font-size:15px;line-height:1.55;color:#505851}
+  .usage-note p{max-width:90ch}
+  .usage-note b{font-weight:400;color:var(--ink)}
+  .usage-note a,summary{color:#415b46;text-decoration:underline;text-underline-offset:3px}
+  summary{cursor:pointer;margin-top:10px}
+  details p{margin-top:12px}
+</style>

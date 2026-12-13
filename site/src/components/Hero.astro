@@ -1,0 +1,28 @@
+---
+import { LINKS, VERSION, SPEED } from "../lib/data";
+import Recordings from "./Recordings.astro";
+import Gallop from "./Gallop.astro";
+---
+<section class="shell hero" aria-labelledby="hero-title">
+  <div class="intro">
+    <h1 id="hero-title"><span>Peripheral</span> <em>vision for AI.</em></h1>
+    <p class="hero-lede">Blick-Nano {VERSION} is a 2.35 MB open-source model that reads H.264 motion vectors on the CPU and wakes your vision model when the scene changes.</p>
+    <button class="command" type="button" data-copy="pip install blick" aria-label="Copy pip install blick">
+      <span class="prompt">$</span> pip install blick
+      <span class="state" data-copy-label>Copy</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+        <rect x="5" y="5" width="9" height="9" rx="1"/><path d="M3 11H2V2H11V3"/>
+      </svg>
+    </button>
+    <div class="resources">
+      <a href={LINKS.github}>View on GitHub</a>
+      <a href={LINKS.hf}>Model weights</a>
+    </div>
+    <p class="cpu">{SPEED.modelMs} ONNX inference · {SPEED.pipelineMs} ({SPEED.pipelineFps}) at 720p on CPU<br/>No RGB conversion or pixel analysis</p>
+  </div>
+  <Recordings />
+</section>
+<Gallop />
+
+
+

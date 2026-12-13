@@ -1,0 +1,68 @@
+{
+  "model": "GPT-6.3 Astra",
+  "prompt": "Replicate the UI animation shown in these video frame(s) as a single self-contained HTML/CSS file (no external assets). Fit cleanly inside a 420×260 viewport, loop smoothly, and match the visual layout, colors, and motion you can infer strictly from the image(s).",
+  "runs": [
+    {
+      "frames": [
+        {
+          "index": 570,
+          "seconds": 19,
+          "box": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "width": 1280,
+          "height": 720,
+          "claude_est": 1196
+        }
+      ],
+      "observation": "The green ring spins, but the panel is already open."
+    },
+    {
+      "frames": [
+        {
+          "index": 548,
+          "seconds": 18.2667,
+          "box": [
+            140,
+            24,
+            1140,
+            663
+          ],
+          "width": 1000,
+          "height": 639,
+          "claude_est": 828
+        },
+        {
+          "index": 551,
+          "seconds": 18.3667,
+          "box": [
+            140,
+            24,
+            1140,
+            663
+          ],
+          "width": 1000,
+          "height": 639,
+          "claude_est": 828
+        },
+        {
+          "index": 556,
+          "seconds": 18.5333,
+          "box": [
+            140,
+            24,
+            1140,
+            663
+          ],
+          "width": 1000,
+          "height": 639,
+          "claude_est": 828
+        }
+      ],
+      "observation": "The pill expands into a face, then reverses before the green ring appears."
+    }
+  ]
+}

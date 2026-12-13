@@ -1,0 +1,31 @@
+[
+  {
+    "clip": "hero_dynamic_island",
+    "source": "05_dynamic_island_ui.mp4",
+    "window": "20.0s - 40.0s",
+    "dur_s": 20.0,
+    "frames_out": 600,
+    "frames_1fps": 20,
+    "frames_blick": 12,
+    "triggers": 11,
+    "heartbeats": 1,
+    "token_savings_pct": 40.0,
+    "cpu_ms_per_frame": 0.97,
+    "mp4_mb": 1.3,
+    "webm_mb": 1.37,
+    "poster_kb": 143.6
+  },
+  {
+    "clip": "hero_hawkeye_cut",
+    "source": "10_hawkeye_opening_credits.mp4",
+    "window": "81.0s - 92.2s",
+    "dur_s": 11.2,
+    "frames_out": 336,
+    "frames_1fps": 12,
+    "frames_blick": 8,
+    "frame_savings_pct": 33.3,
+    "mp4_mb": 2.65,
+    "webm_mb": 2.0,
+    "poster_kb": 377.45
+  }
+]

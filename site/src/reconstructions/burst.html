@@ -1,0 +1,57 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Wallet</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(125deg,#02060c,#000 74%);overflow:hidden}svg{display:block;width:100vw;height:100vh}
+.motion,.motion *{animation-duration:4s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.45,0,.35,1);animation-direction:alternate}
+.motion{animation-name:turn;transform-origin:50px 64px}
+@keyframes turn{0%,15%{transform:translateY(0px) skewY(.5deg)}85%,100%{transform:translateY(-35px) skewY(4.8deg) scale(1.015,1.16)}}
+.side{animation-name:edge;transform-origin:90px 0}
+@keyframes edge{0%,15%{transform:scaleX(.55)}85%,100%{transform:scaleX(1.24)}}
+.card{animation-name:drop;filter:drop-shadow(0 0 15px #41334030)}
+@keyframes drop{0%,15%{transform:translate(127px,85px)}85%,100%{transform:translate(132px,184px)}}
+.island{animation-name:grow;transform-origin:504px 120px;fill:#070411}
+@keyframes grow{0%,15%{height:72px;rx:36px;transform:translateY(0) scaleX(1);filter:drop-shadow(0 0 0 transparent)}50%{height:135px;rx:49px;transform:translateY(-10px) scaleX(1.05);filter:drop-shadow(0 7px 4px #190524aa)}85%,100%{height:281px;rx:70px;transform:translateY(-32px) scaleX(1.15);filter:drop-shadow(0 38px 38px #22102466)}}
+.face{animation-name:appear;transform-origin:517px 234px}
+@keyframes appear{0%,60%{opacity:0;transform:scale(.62);filter:blur(10px)}85%,100%{opacity:.36;transform:scale(1);filter:blur(3px)}}
+.status{animation-name:focus}
+@keyframes focus{0%,40%{filter:blur(0)}85%,100%{filter:blur(1.6px)}}
+</style>
+<svg viewBox="0 0 1000 639" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMin meet">
+<defs>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#130f1c"/><stop offset=".035" stop-color="#c798c5"/><stop offset=".05" stop-color="#160c23"/><stop offset=".09" stop-color="white"/><stop offset=".095" stop-color="#080512"/><stop offset=".14" stop-color="#100817"/><stop offset=".19" stop-color="#bd93c8"/><stop offset=".52" stop-color="#e9c2f2"/><stop offset="1" stop-color="#80608d"/></linearGradient>
+<linearGradient id="rim"><stop stop-color="#564061"/><stop offset=".009" stop-color="white"/><stop offset=".021" stop-color="#221632"/><stop offset=".17" stop-color="white"/><stop offset=".7" stop-color="#655473"/><stop offset=".99" stop-color="#180f24"/><stop offset="1" stop-color="white"/></linearGradient>
+<linearGradient id="screen" x2="0" y2="1"><stop stop-color="#f5ebef"/><stop offset=".29" stop-color="#f5cdf3"/><stop offset=".56" stop-color="#b380d4"/><stop offset="1" stop-color="#395581"/></linearGradient>
+<clipPath id="display"><rect x="94" y="98" width="808" height="1050" rx="120"/></clipPath>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="75"/></filter>
+<clipPath id="credit"><rect width="744" height="480" rx="21"/></clipPath>
+<linearGradient id="base" x2="1" y2=".6"><stop stop-color="#eefafa"/><stop offset=".48" stop-color="#efdaff"/><stop offset="1" stop-color="#fff0ea"/></linearGradient>
+<g id="stamp" fill="none" stroke-width="1.45">
+<path d="M87 28q-15 3-16 18 13-1 16-18M101 56Q91 43 76 50C62 55 62 43 49 51Q33 62 45 89Q53 107 62 102Q71 98 80 102Q91 107 100 86Q81 75 98 57"/>
+<circle cx="595" cy="372" r="51"/><circle cx="654" cy="372" r="51"/>
+<text x="625" y="447" text-anchor="middle" font-family="Century Gothic,Arial" font-size="25" letter-spacing="1" stroke="none">mastercard</text></g>
+</defs>
+<g class="motion">
+<g class="side"><rect x="5" y="69" width="355" height="920" rx="159" fill="url(#metal)" stroke="#e6cfee"/><path d="M5 250l59-10" stroke="#37273f" stroke-width="12" opacity=".5"/>
+<g stroke="#140d21" stroke-width="3" fill="url(#rim)"><rect x="16" y="390" width="16" height="69" rx="6"/><rect x="14" y="518" width="18" height="160" rx="9"/></g></g>
+<rect x="52" y="64" width="881" height="1050" rx="157" fill="url(#rim)" stroke="#eee6fa" stroke-width="3"/>
+<rect x="61" y="71" width="867" height="1050" rx="147" fill="#070410" stroke="#332b3b" stroke-width="4"/>
+<path d="M72 138Q116 66 212 65H774" fill="none" stroke="white" stroke-width="3"/>
+<path d="M51 248h18M760 70h12" stroke="#504658" stroke-width="11" opacity=".75"/>
+<g clip-path="url(#display)"><rect x="94" y="98" width="808" height="1050" fill="url(#screen)"/>
+<g font-family="Arial" font-size="24" text-anchor="middle" fill="white">
+<rect x="161" y="485" width="123" height="123" rx="29" fill="#88828e"/><circle cx="222" cy="546" r="54"/><text x="222" y="589" font-size="15" fill="#444">7　6　5</text>
+<rect x="350" y="485" width="122" height="122" rx="29" fill="#f8efec"/><path d="M350 550h28v55h-12L350 590Z" fill="#f7bdcd"/><path d="M411 606l6-27 39 25" fill="#ffdd75"/><circle cx="397" cy="559" r="28" fill="#64acf0" stroke="white" stroke-width="6"/>
+<rect x="536" y="485" width="121" height="120" rx="29" fill="#89bee4"/><rect x="556" y="540" width="76" height="35" rx="17" opacity=".6"/>
+<rect x="721" y="485" width="118" height="118" rx="26"/><rect x="745" y="530" width="70" height="49" rx="5" fill="#ffbe63"/>
+<text x="222" y="639">Clock</text><text x="411" y="637">Maps</text><text x="597" y="635">Weather</text><text x="780" y="633">Home</text></g>
+<g class="card"><g clip-path="url(#credit)"><rect width="744" height="480" fill="url(#base)"/>
+<g filter="url(#soft)"><ellipse cx="438" cy="472" rx="397" ry="151" fill="#ffc138"/><ellipse cx="547" cy="332" rx="170" ry="135" fill="#f39865"/><ellipse cx="382" cy="191" rx="163" ry="192" fill="#e573ca"/><ellipse cx="157" cy="351" rx="165" ry="152" fill="#508cff"/></g></g>
+<rect width="744" height="480" rx="21" fill="none" stroke="#544561" opacity=".25"/>
+<use href="#stamp" transform="translate(1 1.5)" stroke="white" fill="white" opacity=".8"/><use href="#stamp" stroke="#312338" fill="#372132" opacity=".68"/></g>
+<g class="status" fill="#070411"><text x="211" y="166" font-family="Arial" font-size="36" font-weight="bold">9:41</text>
+<rect x="675" y="156" width="6" height="10" rx="2"/><rect x="686" y="151" width="6" height="15" rx="2"/><rect x="697" y="146" width="6" height="20" rx="2"/><rect x="708" y="141" width="6" height="25" rx="2"/>
+<path d="M730 150q16-15 32 0M736 157q10-10 20 0M742 164q4-5 8 0" stroke="#070411" stroke-width="5" fill="none"/>
+<rect x="779" y="142" width="50" height="25" rx="7" fill="none" stroke="#504252" stroke-width="1.5"/><rect x="783" y="146" width="42" height="17" rx="4"/><rect x="831" y="151" width="4" height="8" rx="2" opacity=".5"/></g>
+<rect class="island" x="386" y="120" width="236" height="72" rx="36"/>
+<circle cx="587" cy="155" r="14" fill="#090718"/><circle cx="587" cy="152" r="2" fill="#222040"/><circle cx="587" cy="160" r="2" fill="#18183c"/>
+<path class="face" d="M457 211v-7q0-32 34-32M542 172q34 0 34 32v7M457 261v6q0 32 34 32M542 299q34 0 34-32v-6M492 217v11M541 217v11M517 216v24l-6 5M498 259q18 16 36 0" fill="none" stroke="#eeeafc" stroke-width="10" stroke-linecap="round"/>
+</g></g></svg>

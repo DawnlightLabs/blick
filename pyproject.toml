@@ -1,13 +1,14 @@
 [build-system]
-requires = ["setuptools>=68.0", "wheel"]
+requires = ["setuptools>=77.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "blick"
 version = "0.1.0"
-description = "Codec-native peripheral vision for streaming Video-LLMs and screen agents — zero RGB pixel decoding on CPU."
+description = "Codec-native peripheral vision for streaming Video-LLMs and screen agents — no RGB conversion or pixel analysis, on CPU."
 readme = "README.md"
-license = { file = "LICENSE" }
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 authors = [
     { name = "Dawnlight Labs", email = "contact@dawnlightlabs.com" },
 ]
@@ -26,7 +27,6 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: Apache Software License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
@@ -41,11 +41,12 @@ dependencies = [
     "numpy>=1.26.0",
     "pillow>=10.0.0",
     "huggingface-hub>=0.24.0",
+    "opencv-python-headless>=4.8.0",
 ]
 
 [project.optional-dependencies]
 mcp = [
-    "mcp>=1.0.0",
+    "mcp>=2.0,<3",
 ]
 dev = [
     "pytest>=8.0.0",
@@ -67,3 +68,5 @@ where = ["src"]
 [tool.ruff]
 line-length = 100
 target-version = "py310"
+# Archived research notebooks keep their original code and outputs.
+extend-exclude = ["notebooks"]
