@@ -2,276 +2,557 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Blick teaser scene</title>
+<title>Blick launch film</title>
 <!--
-  One 1280×720 stage. render.py calls seek(t) for every frame and screenshots it,
-  so everything here is a pure function of t: no CSS animations, no timers.
-  Served from the repo root, so site assets resolve under /site/public/.
+  A 1280×720 film, not a page. render.py calls seek(t) per frame and screenshots it, so every pixel
+  is a pure function of t. window.TIMING holds each spoken line as placed on the film:
+  {shot, start, end, chunks: [{start, text}]}. Shots start on their first line; captions show
+  each phrase from its first word to the next phrase. Everything but captions stays above y = 620.
 -->
 <style>
 @font-face{font-family:"Dawnlight Display";src:url("/site/public/fonts/Dawnlight-Display.otf")}
 @font-face{font-family:"Dawnlight Text";src:url("/site/public/fonts/Dawnlight-Text-Regular.otf");font-weight:400}
 @font-face{font-family:"Dawnlight Text";src:url("/site/public/fonts/Dawnlight-Text-Light.otf");font-weight:300}
 @font-face{font-family:"DM Mono";src:url("/site/public/fonts/DMMono-Regular.ttf")}
-:root{--paper:#FCF8F5;--ink:#191B1D;--sage:#59715C;--sky:#A8DAF9;--muted:rgba(25,27,29,.62);--line:rgba(25,27,29,.16);
-  --text:"Dawnlight Text",sans-serif;--mono:"DM Mono",monospace;--display:"Dawnlight Display",sans-serif}
+:root{--paper:#FCF8F5;--ink:#191B1D;--sage:#59715C;--sky:#A8DAF9}
 *{box-sizing:border-box;margin:0}
-html,body{width:1280px;height:720px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--text);-webkit-font-smoothing:antialiased}
-.stage{position:relative;width:1280px;height:720px}
-.layer{position:absolute;inset:0;opacity:0}
-.mark{position:absolute;left:48px;top:34px;display:flex;align-items:center;gap:12px;font:400 18px/1 var(--display);letter-spacing:.12em}
-.mark img{width:26px;height:26px}
-.beat{position:absolute;right:48px;top:38px;font:14px var(--mono);color:var(--muted)}
-.rule{position:absolute;left:48px;right:48px;top:80px;border-top:1px solid var(--line)}
-.caption{position:absolute;left:48px;right:48px;bottom:34px;font:400 30px/1.25 var(--text);letter-spacing:-.01em;max-width:1080px}
-.note{position:absolute;right:48px;bottom:12px;font:12px var(--mono);color:var(--muted)}
-.label{font:15px var(--mono);color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between}
-.screen{position:relative;background:#111;border-radius:8px;overflow:hidden}
-.screen canvas{display:block;width:100%;height:100%}
-.tc{position:absolute;left:14px;bottom:12px;font:14px var(--mono);color:#fff;background:#0009;padding:4px 8px;border-radius:3px}
-.ticks{display:flex;gap:3px;height:20px;margin-top:12px}
-.ticks i{flex:1;background:#e4e0d8}
-.ticks i.played{background:#c9c4b9}
-.ticks i.kept{background:var(--ink)}
-.ticks i.lit{background:var(--sage)}
-.tickcap{font:13px var(--mono);color:var(--muted);margin-top:8px;height:18px}
-.big{font:300 76px/1 var(--text);letter-spacing:-.03em}
-.mid{font:300 40px/1 var(--text);letter-spacing:-.02em}
-.k{font:14px var(--mono);color:var(--muted);margin:22px 0 8px}
-.thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
-.thumbs canvas{width:96px;height:54px;border-radius:3px;background:#111}
-.small-thumbs canvas{width:48px;height:27px}
-.status{display:flex;align-items:center;gap:10px;font:20px var(--text)}
-.dot{width:10px;height:10px;border-radius:50%;background:#c9c4b9}
-.roi{position:absolute;border:3px solid var(--sage);box-shadow:0 0 0 1px #0006}
-.sheet{position:absolute;inset:0;background:#111 center/contain no-repeat;opacity:0}
-.sprite{aspect-ratio:420/260;border-radius:14px;background:#000 no-repeat;background-size:500% 600%}
-.stat .big{font-size:84px}
-.stat p{font:18px/1.4 var(--text);color:#454d47;margin-top:12px;max-width:22ch}
-.term{position:absolute;left:48px;top:250px;width:820px;background:var(--ink);color:var(--paper);border-radius:6px;padding:34px 36px;font:34px/1.2 var(--mono)}
-.term .p{color:var(--sky)}
-.cursor{display:inline-block;width:.55em;height:1.05em;background:var(--sky);vertical-align:-.15em;margin-left:2px}
-.end{position:absolute;left:48px;top:214px}
-.fine{position:absolute;left:48px;right:48px;font:15px var(--mono);color:var(--muted)}
-.end .title{display:flex;align-items:center;gap:26px;font:400 96px/1 var(--display);letter-spacing:.02em}
-.end .title img{width:110px;height:110px}
-.end .tag{font:300 38px/1.2 var(--text);margin-top:30px;color:var(--sage)}
-.end .meta{font:20px var(--mono);margin-top:40px;color:var(--muted)}
+html,body{width:1280px;height:720px;overflow:hidden;background:var(--ink);font-family:"Dawnlight Text",sans-serif;-webkit-font-smoothing:antialiased}
+.stage{position:relative;width:1280px;height:720px;overflow:hidden}
+.shot{position:absolute;inset:0;overflow:hidden;display:none}
+.abs{position:absolute}
+.full{position:absolute;inset:0;width:1280px;height:720px}
+.center{left:0;right:0;text-align:center}
+.card{color:var(--ink);background:var(--paper);padding:22px 30px 20px;border-radius:6px;box-shadow:0 18px 40px #191b1d40}
+.card b{display:block;font:300 88px/1 "Dawnlight Text";letter-spacing:-.04em}
+.card small{display:block;font:18px "DM Mono",monospace;color:#191b1d99;margin-top:10px}
+.tag{font:18px "DM Mono",monospace;color:#fcf8f5d9;background:#191b1db3;padding:8px 14px;border-radius:4px;white-space:nowrap}
+
+/* wall */
+#wall{position:absolute;left:0;top:0;transform-origin:0 0}
+#wall canvas{position:absolute;width:1280px;height:720px;border-radius:14px}
+#wall span{position:absolute;font:40px "DM Mono",monospace;color:#fff;background:#191b1dcc;padding:6px 14px;border-radius:8px}
+#flash{background:#fff}
+
+/* miss */
+#strip{left:56px;right:56px;bottom:112px;height:58px;display:flex;gap:4px}
+#strip canvas{flex:1;min-width:0;height:100%;border-radius:4px;opacity:0}
+
+/* Blick: vectors, sleep, wake, sheet */
+#Cv{transform-origin:0 0;overflow:hidden}
+#eye{left:640px;top:320px;width:260px;height:260px;margin:-130px 0 0 -130px}
+#eye svg,#Feye svg{width:100%;height:100%;overflow:visible}
+#ripple{left:640px;top:320px;border-radius:50%;border:3px solid var(--sky)}
+.bracket{position:absolute;width:56px;height:56px;border:0 solid var(--sky)}
+#sheetbg{background:var(--paper)}
+.tile{position:absolute;width:140px;height:78.75px;border-radius:4px;overflow:hidden}
+.tile img{width:100%;height:100%;display:block}
+#sheetcap{left:860px;top:150px;color:var(--ink)}
+#sheetcap b{display:block;font:300 120px/1 "Dawnlight Text";letter-spacing:-.05em}
+#sheetcap small{display:block;font:19px/1.6 "DM Mono",monospace;color:#191b1d99;margin-top:16px}
+
+/* rebuilt */
+#rebuilt{background:#000}
+.sprite{position:absolute;top:132px;width:600px;height:371px;border-radius:22px;background-repeat:no-repeat;background-size:500% 600%}
+.dlabel{position:absolute;top:84px;font:20px "DM Mono",monospace;color:#fcf8f5b3}
+#dnote{top:536px;font:16px "DM Mono",monospace;color:#fcf8f580}
+
+/* numbers */
+.paper{background:var(--paper);color:var(--ink)}
+.src{top:48px;font:16px "DM Mono",monospace;color:#191b1d8c}
+.num{font:300 190px/1 "Dawnlight Text";letter-spacing:-.06em;white-space:nowrap}
+.bar{position:absolute;left:200px;height:40px;border-radius:4px}
+.barlabel{position:absolute;left:200px;font:18px "DM Mono",monospace}
+#save{position:absolute;font:22px "DM Mono",monospace;color:var(--sage)}
+.stat{position:absolute;top:372px;width:300px;text-align:center}
+.stat b{display:block;font:300 64px/1 "Dawnlight Text";letter-spacing:-.04em}
+.stat small{display:block;font:17px/1.5 "DM Mono",monospace;color:#191b1d99;margin-top:12px}
+.rule{position:absolute;top:378px;width:1px;height:96px;background:#191b1d29}
+#stream{left:0;top:540px;width:1280px;height:40px}
+
+/* where it fits */
+.panel{position:absolute;top:110px;width:352px;height:216px;border-radius:10px;background:var(--ink);overflow:hidden}
+.panel canvas{display:block}
+.plabel{position:absolute;top:352px;width:352px;font:400 32px/1.1 "Dawnlight Text";letter-spacing:-.02em}
+.pdetail{position:absolute;top:400px;width:352px;font:17px/1.5 "DM Mono",monospace;color:#191b1d99}
+
+/* end card */
+#end{transform-origin:50% 45%}
+#Feye{left:580px;top:96px;width:120px;height:120px}
+#Fword{top:238px;font:400 96px/1 "Dawnlight Display";letter-spacing:.02em}
+#Ftag{top:358px;font:300 40px "Dawnlight Text";color:var(--sage)}
+#Fcmd{left:50%;top:438px;transform:translateX(-50%);background:var(--ink);color:var(--paper);font:28px "DM Mono",monospace;padding:18px 28px;border-radius:6px;white-space:pre}
+#Fcmd i{font-style:normal;color:var(--sky)}
+#Fmeta{top:548px;font:20px "DM Mono",monospace;color:#191b1d99}
+
+/* Captions: a paper label in the lower safe area. */
+#sub{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);max-width:1040px;text-align:center;white-space:nowrap;
+  font:400 25px/1.3 "Dawnlight Text";color:var(--ink);background:#fcf8f5f2;padding:7px 18px 9px;border-radius:6px;
+  box-shadow:0 0 0 1px #191b1d1f,0 8px 22px #191b1d26}
 </style>
 </head>
 <body>
 <div class="stage">
-  <div class="chrome" id="chrome"><div class="mark"><img src="/site/public/brand/blick-mark.svg" alt=""><span>BLICK</span></div>
-  <div class="beat" id="beat"></div>
-  <div class="rule"></div></div>
-
-  <!-- Beat 1 · the problem -->
-  <section class="layer" id="b1">
-    <div style="position:absolute;left:48px;top:112px;width:720px">
-      <div class="label"><span>Screen recording</span><span>sampled at 1 FPS</span></div>
-      <div class="screen" style="height:405px"><canvas id="b1v" width="1280" height="720"></canvas><span class="tc" id="b1tc"></span></div>
-      <div class="ticks" id="b1ticks"></div>
-      <div class="tickcap" id="b1cap"></div>
-    </div>
-    <div style="position:absolute;left:820px;top:112px;width:412px">
-      <div class="label"><span>Sent to the vision model</span></div>
-      <div class="k">Frames sent</div>
-      <div class="big" id="b1n">0</div>
-      <div class="k">Est. image tokens</div>
-      <div class="mid" id="b1t">0</div>
-      <div class="thumbs" id="b1th"></div>
-    </div>
+  <section class="shot" id="wall-shot">
+    <div id="wall"></div>
+    <div class="full" id="flash"></div>
+    <div class="abs card" id="tally" style="left:48px;top:44px"><b id="tallyN"></b><small id="tallyT"></small></div>
   </section>
 
-  <!-- Beat 2 · the decision -->
-  <section class="layer" id="b2">
-    <div style="position:absolute;left:48px;top:112px;width:576px">
-      <div class="label"><span>Without Blick · 1 FPS</span></div>
-      <div class="screen" style="height:324px"><canvas id="b2l" width="1280" height="720"></canvas><span class="tc" id="b2tc"></span></div>
-      <div class="ticks" id="b2lt"></div>
-      <div class="tickcap" id="b2lc"></div>
-      <div class="status" style="margin-top:14px"><span id="b2ln">0 frames</span><span style="color:var(--muted)">·</span><span id="b2lk">0 tokens</span></div>
-      <div class="thumbs small-thumbs" id="b2th" style="margin-top:12px"></div>
-    </div>
-    <div style="position:absolute;left:656px;top:112px;width:576px">
-      <div class="label"><span style="color:var(--sage)">With Blick</span><span>2.35 MB on CPU</span></div>
-      <div class="screen" id="b2rs" style="height:324px"><canvas id="b2r" width="1280" height="720"></canvas><div class="roi" id="roi"></div><div class="sheet" id="sheet"></div></div>
-      <div class="ticks" id="b2rt"></div>
-      <div class="tickcap" id="b2rc"></div>
-      <div class="status" style="margin-top:14px"><span class="dot" id="dot"></span><span id="b2rs1">Asleep</span><span style="color:var(--muted)">·</span><span id="b2rs2">0 tokens</span></div>
-    </div>
+  <section class="shot" id="miss">
+    <canvas class="full" id="Bv" width="1280" height="720"></canvas>
+    <div class="full" id="Bflash" style="background:#fff"></div>
+    <div class="abs card" id="one" style="left:48px;top:44px"><b>1 of 30</b><small>frames of this second reach the model</small></div>
+    <div class="abs" id="strip"></div>
   </section>
 
-  <!-- Beat 3a · parity -->
-  <section class="layer" id="b3a">
-    <div style="position:absolute;left:48px;top:118px;width:560px">
-      <div class="label"><span>Original</span><span>30 fps source</span></div>
-      <div class="sprite" id="ref" style="background-image:url(/site/public/proof/reference.webp)"></div>
+  <section class="shot" id="blick">
+    <div class="full" id="sheetbg"></div>
+    <div class="full" id="tiles"></div>
+    <div class="full" id="Cv"><canvas class="full" id="Cc" width="1280" height="720"></canvas>
+      <canvas class="full" id="Cm" width="1280" height="720"></canvas>
+      <div class="bracket" id="k0" style="border-left-width:5px;border-top-width:5px"></div>
+      <div class="bracket" id="k1" style="border-right-width:5px;border-top-width:5px"></div>
+      <div class="bracket" id="k2" style="border-left-width:5px;border-bottom-width:5px"></div>
+      <div class="bracket" id="k3" style="border-right-width:5px;border-bottom-width:5px"></div>
     </div>
-    <div style="position:absolute;left:672px;top:118px;width:560px">
-      <div class="label"><span style="color:var(--sage)">Recreated from Blick’s sheet</span><span>GPT-6.3 Astra</span></div>
-      <div class="sprite" id="rec" style="background-image:url(/site/public/proof/blick.webp)"></div>
-    </div>
-    <p class="fine" style="top:520px">One GPT-6.3 Astra run, at a one-second moment we specified. Not a general cost result.</p>
+    <div class="abs" id="ripple"></div>
+    <div class="abs" id="eye"><svg viewBox="0 0 256 256" aria-hidden="true">
+      <defs><clipPath id="lid"><path id="lidpath" d=""/></clipPath></defs>
+      <g clip-path="url(#lid)">
+        <path d="M8 128C58 44 198 44 248 128C198 212 58 212 8 128Z" fill="#59715C"/>
+        <circle cx="170" cy="128" r="46" fill="#A8DAF9"/><circle cx="157" cy="128" r="45" fill="#59715C"/>
+      </g>
+      <path id="lash" d="" fill="none" stroke="#A8DAF9" stroke-width="7" stroke-linecap="round"/>
+    </svg></div>
+    <div class="abs tag" id="Ctag"></div>
+    <div class="abs" id="sheetcap"><b>1 sheet</b><small>30 frames of one second,<br>cropped to the motion,<br>picked in 3.0 s on CPU</small></div>
   </section>
 
-  <!-- Beat 3b · proof -->
-  <section class="layer" id="b3b">
-    <div style="position:absolute;left:48px;top:190px;right:48px;display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:56px">
-      <div class="stat"><div class="big">78.1%</div><p>Video-MME accuracy with Blick, versus 75.2% at 1 FPS</p></div>
-      <div class="stat"><div class="big" style="color:var(--sage)">−41.9%</div><p>prompt tokens on the same 105 questions</p></div>
-      <div class="stat"><div class="big">2.35 MB</div><p>INT8 model, 0.81 ms per frame on a laptop CPU</p></div>
-    </div>
-    <p class="fine" style="top:420px">Video-MME: 35 videos, 105 visual questions, Gemini 3.5 Flash-Lite. Blick balanced with a 6 s heartbeat versus 1 FPS.</p>
+  <section class="shot" id="rebuilt">
+    <div class="dlabel" style="left:24px">Original · 30 fps</div>
+    <div class="dlabel" style="left:656px;color:#A8DAF9">Rebuilt from Blick’s one sheet</div>
+    <div class="sprite" id="sref" style="left:24px;background-image:url(/site/public/proof/reference.webp)"></div>
+    <div class="sprite" id="sblk" style="left:656px;background-image:url(/site/public/proof/blick.webp)"></div>
+    <div class="abs center" id="dnote">Rebuilt by GPT-6.3 Astra from the sheet alone · one run, at a moment we specified</div>
   </section>
 
-  <!-- Beat 4 · CTA -->
-  <section class="layer" id="b4a">
-    <div class="term"><span class="p">$ </span><span id="typed"></span><span class="cursor" id="cursor"></span></div>
-  </section>
-  <section class="layer" id="b4b">
-    <div class="end">
-      <div class="title"><img src="/site/public/brand/blick-mark.svg" alt=""><span>Blick-Nano 1</span></div>
-      <p class="tag">Peripheral vision for AI.</p>
-      <p class="meta">Apache-2.0 · blick.dawnlightlabs.com</p>
-    </div>
+  <section class="shot paper" id="accuracy">
+    <div class="abs center src" id="Esrc">Video-MME · 35 videos · 105 questions · Gemini 3.5 Flash-Lite · Blick balanced + 6 s heartbeat</div>
+    <div class="abs center num" id="E1" style="top:96px"></div>
+    <div class="abs center" id="E1s" style="top:300px;font:26px 'Dawnlight Text';color:#191b1dcc">Video-MME accuracy · 1 FPS scored 75.2%</div>
+    <div class="barlabel" id="bl1" style="top:388px">1 FPS · 3,244,897 prompt tokens</div>
+    <div class="bar" id="b1" style="top:416px;background:var(--ink)"></div>
+    <div class="barlabel" id="bl2" style="top:478px;color:var(--sage)">Blick · 1,885,596 prompt tokens</div>
+    <div class="bar" id="b2" style="top:506px;background:var(--sage)"></div>
+    <div id="save" style="top:513px">−41.9%</div>
   </section>
 
-  <p class="caption" id="caption"></p>
-  <p class="note" id="note">Illustration built from real frames of the Dynamic Island recording</p>
+  <section class="shot paper" id="model">
+    <div class="abs center num" id="Mnum" style="top:70px"></div>
+    <div class="abs center" id="Msub" style="top:270px;font:26px 'Dawnlight Text';color:#191b1dcc">The whole model · INT8 ONNX · 2.18M parameters</div>
+    <div class="rule" style="left:490px"></div><div class="rule" style="left:790px"></div>
+    <div class="stat" id="m0" style="left:190px"><b>0.81 ms</b><small>model, per frame</small></div>
+    <div class="stat" id="m1" style="left:490px"><b>~520 FPS</b><small>full 720p pipeline</small></div>
+    <div class="stat" id="m2" style="left:790px"><b>CPU</b><small>one laptop, no GPU</small></div>
+    <canvas class="abs" id="stream" width="1280" height="40"></canvas>
+  </section>
+
+  <section class="shot paper" id="fits">
+    <div class="abs center src">Measured on one laptop CPU</div>
+    <div class="panel" id="p0" style="left:80px"><canvas width="352" height="216"></canvas></div>
+    <div class="panel" id="p1" style="left:464px"><canvas width="352" height="216"></canvas></div>
+    <div class="panel" id="p2" style="left:848px"><canvas width="352" height="216"></canvas></div>
+    <div class="plabel" id="l0" style="left:80px">Desktop agents</div>
+    <div class="plabel" id="l1" style="left:464px">UI tests</div>
+    <div class="plabel" id="l2" style="left:848px">Video pipelines</div>
+    <div class="pdetail" id="d0" style="left:80px">18 idle wake-ups instead of 143 at 1 FPS, over four minutes</div>
+    <div class="pdetail" id="d1" style="left:464px">3+ frames for 10 of 13 UI changes, where 1 FPS got 3</div>
+    <div class="pdetail" id="d2" style="left:848px">24 real-time 720p streams on one CPU, versus 14 with RGB-diff</div>
+  </section>
+
+  <section class="shot paper" id="end">
+    <div class="abs" id="Feye"><svg viewBox="0 0 256 256" aria-hidden="true">
+      <defs><clipPath id="flid"><path id="flidpath" d=""/></clipPath></defs>
+      <g clip-path="url(#flid)">
+        <path d="M8 128C58 44 198 44 248 128C198 212 58 212 8 128Z" fill="#59715C"/>
+        <circle cx="170" cy="128" r="46" fill="#A8DAF9"/><circle cx="157" cy="128" r="45" fill="#59715C"/>
+      </g>
+    </svg></div>
+    <div class="abs center" id="Fword">BLICK-NANO 1</div>
+    <div class="abs center" id="Ftag">Peripheral vision for AI.</div>
+    <div class="abs" id="Fcmd"><i>$</i> <span id="Ftyped"></span></div>
+    <div class="abs center" id="Fmeta">Open source · Apache-2.0 · blick.dawnlightlabs.com</div>
+  </section>
+
+  <div id="sub"></div>
 </div>
 <script>
-// Shared numbers. Est. tokens per full 1280×720 frame, from the site's usage note.
-const TOKENS_PER_FRAME = 1196;
-const KEPT = 25;          // 1 FPS lands on frame 25 of the 30-frame second (frame 570 at 19.0 s)
-const ROI = [140, 24, 1140, 663]; // Blick's crop on this recording, from proof/frames.json
+const TOKENS = 1196;              // est. image tokens per full 720p frame (site usage note)
+const KEPT = 25;                  // the frame 1 FPS lands on: 570 at 19.0 s
+const BURST = [3, 6, 11];         // Blick's burst: frames 548, 551, 556 (proof/frames.json)
+const ROI = [140, 24, 1140, 663]; // Blick's crop on this recording (proof/frames.json)
+const L = window.TIMING;
+const END = window.DURATION;
 
-const CAPTIONS = window.CAPTIONS; // injected by render.py from captions.json
-const BEATS = [[0,"The problem"],[7,"The decision"],[18,"Same result, cheaper"],[27,"Get started"]];
-
-const frames = [];
 const $ = (id) => document.getElementById(id);
-const fmt = (n) => n.toLocaleString("en-US");
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
-// Opacity window with 0.25 s fades.
-const win = (t, a, b, f = 0.25) => clamp(Math.min((t - a) / f, (b - t) / f));
+const lerp = (a, b, p) => a + (b - a) * p;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const io = (p) => (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const out = (p) => 1 - Math.pow(1 - p, 4);
+const back = (p) => { const c = 1.7; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const fmt = (n) => Math.round(n).toLocaleString("en-US");
+const frames = [];
+let MV = [];
+function draw(c, i) { c.getContext("2d").drawImage(frames[i], 0, 0, c.width, c.height); }
+function rise(el, p, dy = 24) { el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; }
+const line = (shot) => L.find((l) => l.shot === shot);
+const chunk = (shot, i) => { const c = line(shot).chunks; return c[Math.min(i, c.length - 1)].start; };
 
-function ticks(el) { el.innerHTML = "<i></i>".repeat(30); return [...el.children]; }
-const t1 = ticks($("b1ticks")), tl = ticks($("b2lt")), tr = ticks($("b2rt"));
+// Each shot runs from just before its first line to the next shot.
+const ORDER = [["wall-shot", "wall"], ["miss", "miss"], ["blick", "vectors"], ["rebuilt", "rebuilt"],
+  ["accuracy", "accuracy"], ["model", "model"], ["fits", "fits"], ["end", "end"]];
+const S = {};
+ORDER.forEach(([id, first], i) => {
+  const a = i ? line(first).start - 0.35 : 0;
+  const b = i + 1 < ORDER.length ? line(ORDER[i + 1][1]).start - 0.35 : END + 1;
+  S[id] = [a, b];
+});
+window.SFX = [];
 
-function draw(canvas, i) { canvas.getContext("2d").drawImage(frames[i], 0, 0, canvas.width, canvas.height); }
-// The frame 1 FPS kept at recording second k: the still, the one mid-animation frame, then the end.
-const sampled = (k) => (k <= 5 ? 0 : k === 6 ? KEPT : 29);
-function thumbs(el, n) {
-  while (el.children.length < n) { const c = document.createElement("canvas"); c.width = 160; c.height = 90; el.append(c); }
-  while (el.children.length > n) el.lastChild.remove();
-  [...el.children].forEach((c, k) => draw(c, sampled(k)));
+function lid(open) {
+  const h = 84 * open + 1;
+  return `M0 128C58 ${128 - h} 198 ${128 - h} 256 128C198 ${128 + h} 58 ${128 + h} 0 128Z`;
 }
-const tickText = (ev) => (ev < 0 ? "" : ev >= KEPT ? "1 FPS kept 1 of this second’s 30 frames" : "The animation: 30 frames in one second");
 
-// Recording clock for a segment: still frame until `still`, then the event at half speed,
-// then real time again. Returns [recordingSeconds, eventFrame or -1 before it starts].
-function clock(u, still) {
-  if (u < still) return [u + 0.15, -1];
-  const ev = (u - still) * 15;                 // 30 frames over 2 s
-  if (ev < 30) return [still + 0.15 + ev / 30, Math.floor(ev)];
-  return [still + 1.15 + (u - still - 2), 29];
+/* wall · one frame a second, the same screen paid for again and again */
+const WALL = 8, GAP = 56, CELL_W = 1280 + GAP, CELL_H = 720 + GAP;
+const wall = $("wall"), cells = [];
+const order = [];
+for (let r = 0; r < WALL; r++) for (let q = 0; q < WALL; q++) order.push([r, q]);
+order.sort((x, y) => Math.max(...x) - Math.max(...y) || x[0] - y[0] || x[1] - y[1]);
+order.forEach(([r, q], i) => {
+  const c = document.createElement("canvas"); c.width = 640; c.height = 360;
+  c.style.left = q * CELL_W + "px"; c.style.top = r * CELL_H + "px";
+  const tag = document.createElement("span");
+  tag.style.left = q * CELL_W + 36 + "px"; tag.style.top = r * CELL_H + 30 + "px";
+  tag.textContent = "00:" + String(i).padStart(2, "0");
+  wall.append(c, tag); cells.push([c, tag]);
+});
+// One a second while the first line speaks, then the clock runs faster and the wall fills.
+const AS = [];
+{
+  let t = 0.35;
+  for (let i = 0; i < 4; i++) { AS.push(t); t += 1.0; }
+  t = Math.max(t, L[1].start + 0.2);
+  let gap = 0.5;
+  while (AS.length < WALL * WALL) { AS.push(t); t += gap; gap = Math.max(0.05, gap * 0.8); }
 }
-function frameAt(ev) { return ev < 0 ? 0 : ev; }
-function tc(rec) { const s = Math.floor(rec); return "00:" + String(s).padStart(2, "0") + "." + String(Math.floor((rec - s) * 10)); }
-function paintTicks(list, ev, mode) {
-  list.forEach((el, i) => {
-    el.className = i > ev ? "" : mode === "all" ? "lit" : i === KEPT ? "kept" : "played";
+AS.forEach((t, i) => { if (i < 4 || (i < 14 && i % 2 === 0)) window.SFX.push({ t, kind: "tick" }); });
+
+function shotWall(t) {
+  const [, b] = S["wall-shot"];
+  const n = AS.filter((s) => s <= t).length;
+  cells.forEach(([c, tag], i) => { c.style.visibility = tag.style.visibility = i < n ? "visible" : "hidden"; });
+  const k = clamp(Math.sqrt(Math.max(1, n)), 1, WALL);
+  const w = k * CELL_W - GAP, h = k * CELL_H - GAP;
+  const drift = 1 + 0.03 * prog(t, 0, 2) - 0.08 * io(prog(t, AS[63], b));
+  const scale = Math.min(1280 / w, 720 / h) * drift;
+  wall.style.transform = `translate(${640 - (w / 2) * scale}px, ${360 - (h / 2) * scale}px) scale(${scale})`;
+  const last = AS.filter((s) => s <= t).pop() ?? -1;
+  $("flash").style.opacity = n <= 6 ? 0.5 * clamp(1 - (t - last) / 0.12) : 0;
+  rise($("tally"), out(prog(t, AS[1], AS[1] + 0.4)), 30);
+  $("tallyN").textContent = n + (n === 1 ? " frame" : " frames") + (n >= 20 ? ", same screen" : "");
+  $("tallyT").textContent = fmt(n * TOKENS) + " est. image tokens";
+}
+
+/* miss · something happens; 1 FPS keeps one frame of it */
+const strip = $("strip"), stripCells = [];
+for (let i = 0; i < 30; i++) { const c = document.createElement("canvas"); c.width = 70; c.height = 116; strip.append(c); stripCells.push(c); }
+let stripDrawn = false;
+const MISS = { play: 0.45, len: 2.0 };
+function shotMiss(t) {
+  const [a, b] = S.miss;
+  const u = t - a;
+  const f = clamp(Math.floor((u - MISS.play) / MISS.len * 30), 0, 29);
+  const started = u >= MISS.play;
+  const v = $("Bv"); draw(v, started ? f : 0);
+  v.style.transform = `scale(${1 + 0.06 * io(prog(u, 0, b - a))})`;
+  if (!stripDrawn) { stripCells.forEach((c, i) => c.getContext("2d").drawImage(frames[i], 436, 40, 408, 676, 0, 0, 70, 116)); stripDrawn = true; }
+  const shutter = MISS.play + (KEPT + 0.5) / 30 * MISS.len;
+  stripCells.forEach((c, i) => {
+    const seen = started && i <= f;
+    const lost = u > shutter + 0.25 && i !== KEPT;
+    c.style.opacity = !seen ? 0 : lost ? lerp(1, 0.18, out(prog(u, shutter + 0.25, shutter + 0.7))) : 1;
+    c.style.outline = i === KEPT && u >= shutter ? "3px solid #FCF8F5" : "none";
+    const p = out(prog(u, shutter, shutter + 0.3));
+    c.style.transform = i === KEPT && u >= shutter ? `translateY(${-14 * p}px) scale(${1 + 0.35 * p})` : "none";
+  });
+  $("Bflash").style.opacity = u >= shutter ? 0.7 * clamp(1 - (u - shutter) / 0.12) : 0;
+  rise($("one"), out(prog(u, shutter + 0.3, shutter + 0.7)));
+}
+
+/* blick · reads motion vectors, sleeps, wakes on motion, crops, sends one sheet */
+const tilesEl = $("tiles"), tiles = [];
+for (let i = 0; i < 30; i++) {
+  const d = document.createElement("div"); d.className = "tile";
+  const img = document.createElement("img"); d.append(img); tilesEl.append(d); tiles.push(d);
+}
+const CELL = 32;
+function vectors(ctx, f, reveal, dim) {
+  // One dot per block; where the block moved, an arrow along its real H.264 motion vector.
+  ctx.clearRect(0, 0, 1280, 720);
+  const grid = MV[f] || [];
+  ctx.lineWidth = 2.2; ctx.lineCap = "round"; ctx.strokeStyle = ctx.fillStyle = "#A8DAF9";
+  for (let y = 0; y < 23; y++) for (let x = 0; x < 40; x++) {
+    const a = clamp((reveal - (x + y) / 62) * 5) * dim;
+    if (a <= 0) continue;
+    const [dx, dy] = (grid[y] && grid[y][x]) || [0, 0];
+    const cx = x * CELL + CELL / 2, cy = y * CELL + CELL / 2, m = Math.hypot(dx, dy);
+    ctx.globalAlpha = a;
+    if (m < 1.5) {
+      ctx.beginPath(); ctx.arc(cx, cy, 1.8, 0, 7); ctx.fill();
+    } else {
+      const len = Math.min(26, 5 + m * 0.35), ux = dx / m, uy = dy / m;
+      const ex = cx + ux * len, ey = cy + uy * len;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(ex, ey);
+      ctx.lineTo(ex - ux * 6 - uy * 4, ey - uy * 6 + ux * 4); ctx.moveTo(ex, ey);
+      ctx.lineTo(ex - ux * 6 + uy * 4, ey - uy * 6 - ux * 4); ctx.stroke();
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+function shotBlick(t) {
+  const [a] = S.blick;
+  const sleep = line("asleep").start - 0.2;
+  const move = line("wake").start + 0.1;             // "When something moves…"
+  const wake = chunk("wake", 0) + 0.85;               // "…it wakes"
+  const crop = chunk("wake", 1);                      // "crops to the action"
+  const gather = chunk("wake", 2) + 0.1;              // "and packs the whole second into one sheet"
+  const len = Math.min(2.4, gather - move - 0.3);
+  const f = t < move ? 0 : clamp(Math.floor((t - move) / len * 30), 0, 29);
+  draw($("Cc"), f);
+  const woke = out(prog(t, wake, wake + 0.35));
+  const asleep = prog(t, sleep, sleep + 0.5) * (1 - woke);
+  $("Cc").style.filter = `grayscale(${0.85 * asleep}) brightness(${lerp(0.78, 0.42, asleep) + 0.22 * woke})`;
+  // Vectors sweep in as a grid of dots, dim while asleep, become arrows when the clip moves.
+  const g = io(prog(t, gather, gather + 1.1));
+  vectors($("Cm").getContext("2d"), f, prog(t, a + 0.5, a + 1.6) * 1.6, lerp(1, 0.45, asleep) * (1 - out(prog(t, crop + 0.9, gather))));
+  // Camera: push into Blick's crop, then carry the shot into the sheet's last cell.
+  const push = io(prog(t, crop + 0.2, crop + 1.2));
+  const roiW = ROI[2] - ROI[0];
+  let sc = lerp(1, 1280 / roiW * 0.96, push);
+  let tx = 640 - lerp(640, (ROI[0] + ROI[2]) / 2, push) * sc, ty = 360 - lerp(360, (ROI[1] + ROI[3]) / 2, push) * sc;
+  const CW = 140, CH = 78.75, GAP2 = 6, GX = 80, GY = 40;
+  const cell = (i) => [GX + (i % 5) * (CW + GAP2), GY + Math.floor(i / 5) * (CH + GAP2)];
+  const [lx, ly] = cell(29);
+  tx = lerp(tx, lx, g); ty = lerp(ty, ly, g); sc = lerp(sc, CW / 1280, g);
+  $("Cv").style.transform = `translate(${tx}px, ${ty}px) scale(${sc})`;
+  $("Cv").style.borderRadius = lerp(0, 4 * 1280 / CW, g) + "px";
+  // Corner brackets close in on the crop.
+  const k = out(prog(t, crop - 0.1, crop + 0.35));
+  const pad = lerp(120, 0, k);
+  [[ROI[0] - pad, ROI[1] - pad], [ROI[2] + pad - 56, ROI[1] - pad], [ROI[0] - pad, ROI[3] + pad - 56], [ROI[2] + pad - 56, ROI[3] + pad - 56]]
+    .forEach(([x, y], i) => { const el = $("k" + i); el.style.left = x + "px"; el.style.top = y + "px"; el.style.opacity = k * (1 - g); });
+  // The eye: closes in the middle as Blick falls asleep, opens on motion, then steps aside.
+  const eye = $("eye");
+  const shown = out(prog(t, sleep, sleep + 0.5));
+  const open = t < wake ? 0.02 : back(prog(t, wake, wake + 0.28));
+  $("lidpath").setAttribute("d", lid(clamp(open, 0.02, 1.15)));
+  $("lash").setAttribute("d", t < wake ? "M8 128C58 150 198 150 248 128" : "");
+  const aside = io(prog(t, wake + 0.45, wake + 1.0));
+  const breathe = t < wake ? 1 + 0.025 * Math.sin((t - sleep) * 2.6) : 1;
+  eye.style.transform = `translate(${lerp(0, -536, aside)}px, ${lerp(0, -236, aside)}px) scale(${lerp(1, 0.4, aside) * breathe})`;
+  eye.style.opacity = shown * (1 - g);
+  const r = prog(t, wake, wake + 0.7);
+  $("ripple").style.opacity = t >= wake ? 1 - r : 0;
+  const rd = 40 + 1400 * out(r);
+  Object.assign($("ripple").style, { width: rd + "px", height: rd + "px", transform: "translate(-50%,-50%)" });
+  // One label at a time, out of the way of the eye and the captions.
+  const tag = $("Ctag");
+  const phase = t < sleep ? 0 : t < wake ? 1 : 2;
+  tag.textContent = ["H.264 motion vectors · one per block · read on CPU", "Asleep · 0 frames sent", ""][phase];
+  tag.style.opacity = phase === 0 ? out(prog(t, a + 0.4, a + 0.8)) * (1 - prog(t, sleep - 0.25, sleep))
+    : phase === 1 ? out(prog(t, sleep + 0.3, sleep + 0.6)) * (1 - prog(t, wake - 0.15, wake)) : 0;
+  Object.assign(tag.style, phase === 1
+    ? { left: "50%", top: "476px", transform: "translateX(-50%)" }
+    : { left: "48px", top: "44px", transform: "none" });
+  // The rest of the second develops into the sheet around it, in order.
+  $("sheetbg").style.opacity = out(prog(t, gather, gather + 0.5));
+  tiles.forEach((d, i) => {
+    const [x, y] = cell(i);
+    const p = out(prog(t, gather + 0.3 + i * 0.03, gather + 0.6 + i * 0.03));
+    d.style.left = x + "px"; d.style.top = y + 6 * (1 - p) + "px";
+    d.style.opacity = i < 29 ? p : 0;
+    d.style.filter = `brightness(${lerp(1.8, 1, p)})`;
+  });
+  const s2 = out(prog(t, gather + 1.0, gather + 1.4));
+  $("sheetcap").style.opacity = s2;
+  $("sheetcap").style.transform = `translateX(${(1 - s2) * 40}px)`;
+}
+
+/* rebuilt · a model rebuilds the second from that one sheet */
+function shotRebuilt(t) {
+  const [a, b] = S.rebuilt;
+  const u = t - a;
+  const i = Math.floor(u * 24) % 30;
+  for (const el of [$("sref"), $("sblk")]) el.style.backgroundPosition = `${(i % 5) * 25}% ${Math.floor(i / 5) * 20}%`;
+  const p = out(prog(u, 0, 0.5));
+  const z = 1 + 0.025 * prog(t, a, b);
+  $("sref").style.transform = `translateX(${(1 - p) * -60}px) scale(${z})`;
+  $("sblk").style.transform = `translateX(${(1 - p) * 60}px) scale(${z})`;
+  $("rebuilt").style.opacity = p;
+  $("dnote").style.opacity = out(prog(u, 1.0, 1.5));
+}
+
+/* accuracy · up, with fewer tokens */
+function shotAccuracy(t) {
+  const [a] = S.accuracy;
+  const u = t - a;
+  rise($("Esrc"), out(prog(u, 0, 0.5)), 12);
+  $("E1").textContent = lerp(75.2, 78.1, out(prog(u, 0.2, 1.4))).toFixed(1) + "%";
+  rise($("E1"), out(prog(u, 0.1, 0.6)), 30);
+  rise($("E1s"), out(prog(u, 0.4, 0.9)), 20);
+  const bars = out(prog(u, 0.9, 1.4));
+  const c1 = chunk("accuracy", 1);
+  const shrink = io(prog(t, c1, c1 + 1.0));
+  $("b1").style.width = 880 * bars + "px";
+  $("b2").style.width = lerp(880, 880 * 0.581, shrink) * bars + "px";
+  for (const id of ["b1", "bl1", "b2", "bl2"]) $(id).style.opacity = bars;
+  const s = out(prog(t, c1 + 0.9, c1 + 1.3));
+  $("save").style.left = 200 + 880 * 0.581 + 20 + "px";
+  $("save").style.opacity = s;
+  $("save").style.transform = `translateX(${(1 - s) * -16}px)`;
+}
+
+/* model · how small, how fast */
+function shotModel(t) {
+  const [a] = S.model;
+  const u = t - a;
+  $("Mnum").textContent = lerp(0, 2.35, out(prog(u, 0.1, 1.0))).toFixed(2) + " MB";
+  rise($("Mnum"), out(prog(u, 0, 0.4)), 30);
+  rise($("Msub"), out(prog(u, 0.5, 0.9)), 16);
+  [0, 1, 2].forEach((i) => rise($("m" + i), out(prog(u, 1.3 + i * 0.45, 1.7 + i * 0.45)), 24));
+  document.querySelectorAll("#model .rule").forEach((r, i) => { r.style.opacity = out(prog(u, 1.5 + i * 0.45, 1.9 + i * 0.45)); });
+  // Frames stream past a small window; each lights as Blick reads it.
+  const ctx = $("stream").getContext("2d");
+  ctx.clearRect(0, 0, 1280, 40);
+  const fade = out(prog(u, 0.6, 1.2)), span = 64 * 22;
+  ctx.globalAlpha = fade;
+  for (let i = 0; i < 64; i++) {
+    const x = ((i * 22 - u * 120) % span + span) % span - 40;
+    ctx.fillStyle = Math.abs(x + 3 - 640) < 26 ? "#59715C" : "#d9d5cc";
+    ctx.fillRect(x, 6, 6, 28);
+  }
+  ctx.strokeStyle = "#59715C"; ctx.lineWidth = 2;
+  ctx.strokeRect(612, 1, 56, 38);
+  ctx.globalAlpha = 1;
+}
+
+/* fits · where it pays off */
+function panelDesktop(ctx, u) {
+  ctx.fillStyle = "#191B1D"; ctx.fillRect(0, 0, 352, 216);
+  ctx.fillStyle = "#2a2d30"; ctx.fillRect(18, 18, 316, 180);
+  ctx.fillStyle = "#3a3e42"; for (let i = 0; i < 5; i++) ctx.fillRect(36, 44 + i * 22, 150 - i * 14, 8);
+  const pop = out(prog(u, 1.0, 1.3));
+  if (pop > 0) {
+    const y = 32 - (1 - pop) * 20;
+    ctx.globalAlpha = pop; ctx.fillStyle = "#FCF8F5"; ctx.fillRect(196, y, 124, 44);
+    ctx.fillStyle = "#59715C"; ctx.fillRect(206, y + 12, 70, 7);
+    ctx.fillStyle = "#c9c4bb"; ctx.fillRect(206, y + 26, 94, 6);
+    const k = out(prog(u, 1.3, 1.6)), p = lerp(14, 4, k);
+    ctx.strokeStyle = "#A8DAF9"; ctx.lineWidth = 3; ctx.globalAlpha = k;
+    ctx.strokeRect(196 - p, 32 - p, 124 + 2 * p, 44 + 2 * p);
+    ctx.globalAlpha = 1;
+  }
+  ctx.fillStyle = u < 1.35 ? "#fcf8f5a6" : "#A8DAF9"; ctx.font = "14px 'DM Mono'";
+  ctx.fillText(u < 1.35 ? "wait_for_visual_change …" : "changed · box · crop", 36, 180);
+}
+function panelUI(ctx, u) {
+  ctx.fillStyle = "#191B1D"; ctx.fillRect(0, 0, 352, 216);
+  ["trigger", "+100 ms", "+250 ms"].forEach((label, i) => {
+    const p = out(prog(u, 0.4 + i * 0.25, 0.6 + i * 0.25));
+    if (p <= 0) return;
+    ctx.globalAlpha = p;
+    ctx.drawImage(frames[BURST[i]], 436, 40, 408, 676, 30 + i * 102, 18 + (1 - p) * 10, 88, 146);
+    ctx.fillStyle = "#A8DAF9"; ctx.font = "13px 'DM Mono'"; ctx.fillText(label, 30 + i * 102, 192);
+    ctx.globalAlpha = 1;
+  });
+}
+function panelStreams(ctx, u) {
+  ctx.fillStyle = "#191B1D"; ctx.fillRect(0, 0, 352, 216);
+  for (let r = 0; r < 4; r++) for (let i = 0; i < 40; i++) {
+    const x = ((i * 12 - u * (60 + r * 9)) % 480 + 480) % 480 - 40;
+    ctx.fillStyle = (i * 7 + r * 5) % 17 === 0 ? "#A8DAF9" : "#3a3e42";
+    ctx.fillRect(x, 26 + r * 44, 6, 30);
+  }
+}
+const PANELS = [panelDesktop, panelUI, panelStreams];
+function shotFits(t) {
+  [0, 1, 2].forEach((i) => {
+    const at = chunk("fits", i) - 0.3;
+    rise($("p" + i), out(prog(t, at, at + 0.45)), 30);
+    rise($("l" + i), out(prog(t, at + 0.15, at + 0.55)), 16);
+    rise($("d" + i), out(prog(t, at + 0.3, at + 0.7)), 12);
+    PANELS[i]($("p" + i).firstChild.getContext("2d"), Math.max(0, t - at));
   });
 }
 
-function beat1(t) {
-  const [rec, ev] = clock(t, 5);
-  draw($("b1v"), frameAt(ev));
-  $("b1tc").textContent = tc(rec);
-  const n = Math.floor(rec) + 1;
-  $("b1n").textContent = n;
-  $("b1t").textContent = fmt(n * TOKENS_PER_FRAME);
-  thumbs($("b1th"), n);
-  $("b1ticks").style.opacity = ev < 0 ? 0 : 1;
-  paintTicks(t1, ev, "one");
-  $("b1cap").textContent = tickText(ev);
-}
-
-function beat2(u) {
-  const [rec, ev] = clock(u, 5);
-  const f = frameAt(ev);
-  draw($("b2l"), f); draw($("b2r"), f);
-  $("b2tc").textContent = tc(rec);
-  const n = Math.floor(rec) + 1;
-  $("b2ln").textContent = n + (n === 1 ? " frame" : " frames");
-  $("b2lk").textContent = fmt(n * TOKENS_PER_FRAME) + " est. tokens";
-  thumbs($("b2th"), n);
-  for (const [el, cap, mode, text] of [[$("b2lt"), $("b2lc"), "one", tickText(ev)], [$("b2rt"), $("b2rc"), "all", ev < 0 ? "" : "All 30 frames, packed into one sheet"]]) {
-    el.style.opacity = ev < 0 ? 0 : 1;
-    paintTicks(mode === "one" ? tl : tr, ev, mode);
-    cap.textContent = text;
-  }
-  // Blick: asleep, a sage flash on the trigger, the crop, then the sheet.
-  const woke = u >= 5;
-  const flash = woke ? clamp(1 - (u - 5) / 0.6) : 0;
-  $("b2rs").style.boxShadow = woke ? `0 0 0 ${3 + 6 * flash}px rgba(89,113,92,${0.5 + 0.5 * flash})` : "none";
-  $("dot").style.background = woke ? "#59715C" : "#c9c4b9";
-  const p = ease((u - 5.1) / 0.5);
-  const sx = 576 / 1280, sy = 324 / 720;
-  const roi = $("roi");
-  roi.style.opacity = woke ? 1 - clamp((u - 7.2) / 0.3) : 0;
-  roi.style.left = ROI[0] * sx + "px"; roi.style.top = ROI[1] * sy + "px";
-  roi.style.width = (ROI[2] - ROI[0]) * sx * p + "px"; roi.style.height = (ROI[3] - ROI[1]) * sy * p + "px";
-  const sheet = $("sheet");
-  sheet.style.opacity = ease((u - 7.3) / 0.4);
-  sheet.style.transform = `scale(${1.06 - 0.06 * ease((u - 7.3) / 0.5)})`;
-  $("b2rs1").textContent = !woke ? "Asleep" : u < 7.3 ? "Motion: awake, cropping" : "Sent 1 contact sheet";
-  $("b2rs1").style.color = woke ? "#59715C" : "";
-  $("b2rs2").textContent = !woke ? "0 tokens" : u < 7.3 ? "30 frames" : "30 frames → your VLM";
-}
-
-function beat3(u) {
-  const i = Math.floor(u * 20) % 30; // the one-second loop at two-thirds speed
-  for (const el of [$("ref"), $("rec")]) el.style.backgroundPosition = `${(i % 5) * 25}% ${Math.floor(i / 5) * 20}%`;
-}
-
-function beat4(u) {
+/* end · Blick-Nano 1 */
+function shotEnd(t) {
+  const [a] = S.end;
+  const u = t - a;
+  const open = u < 0.2 ? 0.02 : back(prog(u, 0.2, 0.5));
+  $("flidpath").setAttribute("d", lid(clamp(open, 0.02, 1.15)));
+  $("Feye").style.opacity = out(prog(u, 0, 0.25));
+  rise($("Fword"), out(prog(u, 0.3, 0.9)), 20);
+  rise($("Ftag"), out(prog(u, 0.7, 1.2)), 16);
+  $("Fcmd").style.opacity = out(prog(u, 1.2, 1.5));
   const cmd = 'pip install "blick-sdk[mcp]"';
-  const n = Math.floor(clamp((u - 0.35) / 1.6) * cmd.length);
-  $("typed").textContent = cmd.slice(0, n);
-  $("cursor").style.opacity = n < cmd.length || Math.floor(u * 2) % 2 === 0 ? 1 : 0;
+  const n = Math.floor(prog(u, 1.4, 2.5) * cmd.length);
+  $("Ftyped").textContent = cmd.slice(0, n) + " ".repeat(cmd.length - n);
+  rise($("Fmeta"), out(prog(u, 2.0, 2.5)), 10);
+  $("end").style.transform = `scale(${1 + 0.02 * io(prog(t, a, END))})`;
 }
+
+const SHOTS = { "wall-shot": shotWall, miss: shotMiss, blick: shotBlick, rebuilt: shotRebuilt,
+  accuracy: shotAccuracy, model: shotModel, fits: shotFits, end: shotEnd };
+
+// Captions: each phrase from its first word to the next phrase, or briefly past the line's end.
+const CAPS = [];
+L.forEach((l, i) => l.chunks.forEach((c, j) => {
+  if (!c.text) return;
+  const next = j + 1 < l.chunks.length ? l.chunks[j + 1].start : Math.min(l.end + 0.35, (L[i + 1] || { start: END }).start - 0.2);
+  CAPS.push({ a: c.start - 0.05, b: next - 0.02, text: c.text });
+}));
 
 window.seek = (t) => {
-  $("beat").textContent = BEATS.filter(([s]) => t >= s).pop()[1];
-  const layers = { b1: [-1, 7], b2: [7, 18], b3a: [18, 22.6], b3b: [22.6, 27], b4a: [27, 30.8], b4b: [30.8, 36] };
-  for (const [id, [a, b]] of Object.entries(layers)) $(id).style.opacity = win(t, a, b);
-  if (t < 7.3) beat1(t);
-  if (t > 6.7 && t < 18.3) beat2(t - 7);
-  if (t > 17.7 && t < 22.9) beat3(t - 18);
-  if (t > 26.7) beat4(t - 27);
-  const c = CAPTIONS.find((c) => t >= c.start - 0.2 && t < c.end + 0.2);
-  $("caption").textContent = c ? c.text : "";
-  $("caption").style.opacity = c ? win(t, c.start - 0.2, c.end + 0.2, 0.2) : 0;
-  $("note").style.opacity = win(t, -1, 18);
-  $("chrome").style.opacity = 1 - clamp((t - 30.8) / 0.25);
+  for (const [id, [a, b]] of Object.entries(S)) {
+    const on = t >= a && t < b;
+    $(id).style.display = on ? "block" : "none";
+    if (on) SHOTS[id](t);
+  }
+  const cap = CAPS.find((c) => t >= c.a && t < c.b);
+  $("sub").textContent = cap ? cap.text : "";
+  $("sub").style.visibility = cap ? "visible" : "hidden";
 };
 
 window.ready = (async () => {
-  await document.fonts.load('30px "Dawnlight Text"');
-  await document.fonts.load('300 30px "Dawnlight Text"');
-  await document.fonts.load('18px "Dawnlight Display"');
-  await document.fonts.load('14px "DM Mono"');
+  for (const spec of ['400 30px "Dawnlight Text"', '300 30px "Dawnlight Text"', '30px "Dawnlight Display"', '30px "DM Mono"']) await document.fonts.load(spec);
   for (let i = 0; i < 30; i++) {
     const img = new Image(); img.src = `tmp/src/f_${String(i).padStart(3, "0")}.jpg`;
     await img.decode(); frames.push(img);
   }
-  for (const src of ["reference.webp", "blick.webp", "blick-input.jpg"]) {
-    const img = new Image(); img.src = "/site/public/proof/" + src; await img.decode();
-  }
-  $("sheet").style.backgroundImage = "url(/site/public/proof/blick-input.jpg)";
+  MV = await (await fetch("tmp/mv.json")).json();
+  cells.forEach(([c]) => draw(c, 0));
+  tiles.forEach((d, i) => { d.firstChild.src = frames[i].src; });
+  for (const src of ["reference.webp", "blick.webp"]) { const img = new Image(); img.src = "/site/public/proof/" + src; await img.decode(); }
+  await Promise.all(tiles.map((d) => d.firstChild.decode()));
+  window.SFX.push(
+    { t: S.miss[0] + MISS.play + (KEPT + 0.5) / 30 * MISS.len, kind: "shutter" },
+    { t: chunk("wake", 0) + 0.85, kind: "wake" },
+  );
+  window.POSTER = chunk("wake", 1) + 0.5;
   await document.fonts.ready;
   return true;
 })();

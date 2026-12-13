@@ -162,19 +162,6 @@
  .film-controls button{min-width:80px;padding-inline:12px}
 }
 
-/* Pipeline: the same row of frames, thinned at each step. */
-.pipeline{list-style:none;margin:0;padding:22px 0 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);counter-reset:none}
-.pipeline li{display:flex;flex-direction:column;gap:6px;padding-right:clamp(28px,4vw,72px);position:relative;min-width:0}
-.pipeline li+li{padding-left:clamp(28px,4vw,72px);border-left:1px solid var(--line)}
-.pipeline li+li:before{content:"→";position:absolute;left:-.6em;top:-2px;background:var(--paper);color:var(--sage);font-size:20px;line-height:1;padding:0 .15em}
-.pipeline b{font-weight:400;font-size:clamp(20px,1.6vw,26px);letter-spacing:-.015em;margin-top:14px}
-.pipeline li>span:last-child{font-size:16px;line-height:1.45;color:#454d47;max-width:34ch}
-.pipeline .is-blick b{color:var(--sage)}
-.frames{display:flex;gap:3px;height:22px;align-items:stretch}
-.frames i{flex:0 0 4px;background:#d9d5cc}
-.frames .on{background:var(--sage)}
-.pipeline li:last-child .frames i{flex-basis:4px}
-
 /* The input decision sits above the outputs it produced. */
 .decision{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px;align-items:end}
 .takeaway{align-self:start}
@@ -204,11 +191,6 @@
 .install code{background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:4px;font-size:15px}
 .applications .install a{margin:0}
 @media(max-width:900px){
- .pipeline{grid-template-columns:minmax(0,1fr);padding:14px 0 24px}
- .pipeline li,.pipeline li+li{padding:16px 0;border-left:0}
- .pipeline li+li{border-top:1px solid var(--line)}
- .pipeline li+li:before{content:"↓";left:0;top:-.6em}
- .pipeline b{margin-top:10px}
  .decision{grid-template-columns:1fr 1fr;gap:14px 8px}
  .takeaway{grid-column:1/-1}
  .input figcaption{font-size:15px}
@@ -217,3 +199,9 @@
  .use{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px 0}
  .use b{display:block;font:12px var(--font-mono);color:var(--muted);font-weight:400;margin-bottom:4px}
 }
+
+/* MCP setup: the server config beside a short note. */
+#mcp{align-items:start}
+.applications .code pre{color:inherit;margin-top:0;font-size:13.5px;white-space:pre-wrap}
+.applications .code .copy{text-decoration:none}
+#mcp p.short{font-size:16px;color:#555c55}

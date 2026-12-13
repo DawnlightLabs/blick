@@ -1,34 +1,64 @@
-# Blick teaser voiceover (35 s)
+# Blick launch film voiceover
 
-The lines match the burned-in captions in `captions.json`, so the cut reads the same with sound on or off.
-Each window is the time the caption is on screen. Speak calmly, at about 2.5 words a second; there is
-room to breathe between lines.
+The film (about 64 s) is timed to the voice, which plays at its natural speed. The script lives in
+`voiceover.json`:
 
-| Time | Beat | Line |
-| --- | --- | --- |
-| 0.3 – 4.6 | The problem | At one frame per second, your vision model pays for every second, even when nothing moves. |
-| 4.9 – 6.9 | The problem | Then a one-second animation flies past, and one FPS keeps one frame of thirty. |
-| 7.3 – 11.8 | The decision | Blick reads motion vectors on the CPU. While the screen is still, it sends nothing. |
-| 12.0 – 14.3 | The decision | When motion starts, it wakes and crops the active region, |
-| 14.5 – 17.8 | The decision | then hands your model one contact sheet of the whole second. |
-| 18.3 – 22.4 | Same result, cheaper | From that one sheet, the model recreated a comparable animation. |
-| 22.8 – 26.8 | Same result, cheaper | On Video-MME, higher accuracy with forty-one point nine percent fewer prompt tokens. |
-| 27.3 – 30.6 | Get started | Open source. One install, as a Python SDK or an MCP server. |
-| 31.0 – 34.5 | End card | Blick-Nano 1. Peripheral vision for AI. |
+- `say` is what is read aloud. ` / ` splits a line into caption phrases.
+- `caption` is what is burned in, with the same ` / ` splits (an empty caption shows nothing).
+- `shot` names the shot the line opens.
+- `after` is the pause the film leaves after the line. The last one is how long the end card holds.
 
-The end-card line has no caption; the card itself shows the words.
+| Shot | Say |
+| --- | --- |
+| wall | Most AI watches video one frame every second. |
+| wall | On a quiet screen, that's the same picture, over and over, and you pay for each one. |
+| miss | When something fast happens, it catches a single moment. |
+| vectors | Blick reads the motion vectors already inside H.264 video, on your CPU. |
+| asleep | While nothing moves, it stays asleep. |
+| wake | When something moves, it wakes, crops to the action, and packs the whole second into one sheet. |
+| rebuilt | Given only that sheet, a model rebuilt the animation. |
+| accuracy | On Video-MME, accuracy went up, with nearly forty-two percent fewer prompt tokens. |
+| model | All from a 2.35 megabyte model, at under a millisecond a frame. |
+| fits | Use it for desktop agents, UI tests, and video pipelines that pay by the frame. |
+| end | Blick-Nano One. Open source. Pip install blick-sdk. |
 
-## Recording and muxing
+## 1. A voice
 
-1. Record one take, starting the line at 0.3 s (count in from the start of the recording). WAV or M4A both work.
-2. From the repo root:
+The default voice comes from Qwen3-TTS-VoiceDesign, which reads the whole script in one pass so the
+voice stays the same. It caps any pause at 0.35 s:
 
-   ```
-   python scripts/teaser/render.py --audio path/to/voiceover.wav
-   ```
+```
+D:/Programming/03_Projects/oscar-downloads/venv/Scripts/python.exe scripts/teaser/voice.py --model D:/Programming/03_Projects/oscar-downloads/models/qwen3-tts-voicedesign --takes 3
+```
 
-   This keeps the rendered picture, normalises the voice to −16 LUFS (−1.5 dBTP), and writes
-   `site/public/demos/blick_teaser.mp4` in place. A take shorter than 35 s is padded with silence; a
-   longer one is cut at the last frame (`-shortest`). Add `--render` to rebuild the picture as well.
-3. If a line runs long, move its window in `captions.json`, run `python scripts/teaser/render.py`, then
-   mux again.
+Takes go to `scripts/teaser/tmp/vo/`. To use your own voice instead, record the lines in order, in
+one take.
+
+## 2. Align it
+
+`align.py` transcribes the take with Parakeet (sherpa-onnx). It reports how well the read matches
+the script and writes `<take>.timing.json`: for each line, where the speech starts and stops, and
+where each caption phrase starts.
+
+```
+python scripts/teaser/align.py path/to/take.wav --asr D:/Programming/03_Projects/oscar-downloads/sherpa/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8
+```
+
+## 3. Render
+
+Copy the take and its timing file to `scripts/teaser/voiceover.wav` and
+`scripts/teaser/voiceover.timing.json`, then run:
+
+```
+python scripts/teaser/render.py
+```
+
+To use a take kept somewhere else, with its `.timing.json` beside it, run:
+
+```
+python scripts/teaser/render.py --audio path/to/take.wav
+```
+
+`render.py` cuts each line out of the read and lays it on the film with its `after` pause. Shots
+and captions follow those times. It mixes in the shutter clicks and the wake tone, then normalises
+to −16 LUFS.

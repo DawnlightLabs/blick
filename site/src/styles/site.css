@@ -171,3 +171,11 @@ code,pre{font-family:var(--font-mono)}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
+
+/* Narrow phones: page links and both logos stay on one line. */
+@media(max-width:420px){
+  .site-header{gap:12px}
+  .site-nav,.nav-pages{gap:12px}
+  .nav-out{gap:10px;padding-left:12px}
+  .nav-ext svg{width:19px;height:19px}
+}

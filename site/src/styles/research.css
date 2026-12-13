@@ -1,0 +1,20 @@
+/* Research: the deep dive, one study per band. */
+.research-intro{display:grid;grid-template-columns:minmax(0,62fr) minmax(0,30fr);gap:8%;align-items:end;padding-block:clamp(36px,4.5vw,80px) clamp(30px,3vw,56px)}
+.research-intro h1{font-size:clamp(52px,5.6vw,94px);line-height:1.05;letter-spacing:-.055em}
+.research-intro div p{font-size:clamp(18px,1.45vw,24px);max-width:44ch;margin-top:16px;text-wrap:pretty}
+.research-intro a{color:#405c45;text-decoration:underline;text-underline-offset:5px}
+.research-intro nav{display:flex;flex-direction:column;gap:8px;font-size:16px;border-left:1px solid var(--line);padding-left:24px}
+.research-intro nav p{font:13px var(--font-mono);color:var(--muted);margin-bottom:4px}
+.research-intro nav a{text-decoration:none}
+.research-intro nav a:hover{color:var(--sage)}
+.research-recording{display:grid;grid-template-columns:minmax(0,30fr) minmax(0,66fr);gap:4%;align-items:start}
+.research-recording h2{font-size:clamp(32px,3vw,48px)}
+.research-recording p{font-size:17px;margin-top:16px;max-width:34ch;color:#454d47}
+#how{padding-bottom:0}
+#how .plate{border-top:0}
+.research-proof{padding-top:clamp(30px,3vw,60px)}
+@media(max-width:900px){
+  .research-intro,.research-recording{grid-template-columns:minmax(0,1fr);gap:28px}
+  .research-intro nav{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}
+  .research-recording p{max-width:none}
+}

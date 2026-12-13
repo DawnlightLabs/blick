@@ -1,0 +1,176 @@
+---
+import UsageMark from "../components/UsageMark.astro";
+import Site from "../layouts/Site.astro";
+import Recordings from "../components/Recordings.astro";
+import Gallop from "../components/Gallop.astro";
+import Comparisons from "../components/Comparisons.astro";
+import Ledger from "../components/Ledger.astro";
+import Chart from "../components/Chart.astro";
+import CodeBlock from "../components/CodeBlock.astro";
+import { AUDIT, COMPARE, GEBD, LINKS, SPEED, VIDEOMME, VLM4 } from "../lib/data";
+import "../styles/applications.css";
+import "../styles/research.css";
+
+const contents = [
+  ["recording", "Source, 1 FPS and Blick"],
+  ["how", "How Blick works"],
+  ["benchmarks", "Benchmarks"],
+  ["compare", "With and without Blick"],
+  ["comparisons", "One second of motion"],
+  ["limits", "Limits"],
+];
+
+const limits = [
+  ["Terminal and CI output", "Blick missed all five updates. x264 can encode text without motion vectors. Read the process output directly."],
+  ["Flat pop-ins and flashes under 200 ms", "With little motion, Blick may trigger when a flash disappears."],
+  ["PNG screenshots and non-H.264 streams", "Blick needs H.264 motion vectors."],
+  ["One-off clips under 30 seconds", "Upload the clip directly to your vision model."],
+  ["Question answering without a heartbeat", "In the four-video eval, accuracy fell from 80% to 55% with no heartbeat. Keep the 6 s heartbeat on for QA."],
+];
+---
+<Site path="/research" note title="Research · Blick" description="How Blick-Nano 1 decides which frames to send, the benchmarks behind it, and where it falls short.">
+  <header class="shell research-intro">
+    <div>
+      <h1>Research</h1>
+      <p>How Blick decides which frames to send, what we measured on a laptop CPU, and where it falls short. The raw results are <a href={LINKS.results}>on GitHub</a>.</p>
+    </div>
+    <nav aria-label="On this page">
+      <p>On this page</p>
+      {contents.map(([id, label]) => <a href={"#" + id}>{label}</a>)}
+    </nav>
+  </header>
+
+  <section class="shell section research-recording" id="recording" aria-labelledby="recording-title">
+    <div>
+      <h2 id="recording-title">Source, 1 FPS and Blick</h2>
+      <p>Each recording plays three ways side by side: the original, one frame a second, and the frames Blick sends. Pick a recording below the player.</p>
+    </div>
+    <Recordings />
+  </section>
+
+  <div class="section" id="how">
+  <Gallop />
+
+
+  <section class="facts-panel how" aria-labelledby="what-title">
+    <div class="facts-grid">
+      <figure class="print">
+        <button class="projector" type="button" aria-label="Pause gallop"><canvas width="576" height="560" aria-hidden="true"></canvas></button>
+        <input type="range" min="1" max="12" value="1" aria-label="Gallop exposure" />
+        <figcaption><button type="button" id="animate">Pause</button><button type="button" id="vectors" aria-pressed="false">Vectors</button><a href="https://commons.wikimedia.org/wiki/File:Muybridge_horse_gallop_animated.gif">E. Muybridge</a></figcaption>
+        <p class="vector-note" hidden>Arrows estimate movement between photographs. This illustration runs separately from Blick.</p>
+      </figure>
+      <div>
+        <h2 id="what-title">How Blick works</h2>
+        <p class="reading">
+          H.264 video contains motion vectors that describe how parts of the image move between frames. Blick uses them to decide when to send a frame and which area to crop. During quiet stretches, it sends an occasional frame to keep the vision model up to date.
+        </p>
+      </div>
+      <div>
+        <ul class="facts">
+          <li><span class="k">Model</span><span class="v">2.35 MB INT8 ONNX<small>2.18M parameters, a CNN with a recurrent memory</small></span></li>
+          <li><span class="k">Inference</span><span class="v">{SPEED.modelMs} per frame on CPU</span></li>
+          <li><span class="k">Full 720p pipeline</span><span class="v">{SPEED.pipelineMs} per frame, {SPEED.pipelineFps}<small>decode, motion vectors, model and selection, on CPU</small></span></li>
+          <li><span class="k">Pixels</span><span class="v">No RGB conversion or pixel analysis<small>RGB is decoded only for the frames it hands on</small></span></li>
+          <li><span class="k">Video-MME</span><span class="v">103.8% of 1 FPS accuracy<small>with 41.9% fewer Gemini prompt tokens</small></span></li>
+        </ul>
+        <p class="footnote">Measured on an Intel Core Ultra 7 255H laptop CPU.</p>
+      </div>
+    </div>
+  </section>
+
+    </div>
+<section class="shell section" id="benchmarks" aria-labelledby="bench-title">
+    <div class="section-heading">
+      <h2 id="bench-title">Benchmarks</h2>
+      <p>
+        We tested the INT8 model on a CPU using videos it had never seen during training. See the{" "}
+        <a href={LINKS.results}>raw results</a> and charts for{" "}
+        <a href="/benchmarks/videomme_pareto.png">Video-MME</a> and the <a href="/benchmarks/v101_comparison.png">audit</a>.
+      </p>
+    </div>
+
+    <div class="study">
+      <div>
+        <h3>Video-MME</h3>
+        <p class="setup">35 official videos up to 240 s, 105 visual multiple-choice questions, answered by gemini-3.5-flash-lite. Blick adds a heartbeat frame every 6 s of quiet.</p>
+        <p class="finding">With Blick Balanced, Gemini answered 82 of 105 questions correctly versus 79 at 1 FPS. Sending 1,692 frames instead of 2,918 cut prompt tokens by 41.9% and average latency from 24.46 s to 13.86 s.</p>
+        <p class="aside">Gemini’s prompt totals include images and questions across all 35 videos. They exclude generated answers.</p>
+      </div>
+      <div>
+        <Ledger caption="Video-MME results" head={VIDEOMME.head} rows={VIDEOMME.rows} />
+        <Chart />
+      </div>
+    </div>
+
+    <div class="study">
+      <div>
+        <h3>Kinetics-GEBD</h3>
+        <p class="setup">51 validation clips with human-marked event boundaries, no heartbeat.</p>
+        <p class="finding">Blick edges past an RGB frame-diff with 3.08× less CPU per frame. Plain 1 FPS sampling scores the highest F1 on this short-clip benchmark.</p>
+      </div>
+      <Ledger caption="Kinetics-GEBD results" head={GEBD.head} rows={GEBD.rows} />
+    </div>
+
+    <div class="study">
+      <div>
+        <h3>11-video audit</h3>
+        <p class="setup">11 unseen recordings (films, F1 onboard, desktop sessions, 60 FPS animation) against 637 reference events.</p>
+        <p class="finding">Blick had the highest event F1. Sampling at 1 FPS and RGB-diff caught more events overall.</p>
+        <p class="aside">The 86.8% saving is an area estimate. The audit counted each crop as at least 15% of a full frame and compared the total with full frames at 1 FPS. It did not measure API usage.</p>
+      </div>
+      <Ledger caption="11-video audit results" head={AUDIT.head} rows={AUDIT.rows} />
+    </div>
+
+    <div class="study">
+      <div>
+        <h3>End-to-end VLM eval</h3>
+        <p class="setup">4 videos, 20 objective questions, gemini-3.5-flash-lite, no heartbeat.</p>
+        <p class="finding">With Blick and cropping, Gemini used 63.2% fewer prompt tokens than at 1 FPS. Total latency fell from 57.55 s to 27.67 s, but accuracy fell from 80% to 55% without the heartbeat. For question answering, keep the heartbeat on.</p>
+        <p class="aside">Most savings came from sending 170 images instead of 461. Gemini counted about 1,100 tokens per image in this test. Cropping 91 of the 170 images lowered prompt tokens only slightly, from 189,198 to 188,427.</p>
+      </div>
+      <Ledger caption="4-video VLM eval results" head={VLM4.head} rows={VLM4.rows} />
+    </div>
+  </section>
+
+  <section class="shell section" id="compare" aria-labelledby="compare-title">
+    <div class="section-heading">
+      <h2 id="compare-title">With and without Blick</h2>
+      <p>
+        We ran four comparisons on one laptop CPU. The first three compare estimated LLM usage<UsageMark /> in image tokens against sampling at 1 FPS.{" "}<a href={LINKS.examples}>Run the scripts</a>.
+      </p>
+    </div>
+    <div class="pill" data-select="compare" role="group" aria-label="Comparisons">
+      {COMPARE.map((c, i) => <button type="button" data-for={c.id} aria-pressed={i === 0 ? "true" : "false"}>{c.tab}</button>)}
+    </div>
+    {COMPARE.map((c, i) => (
+      <div data-panel={`compare:${c.id}`} hidden={i !== 0}>
+        <p class="compare-scene">{c.scene}</p>
+        <div class="code-pair">
+          <CodeBlock label="Without Blick" code={c.without} before copy={false} />
+          <CodeBlock label="With Blick" code={c.with} />
+        </div>
+        <ul class="outcomes">
+          {c.metrics.map((m) => (
+            <li>
+              <span>{m.label}{m.usage && <UsageMark />}</span>
+              <span class="delta"><span class="before">{m.without}</span><span class="arrow" aria-label="to">→</span><span class="after">{m.with}</span></span>
+            </li>
+          ))}
+        </ul>
+        <div class="limit"><h3>Where it falls short</h3><p>{c.limit}</p></div>
+      </div>
+    ))}
+  </section>
+
+  
+  <div class="applications shell research-proof">
+    <Comparisons />
+    <section id="limits" aria-labelledby="limits-title">
+      <div><h2 id="limits-title">Limits</h2><p>Where Blick falls short in our own tests.</p></div>
+      <div>
+        {limits.map(([title,detail])=><div class="exception"><h3>{title}</h3><p>{detail}</p></div>)}
+      </div>
+    </section>
+  </div>
+</Site>
