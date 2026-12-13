@@ -5,6 +5,14 @@ title: "Blick-Nano 1"
 abstract: "Codec-native peripheral vision for streaming Video-LLMs and screen agents: a 2.35 MB model that reads H.264 motion vectors on the CPU and selects only the frames that matter."
 version: "1.0.0"
 date-released: "2026-12-13"
+doi: "10.5281/zenodo.25155962"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25155961"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25155962"
+    description: "Blick-Nano 1 / SDK v1.0.0"
 license: Apache-2.0
 repository-code: "https://github.com/DawnlightLabs/blick"
 url: "https://huggingface.co/DawnlightLabs/blick-nano"

@@ -11,6 +11,10 @@
   <a href="#when-not-to-use-blick">When Not to Use Blick</a>
 </p>
 
+<p align="center">
+  <a href="https://doi.org/10.5281/zenodo.25155961"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25155961.svg" alt="DOI 10.5281/zenodo.25155961"></a>
+</p>
+
 ---
 
 **Live demos:** [blick.dawnlightlabs.com](https://blick.dawnlightlabs.com) compares source video, `1 FPS` sampling and Blick side by side.
