@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://blick.dawnlightlabs.com/sitemap.xml

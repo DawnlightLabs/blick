@@ -17,7 +17,11 @@
 
 ---
 
-**Live demos:** [blick.dawnlightlabs.com](https://blick.dawnlightlabs.com) compares source video, `1 FPS` sampling and Blick side by side.
+[Docs and agent setup](https://blick.dawnlightlabs.com/docs) · [Agent index](https://blick.dawnlightlabs.com/llms.txt) · [Markdown reference](https://blick.dawnlightlabs.com/docs.md)
+
+Connect to `https://mcp.blick.dawnlightlabs.com/mcp` over Streamable HTTP and call `inspect_video` with no arguments for the free payment sample. Other clips require a bearer key. Use [local MCP](https://blick.dawnlightlabs.com/docs#local) for private files and screen access.
+
+[Research](https://blick.dawnlightlabs.com/research) compares source video, 1 FPS sampling and Blick side by side.
 [Applications](https://blick.dawnlightlabs.com/applications) shows UI animation, desktop-agent and live-video use cases.
 
 ---

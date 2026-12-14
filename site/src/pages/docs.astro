@@ -1,0 +1,58 @@
+---
+import Site from "../layouts/Site.astro";
+import CodeBlock from "../components/CodeBlock.astro";
+import AgentSetup from "../components/AgentSetup.astro";
+import { chapters, sample, resources, base } from "../lib/manual";
+import "../styles/docs.css";
+---
+<Site title="Docs · Blick" path="/docs" description="Install Blick, select frames with Python or the CLI, and connect local or hosted MCP tools to your agent.">
+  <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"TechArticle",headline:"Blick documentation",url:base+"/docs",author:{"@type":"Organization",name:"Dawnlight Labs"},about:{"@type":"SoftwareApplication",name:"blick-sdk",softwareVersion:"1.0.0",applicationCategory:"DeveloperApplication",operatingSystem:"Windows, macOS, Linux"}})} />
+  <div class="manual shell">
+    <aside class="directory">
+      <label for="find">Find in docs</label>
+      <input type="search" id="find" autocomplete="off" placeholder="Search tools, commands…" />
+      <nav aria-label="Documentation">
+        <a href="#agent">Agent setup</a>
+        {chapters.map(c=><a href={"#"+c.id}>{c.title}</a>)}
+      </nav>
+      <p role="status" hidden>No matches. Try “sheet” or “screen”.</p>
+      <div class="exports"><a href="/docs.md">Markdown ↗</a><a href="/llms.txt">Agent index ↗</a></div>
+    </aside>
+    <article class="guide">
+      <header id="agent">
+        <div class="edition">Blick-Nano 1 · SDK v1.0.0</div>
+        <h1>Set up <em>Blick.</em></h1>
+        <p>Ask your coding agent to set up Blick for you. Paste the prompt into a client with terminal access. It checks your environment and tests the install on a public clip.</p>
+        <AgentSetup />
+        <div class="routes"><a href="#start">Install it myself ↓</a><a href="#hosted">Try in chat ↓</a></div>
+      </header>
+      {chapters.map(c=><section id={c.id}>
+        <h2><a href={"#"+c.id}>{c.title}</a></h2>
+        {c.id==="start" && <figure>
+          <a href="/proof/blick-example.webp"><img width="1278" height="136" src="/proof/blick-example.webp" alt="Blick’s three timestamped crops from the payment animation" /></a>
+          <figcaption>One trigger, three crops. <a href={sample} download="source.mp4">Download the sample MP4 ↓</a></figcaption>
+        </figure>}
+        {c.parts.map(p=>typeof p==="string"?<p>{p}</p>:<CodeBlock label={p.label} code={p.code}/>)}
+        {c.id==="hosting" && <a class="more" href="https://github.com/DawnlightLabs/blick/tree/main/hosted">Vercel deployment guide ↗</a>}
+      </section>)}
+      <section><h2>Resources</h2><div class="routes">{resources.map(([name,url])=><a href={url}>{name} ↗</a>)}</div></section>
+    </article>
+  </div>
+</Site>
+<script>
+  const input=document.querySelector<HTMLInputElement>("#find")!;
+  const links=Array.from(document.querySelectorAll<HTMLAnchorElement>(".directory nav a"));
+  const sections=links.map(a=>document.getElementById(a.hash.slice(1))!);
+  const empty=document.querySelector<HTMLElement>(".directory [role=status]")!;
+  input.oninput=()=>{
+    const q=input.value.trim().toLowerCase();
+    links.forEach((a,i)=>a.hidden=!(a.textContent+" "+sections[i].textContent).toLowerCase().includes(q));
+    empty.hidden=links.some(a=>!a.hidden);
+  };
+  input.onkeydown=e=>{if(e.key==="Enter")links.find(a=>!a.hidden)?.click()};
+  function current(){
+    const pos=sections.filter(s=>s.getBoundingClientRect().top<innerHeight*.32).length-1;
+    links.forEach((a,i)=>i===Math.max(0,pos)?a.setAttribute("aria-current","location"):a.removeAttribute("aria-current"));
+  }
+  addEventListener("scroll",current,{passive:true});current();
+</script>

@@ -187,8 +187,6 @@
 .applications .use p.caveat{font-size:14px;margin-top:10px}
 .applications .use pre{margin-top:10px;font-size:14px}
 #uses .basis{border-top:1px solid var(--line);padding-top:20px;margin-top:0;font-size:15px}
-.install{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:28px}
-.install code{background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:4px;font-size:15px}
 .applications .install a{margin:0}
 @media(max-width:900px){
  .decision{grid-template-columns:1fr 1fr;gap:14px 8px}
@@ -205,3 +203,16 @@
 .applications .code pre{color:inherit;margin-top:0;font-size:13.5px;white-space:pre-wrap}
 .applications .code .copy{text-decoration:none}
 #mcp p.short{font-size:16px;color:#555c55}
+
+#uses .entry{border-top:1px solid var(--line)}
+.entry summary{display:grid;grid-template-columns:1fr 1fr 28px;align-items:center;gap:20px;cursor:pointer;list-style:none;padding:27px 0}
+.entry summary span{font-size:clamp(23px,2.2vw,40px);letter-spacing:-.03em}
+.entry summary small{font:17px/1.4 var(--font-text);color:#405b45}
+.entry>div{max-width:68ch;margin-bottom:36px}
+.entry>div p:first-child{margin-top:0}
+.next-steps{display:flex;flex-direction:column;align-items:start}
+@media(max-width:650px){
+ .entry summary{grid-template-columns:1fr 26px;gap:6px;padding:20px 0}
+ .entry summary small{grid-column:1;font-size:15px}
+ .entry summary:after{grid-column:2;grid-row:1/3}
+}

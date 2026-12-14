@@ -1,5 +1,5 @@
 ---
-import Payment from "./Payment.astro";
+
 import UsageMark from "./UsageMark.astro";
 import wins from "../lib/wins.json";
 import morph from "../lib/morph.json";
@@ -12,7 +12,8 @@ const names = ["1 FPS", "Blick burst=3"];
 const isolate = (html:string)=>html.replace(/<!doctype html>(?:<html><head>)?/i,`$&<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">`);
 ---
 <section id="comparisons" aria-labelledby="comparison-title">
-  <Payment full />
+  <h2 id="comparison-title">Inside the payment experiment</h2>
+  <p class="summary">One run per input. <a href="/applications#comparisons">Replay the two builds</a> before comparing the inputs and the earlier blind test.</p>
   <details class="proof">
     <summary>Input sheets, usage and timing</summary>
     <p>We specified the same second in a 105-second recording. The baseline model chose 16 frames and a three-column layout. A local script extracted them. For Blick we took the first balanced trigger after 18 s, backed up three frames and packed 30 consecutive full frames into a sheet.</p>
@@ -43,7 +44,7 @@ const isolate = (html:string)=>html.replace(/<!doctype html>(?:<html><head>)?/i,
         <h3>{names[i]}</h3>
         <p class="cost">{run.frames.length} {i?"ROI crops":"frame"}</p>
         <div class="window">
-          <iframe sandbox="" title={names[i]+" reconstruction"} referrerpolicy="no-referrer" srcdoc={isolate(outputs[i])} width="420" height="260"></iframe>
+          <iframe loading="lazy" sandbox="" title={names[i]+" reconstruction"} referrerpolicy="no-referrer" srcdoc={isolate(outputs[i])} width="420" height="260"></iframe>
         </div>
         <p class="observation">{run.observation}</p>
         <button type="button" class="single" aria-label={"Replay "+names[i]}>Replay</button>
@@ -55,7 +56,7 @@ const isolate = (html:string)=>html.replace(/<!doctype html>(?:<html><head>)?/i,
     <summary>Original clip and input frames</summary>
     <div class="evidence">
       <figure>
-        <video controls playsinline muted preload="metadata" src="/proof/source.mp4" aria-label="Original one-second animation"></video>
+        <video controls playsinline muted preload="none" src="/proof/source.mp4" aria-label="Original one-second animation"></video>
         <figcaption>Source recording · 18.15–19.15 s at 30 fps</figcaption>
       </figure>
       <div>

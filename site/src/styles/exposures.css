@@ -146,3 +146,13 @@
  .site-footer .footer-main{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
  .site-footer .footer-main nav{font-size:13px;overflow-wrap:anywhere}
 }
+@media(max-width:550px){
+ .site-header .nav-out{display:none}
+ .site-header{gap:10px}
+ .site-header .nav-pages{gap:14px}
+}
+@media(max-width:360px){
+ .site-header .nav-pages{gap:9px;font-size:13px}
+ .site-header .lockup-name{font-size:14px}
+ .site-header .lockup-mark{width:23px;height:23px}
+}

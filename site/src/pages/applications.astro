@@ -1,49 +1,40 @@
 ---
 import Hero from "../components/Hero.astro";
-import Comparisons from "../components/Comparisons.astro";
+import Payment from "../components/Payment.astro";
 import UsageMark from "../components/UsageMark.astro";
-import CodeBlock from "../components/CodeBlock.astro";
 import Site from "../layouts/Site.astro";
-import { LINKS, QUICKSTART, SPEED } from "../lib/data";
-const mcp = QUICKSTART.find((q) => q.id === "mcp")!.code;
+import { LINKS, SPEED } from "../lib/data";
 import "../styles/applications.css";
 
 
 const uses = [
   {
     id: "ui", title: "UI testing", headline: "3+ frames for 10 of 13 changes",
-    skips: "Static screens between interactions.",
-    sends: "A burst of crops around the moving region: at the trigger, then 100 ms and 250 ms later.",
-    code: 'blick.watch("ui.mp4", burst=3, crop_roi=True)',
+    story: "When the interface moves, Blick can select a crop at the trigger and two more roughly 100 ms and 250 ms later.",
     cheaper: ["Dynamic Island, 105 s: 3+ frames for 10/13 changes (1 FPS: 3/13) at 28% lower estimated LLM usage", " (126,776 → 91,761 image tokens). Notifications: 3/3 caught, first frame in 25 ms versus 661 ms, 80% lower estimated image-token usage."],
     caveat: "Under 0.5 s, only 2/19 animations yielded three frames. Of three flat one-second modals, balanced missed two.",
   },
   {
     id: "desktop", title: "Desktop agents", headline: "18 idle wake-ups instead of 143",
-    skips: "Checks of a screen that hasn’t changed: 18 idle wake-ups versus 143 at 1 FPS over four minutes on a real desktop.",
-    sends: "A frame when the blick-mcp tool fires, plus a 6 s heartbeat for a fresh reference.",
-    code: "wait_for_visual_change()",
+    story: "Over four minutes on a desktop, Blick woke the agent 18 times during idle periods. Checking every second woke it 143 times.",
     cheaper: ["74% lower estimated LLM usage", " (266,448 → 68,759 image tokens). Median detection fell from 433 ms to 100 ms."],
     caveat: "Caught 60/96 changes within 1.5 s; 1 FPS eventually caught 96/96. Screen watching needs the local stdio server.",
   },
   {
     id: "live", title: "Live video copilots", headline: "41.9% fewer prompt tokens on Video-MME",
-    skips: "Repeated frames of an unchanged scene. A 6 s heartbeat keeps the context fresh.",
-    sends: "Balanced at 0.45: 1,692 frames instead of 2,918. The FiLM region of interest brings a small moving detail into view.",
+    story: "A six-second heartbeat keeps context fresh. Balanced selected 1,692 frames from the recordings, compared with 2,918 at one frame per second.",
     cheaper: ["78.1% versus 75.2% accuracy at 1 FPS with 41.9% fewer Gemini prompt tokens (3,244,897 → 1,885,596). Average latency fell from 24.46 s to 13.86 s."],
     caveat: "Recorded videos, not a live stream. Token totals include the questions as well as the images.",
   },
   {
     id: "streams", title: "Multi-stream video", headline: "24 real-time streams versus 14",
-    skips: "RGB conversion and frame comparison on every camera feed.",
-    sends: "Triggers from motion vectors in concurrent H.264 streams. It still decodes to YUV to read them.",
+    story: "Blick reads motion vectors from H.264 camera feeds. It still decodes to YUV but skips RGB conversion on frames it discards.",
     cheaper: ["On one laptop CPU: 24 real-time 720p30 streams with Blick versus 14 with RGB-Diff, 1.5–1.7× across runs."],
     caveat: "Both leveled off past four processes as H.264 decoding took most of the CPU time.",
   },
   {
     id: "devices", title: "Robotics & wearables", headline: "0.81 ms inference on CPU",
-    skips: "Waking a larger vision model while the camera sees nothing new.",
-    sends: "A visual interrupt from the 2.35 MB INT8 model, with no RGB conversion or pixel analysis.",
+    story: "The 2.35 MB model can signal movement before a larger vision model runs.",
     cheaper: ["Model inference took " + SPEED.modelMs + " per frame; the full 720p pipeline " + SPEED.pipelineMs + " (" + SPEED.pipelineFps + ")."],
     caveat: "Measured on a laptop CPU. Power and performance on a robot or wearable are untested.",
   },
@@ -52,25 +43,25 @@ const uses = [
 <Site path="/applications" note title="Applications · Blick" description="A field guide to Blick for video and desktop agents, what we measured on CPU, and which changes it misses.">
   <Hero touch />
   <div class="applications shell">
-    <Comparisons />
+    <section id="comparisons" aria-labelledby="comparison-title">
+      <Payment full />
+      <a class="read-on" href="/research#comparisons">Method, prompts and single-run caveats →</a>
+    </section>
     <section id="uses" aria-labelledby="use-title">
       <h2 id="use-title">Where Blick helps</h2>
-      <div class="use-head" aria-hidden="true"><span></span><span>What Blick skips</span><span>What it sends</span><span>What we measured</span></div>
-      {uses.map((u)=><article id={u.id} class="use">
-        <h3>{u.title}<small>{u.headline}</small></h3>
-        <div><b>What Blick skips</b><p>{u.skips}</p></div>
-        <div><b>What it sends</b><p>{u.sends}</p>{u.code && <pre><code>{u.code}</code></pre>}</div>
-        <div><b>What we measured</b><p>{u.cheaper[0]}{u.cheaper.length > 1 && <><UsageMark />{u.cheaper[1]}</>}</p><p class="caveat">{u.caveat}</p></div>
-      </article>)}
+      {uses.map(u=><details id={u.id} class="entry">
+        <summary><span>{u.title}</span><small>{u.headline}</small></summary>
+        <div>
+          <p>{u.story}</p>
+          <p>{u.cheaper[0]}{u.cheaper.length > 1 && <><UsageMark />{u.cheaper[1]}</>}</p>
+          <p class="caveat">{u.caveat}</p>
+        </div>
+      </details>)}
       <p class="basis"><a href={LINKS.examples}>Run the comparisons</a> · <a href="/research#benchmarks">See the benchmarks</a></p>
     </section>
-    <section id="mcp" aria-labelledby="mcp-title">
-      <div>
-        <h2 id="mcp-title">MCP setup</h2>
-        <p>Give a coding or desktop agent a <code>wait_for_visual_change</code> tool. It returns when the screen or video changes, with a box and a crop. Screen watching needs the local stdio server.</p>
-        <p class="short">It falls short on terminal text, flat flashes under 200 ms and non-H.264 sources. <a href="/research#limits">Read the limits</a></p>
-      </div>
-      <CodeBlock label="MCP server" code={mcp} />
+    <section id="mcp">
+      <h2>Try it yourself.</h2>
+      <div class="next-steps"><a href="/docs#hosted">Try the hosted sample →</a><a href="/docs#agent">Ask your agent to set up Blick →</a><a href="/docs#local">Connect local MCP →</a></div>
     </section>
   </div>
 </Site>

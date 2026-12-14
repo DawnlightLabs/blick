@@ -32,3 +32,4 @@
   .experiment.exposed h2,.install.exposed h2{animation:develop .75s both}
   @keyframes resolve{from{opacity:0;transform:translateY(24px);letter-spacing:-.04em}}
 }
+.install .read-on{display:inline-block;margin:14px 16px 0 0}

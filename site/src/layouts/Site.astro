@@ -19,6 +19,9 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#FCF8F5" />
+    <link rel="canonical" href={"https://blick.dawnlightlabs.com"+path} />
+    <link rel="alternate" type="text/markdown" href="/docs.md" title="Blick setup and reference" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Blick agent index" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
@@ -44,6 +47,7 @@ const {
         <div class="nav-pages">
           <a href="/applications" aria-current={path === "/applications" ? "page" : undefined}>Applications</a>
           <a href="/research" aria-current={path === "/research" ? "page" : undefined}>Research</a>
+          <a href="/docs" aria-current={path === "/docs" ? "page" : undefined}>Docs</a>
         </div>
         <div class="nav-out">
           <a class="nav-ext" href={LINKS.hf} aria-label="Hugging Face">

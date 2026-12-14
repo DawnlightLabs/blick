@@ -1,4 +1,5 @@
 ---
+import Comparisons from "../components/Comparisons.astro";
 import UsageMark from "../components/UsageMark.astro";
 import Site from "../layouts/Site.astro";
 import Recordings from "../components/Recordings.astro";
@@ -15,6 +16,7 @@ const contents = [
   ["how", "How Blick works"],
   ["benchmarks", "Benchmarks"],
   ["compare", "With and without Blick"],
+  ["comparisons", "Payment experiment"],
   ["limits", "Limits"],
   ["cite", "Citation"],
 ];
@@ -165,6 +167,7 @@ const limits = [
   
   <div class="applications shell research-proof">
 
+    <Comparisons />
     <section id="limits" aria-labelledby="limits-title">
       <div><h2 id="limits-title">Limits</h2><p>Where Blick falls short in our own tests.</p></div>
       <div>

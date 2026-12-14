@@ -1,0 +1,5 @@
+[project]
+name = "blick-hosted"
+version = "1.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["blick-sdk[mcp]==1.0.0", "mcp==2.3.0", "starlette>=0.48"]

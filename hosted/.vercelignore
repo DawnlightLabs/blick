@@ -1,0 +1,7 @@
+.env*
+.vercel
+*.dpapi
+**/__pycache__
+*.md
+*.ps1
+*.log

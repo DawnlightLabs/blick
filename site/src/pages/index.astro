@@ -1,5 +1,6 @@
 ---
 import Site from "../layouts/Site.astro";
+import AgentSetup from "../components/AgentSetup.astro";
 import Hero from "../components/Hero.astro";
 import Moment from "../components/Moment.astro";
 import Teaser from "../components/Teaser.astro";
@@ -18,7 +19,7 @@ import "../styles/home.css";
   <section class="shell results">
     <h2><strong>41.9%</strong> fewer prompt tokens</h2>
     <div>
-      <p>What does that save across a whole video? On 35 Video-MME videos, Gemini answered 82 of 105 visual questions correctly with Blick, compared with 79 at one frame per second.</p>
+      <p>On 35 Video-MME videos, Gemini answered 82 of 105 visual questions correctly with Blick, compared with 79 at one frame per second.</p>
       <table><thead><tr><th></th><th>1 FPS</th><th>Blick</th></tr></thead>
       <tbody><tr><th>Accuracy</th><td>75.2%</td><td>78.1%</td></tr><tr><th>Mean latency</th><td>24.46 s</td><td>13.86 s</td></tr></tbody></table>
       <small>Visual-only multiple choice · Balanced with a 6 s heartbeat</small>
@@ -28,15 +29,19 @@ import "../styles/home.css";
   </section>
   <section class="shell install" id="start">
     <div><h2>Get Blick.</h2><p>Blick-Nano 1 is a 2.35 MB INT8 ONNX model. It downloads on first use and runs on your CPU.</p>
+    <p>Want your agent to set up Blick? Paste this prompt into your coding assistant.</p>
+    <AgentSetup />
     <p>SDK v1.0.0 · Apache-2.0</p>
+    <a class="read-on" href="/docs">Docs →</a>
     <a class="read-on" href={LINKS.pypi}>PyPI ↗</a>　<a class="read-on" href={LINKS.github}>GitHub ↗</a></div>
     <div class="samples">
       <div class="sdk-tabs">{QUICKSTART.map((q,i)=><button aria-pressed={i===0}>{q.tab}</button>)}</div>
       {QUICKSTART.map((q,i)=><div class="sample" hidden={i!==0}>
         <CodeBlock label="Install" code={i===2?'pip install "blick-sdk[mcp]"':'pip install blick-sdk'}/>
         <CodeBlock label={q.tab} code={i===2?'blick-mcp':q.code.replace('# pip install blick-sdk\n','')}/>
-        {i===2 && <a class="read-on" href="/applications#mcp">Connect your agent →</a>}
+        {i===2 && <a class="read-on" href="/docs#local">Local agent setup →</a>}
       </div>)}
+      <a class="read-on" href="/docs#hosted">Try hosted MCP in chat →</a>
     </div>
   </section>
 </Site>
