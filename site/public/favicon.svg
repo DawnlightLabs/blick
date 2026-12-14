@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><title>Blick</title><rect width="256" height="256" rx="40" fill="#FCF8F5"/><path fill="#59715C" d="M6 213 76 43h25L31 213zm40 0 70-170h25L71 213z"/><path fill="#191B1D" d="M86 213l32-78h74a37 37 0 0 1 0 78zm38-93 32-77h58a37 37 0 0 1 0 77z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 16 16">
+  <title>Blick</title>
+  <rect width="16" height="16" rx="3" fill="#191B1D"/>
+  <path fill="#A8DAF9" d="M1 13 5 3h1.6l-4 10zm2.7 0 4-10h1.6l-4 10z"/>
+  <path fill="#FCF8F5" d="M8.6 7.5 10.4 3h2.35a2.25 2.25 0 0 1 0 4.5zm-2.2 5.5 1.8-4.5h3.55a2.25 2.25 0 0 1 0 4.5z"/>
+</svg>
