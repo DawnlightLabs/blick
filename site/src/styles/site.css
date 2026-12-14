@@ -46,8 +46,10 @@ code,pre{font-family:var(--font-mono)}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px}
 
 /* Header: opaque paper, a hairline once the page moves. */
-.site-header{position:sticky;top:0;z-index:50;height:var(--header);display:flex;align-items:center;justify-content:space-between;gap:28px;padding-inline:var(--gutter);background:var(--paper);transition:box-shadow .2s}
-.site-header.is-scrolled{box-shadow:0 1px 0 var(--line)}
+.site-header{position:sticky;top:0;z-index:50;height:var(--header);display:flex;align-items:center;justify-content:space-between;gap:28px;padding-inline:var(--gutter);background:transparent}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+.agent-setup summary{text-decoration:underline;text-underline-offset:3px}
 .lockup{display:flex;align-items:center;gap:12px;flex-shrink:0}
 .lockup-word{display:flex;align-items:center;gap:12px}
 .lockup-mark{width:28px;height:28px}

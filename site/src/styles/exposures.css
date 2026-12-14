@@ -1,5 +1,13 @@
 /* Motion plates and shared release typography */
-.site-header {transition:transform .45s, background .3s; background:var(--paper)}
+.site-header{transition:transform .45s}
+/* Lift dark footage behind the ink navigation without painting a header bar. */
+.site-header.is-scrolled{
+ -webkit-backdrop-filter:blur(20px) contrast(.36) brightness(2);
+ backdrop-filter:blur(20px) contrast(.36) brightness(2)
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .site-header.is-scrolled{background:rgba(252,248,245,.78)}
+}
 .site-header.retired:not(:focus-within){transform:translateY(-105%)}
 .site-header .lockup-mark{width:36px;height:36px}
 .site-header .lockup-word{gap:8px}
@@ -117,7 +125,6 @@
  .opening-copy p{max-width:32ch}
 }
 @media(prefers-reduced-motion:no-preference){
- .site-header.is-scrolled{background:rgba(252,248,245,.94);backdrop-filter:blur(14px)}
  .site-header .lockup-mark{transition:transform .4s}
  .site-header.is-scrolled .lockup-mark{transform:scale(.85)}
  .primary .playhead{transition:transform .28s}

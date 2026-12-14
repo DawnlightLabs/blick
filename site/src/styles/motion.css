@@ -1,7 +1,6 @@
 /* The Moving Picture — photographic plates and registration marks */
 :root{--gutter:clamp(20px,4.5vw,100px);--header:clamp(64px,5.6vw,90px)}
 [hidden]{display:none!important}
-.site-header{border-bottom:1px solid var(--line)}
 .site-nav{font-size:16px;gap:2.3vw}
 .lockup-name{font-size:22px}
 .site-nav .nav-pill,.button,.pill,.pill button{border-radius:4px}
