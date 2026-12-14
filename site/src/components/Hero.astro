@@ -3,9 +3,7 @@ const { touch = false } = Astro.props;
 ---
 <header class:list={["overture","shell",{touch}]}>
   <div class="opening-copy">
-    {touch ? (
-      <div class="signature"><img src="/brand/blick-mark.svg" width="38" height="38" alt="" />Applications</div>
-    ) : (
+    {!touch && (
       <div class="signature introduction">Introducing <span>Blick-Nano 1</span></div>
     )}
     <h1>{touch ? <>A tap lasts <em>a moment.</em></> : <>Peripheral<br/>vision <em>for AI.</em></>}</h1>
