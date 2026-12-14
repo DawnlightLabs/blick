@@ -1,0 +1,72 @@
+<section class="moment" id="moment" aria-label="How Blick selects frames">
+  <div class="bench">
+    <div class="sequence-strip" aria-hidden="true">
+      {Array.from({length:9},(_,i)=><div style={"--i:"+i+";--x:"+(i*3%5)*25+"%;--y:"+Math.floor(i*3/5)*20+"%"}></div>)}
+    </div>
+    <div class="script">
+      <article><h2>One frame a second.</h2><p>That’s one chance to catch a tap, a spinning ring and a smile. Move the sampling clock a little and all you see is the end.</p></article>
+      <article><h2>Let motion decide.</h2><p>Blick reads the motion vectors in H.264 video on your CPU. While the screen is still, it can skip repeated images. An optional heartbeat keeps the model up to date.</p></article>
+      <article><h2>Send the moment.</h2><p>When the payment starts, Blick triggers a burst. Only the selected frames need RGB conversion. Here’s what a vision model rebuilt from that second.</p></article>
+    </div>
+    <div class="transport-line" aria-hidden="true"><span></span></div>
+    <a href="#comparisons">See the rebuilds ↓</a>
+  </div>
+</section>
+<script>
+  const reel=document.querySelector<HTMLElement>(".reel")!;
+  const moment=document.querySelector<HTMLElement>(".moment")!;
+  const scenes=moment.querySelectorAll("article");
+  const header=document.querySelector("header.site-header")!;
+  const clamp=(n:number)=>Math.min(1,Math.max(0,n));
+  const smooth=(n:number)=>n*n*(3-2*n);
+  let scheduled=false;
+  function update(){
+    scheduled=false;
+    const a=reel.getBoundingClientRect();
+    const b=moment.getBoundingClientRect();
+    const t=smooth(clamp(-a.top/Math.max(1,a.height-reel.firstElementChild!.clientHeight)/.84));
+    reel.style.setProperty("--turn",String(t));
+    reel.style.setProperty("--stretch",String((.78+.22*t)/(.4+.6*t)));
+    reel.style.setProperty("--fade",String(clamp(t*2.6)));
+    const p=clamp(-b.top/Math.max(1,b.height-moment.firstElementChild!.clientHeight));
+    moment.style.setProperty("--progress",String(p));
+    const moving=b.height>innerHeight*1.5;
+    header.classList.toggle("screening",moving && t>.4 && b.bottom>innerHeight*.65);
+    const chapter=Math.min(2,Math.floor(p*3));
+    scenes.forEach((scene,i)=>scene.classList.toggle("current",chapter===i));
+  }
+  function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(update)}}
+  addEventListener("scroll",schedule,{passive:true});
+  addEventListener("resize",schedule);
+  new ResizeObserver(schedule).observe(moment);
+  update();
+</script>
+<style>
+  .moment{background:#08080a;color:var(--paper);height:300svh;scroll-margin-top:calc(-1 * var(--header) - 20px)}
+  .bench{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6svh;overflow:hidden;position:sticky;top:0;height:100svh}
+  .sequence-strip{display:flex;gap:1vw;transform:translateX(calc((.5 - var(--progress)) * 152vw))}
+  .sequence-strip div{flex:none;width:18vw;aspect-ratio:420/260;background:black url(/proof/reference.webp) var(--x) var(--y)/500% 600% no-repeat;
+    opacity:clamp(.18,calc(1 - abs(var(--progress) * 8 - var(--i)) * .64),1);
+    scale:clamp(.92,calc(1.08 - abs(var(--progress) * 8 - var(--i)) * .15),1.08)}
+  .script{display:grid;text-align:center;padding-inline:6vw}
+  article{grid-area:1/1;opacity:0;pointer-events:none}
+  article.current{opacity:1;pointer-events:auto;animation:arrive .48s ease-out}
+  @keyframes arrive{from{opacity:.25;transform:translateY(14px)}}
+  h2{font:300 clamp(44px,6.6vw,130px)/1.05 var(--font-text);letter-spacing:-.055em}
+  p{margin:22px auto 0;max-width:51ch;font-size:clamp(17px,1.55vw,27px);line-height:1.5;color:#d8dbd9}
+  .transport-line{width:min(60vw,640px);height:2px;background:#ffffff35}
+  .transport-line span{display:block;height:100%;background:var(--sky);transform-origin:left;transform:scaleX(var(--progress))}
+  a{color:var(--sky);padding:10px}
+  @media(max-width:760px){
+    .sequence-strip div{width:50vw}
+    .sequence-strip{transform:translateX(calc((.5 - var(--progress)) * 408vw))}
+    h2{font-size:11vw}
+  }
+  @media(prefers-reduced-motion:reduce),(max-height:490px){
+    .moment,.bench{height:auto}
+    .bench{padding-block:65px;gap:36px}
+    .script{display:flex;flex-direction:column;gap:48px}
+    article.current,article,.sequence-strip,.sequence-strip div{animation:none;transform:none;opacity:1;scale:1;pointer-events:auto}
+    .transport-line{display:none}
+  }
+</style>

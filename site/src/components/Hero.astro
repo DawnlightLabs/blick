@@ -42,7 +42,4 @@ const { touch = false } = Astro.props;
     study.classList.add("manual");
     study.style.setProperty("--seen",slider.value+"%");
   };
-  document.querySelector("[data-watch]")?.addEventListener("click",()=>{
-    document.querySelector<HTMLVideoElement>("#film video")?.play().catch(()=>{});
-  });
 </script>

@@ -1,6 +1,7 @@
 ---
 import Site from "../layouts/Site.astro";
 import Hero from "../components/Hero.astro";
+import Moment from "../components/Moment.astro";
 import Teaser from "../components/Teaser.astro";
 import Payment from "../components/Payment.astro";
 import UsageMark from "../components/UsageMark.astro";
@@ -12,19 +13,12 @@ import "../styles/home.css";
 <Site note>
   <Hero />
   <Teaser />
-  <section class="shell passage">
-    <h2>Between your video<br/>and your model.</h2>
-    <p>Blick reads motion already encoded in H.264 video. It skips quiet stretches on CPU and converts selected frames to RGB. A periodic frame can keep your model up to date even when nothing moves.</p>
-    <div class="contact" role="img" aria-label="Illustration of a stream reduced to selected frames">
-      {Array.from({length:12},(_,i)=><div class:list={{picked:[0,5,6,11].includes(i)}} style={"--delay:"+i*80+"ms"}><img loading="lazy" src={"/proof/"+[548,548,548,548,548,551,556,556,556,556,556,570][i]+".png"} alt=""/></div>)}
-    </div>
-    <div class="legend"><span>Incoming video</span><span>Blick selects on CPU</span><span>AI reads the selection</span></div>
-  </section>
+  <Moment />
   <section id="comparisons" class="shell experiment" aria-labelledby="comparison-title"><Payment /></section>
   <section class="shell results">
     <h2><strong>41.9%</strong> fewer prompt tokens</h2>
     <div>
-      <p>On 35 Video-MME videos, Gemini answered 82 of 105 visual questions correctly with Blick, compared with 79 at one frame per second.</p>
+      <p>What does that save across a whole video? On 35 Video-MME videos, Gemini answered 82 of 105 visual questions correctly with Blick, compared with 79 at one frame per second.</p>
       <table><thead><tr><th></th><th>1 FPS</th><th>Blick</th></tr></thead>
       <tbody><tr><th>Accuracy</th><td>75.2%</td><td>78.1%</td></tr><tr><th>Mean latency</th><td>24.46 s</td><td>13.86 s</td></tr></tbody></table>
       <small>Visual-only multiple choice · Balanced with a 6 s heartbeat</small>

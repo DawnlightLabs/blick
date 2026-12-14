@@ -62,7 +62,7 @@ const {
       import "../lib/sequence";
       const header = document.querySelector(".site-header")!;
       const footer = document.querySelector("footer")!;
-      new IntersectionObserver(([e])=>header.classList.toggle("retired",e.isIntersecting),{rootMargin:"0px 0px -55% 0px"}).observe(footer);
+      new IntersectionObserver(([e])=>header.classList.toggle("retired",e.isIntersecting),{threshold:.24}).observe(footer);
       const edge = () => header.classList.toggle("is-scrolled", scrollY > 4);
       addEventListener("scroll", edge, { passive: true });
       edge();

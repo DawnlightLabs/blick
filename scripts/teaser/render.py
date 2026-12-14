@@ -3,7 +3,7 @@
     python scripts/teaser/render.py                      # uses scripts/teaser/voiceover.wav
     python scripts/teaser/render.py --audio my_take.wav  # re-time the film to your own read
 
-Needs ffmpeg on PATH, numpy, PyAV, and Playwright's Chromium (`pip install playwright && playwright
+Needs ffmpeg on PATH, numpy, scipy, PyAV, and Playwright's Chromium (`pip install playwright && playwright
 install chromium`). The read plays at its natural speed: each line is cut out at the times in the
 <audio>.timing.json that align.py writes, then laid on the film with the pause voiceover.json
 gives it ("after"). Shots and captions follow those placed times. Scratch files go to
@@ -34,7 +34,7 @@ VOICE = HERE / "voiceover.wav"
 
 FPS = 30
 LEAD = 0.5  # silence before the first word
-TARGET = -16.0  # LUFS
+
 SIZE = {"width": 1280, "height": 720}
 RATE = 48000
 
@@ -218,14 +218,8 @@ def render(voice: Path) -> None:
     mix = TMP / "mix.wav"
     run(["ffmpeg", "-v", "error", "-y", "-i", str(placed), "-i", str(sfx), "-filter_complex",
          "[1:a]volume=0.7[s];[0:a][s]amix=inputs=2:normalize=0", "-ar", str(RATE), str(mix)])
-    # A linear gain to the target, then a peak limiter; the limiter costs a little, so measure again.
-    gain = TARGET - loudness(mix)
-    for _ in range(2):
-        run(["ffmpeg", "-v", "error", "-y", "-i", str(silent), "-i", str(mix),
-             "-af", f"volume={gain:.2f}dB,alimiter=limit=0.84:level=false,apad",
-             "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
-             "-ar", str(RATE), "-shortest", "-movflags", "+faststart", str(VIDEO)])
-        gain += TARGET - loudness(VIDEO)
+    from score import mix as add_score
+    add_score(silent, VIDEO, length)
 
 
 def loudness(path: Path) -> float:
