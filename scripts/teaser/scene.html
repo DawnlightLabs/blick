@@ -30,8 +30,8 @@ html,body{width:1280px;height:720px;overflow:hidden;background:var(--ink);font-f
 /* wall */
 #wall{position:absolute;left:0;top:0;transform-origin:0 0}
 #wall canvas{position:absolute;width:1280px;height:720px;border-radius:14px}
-#wall span{position:absolute;font:40px "DM Mono",monospace;color:#fff;background:#191b1dcc;padding:6px 14px;border-radius:8px}
-#flash{background:#fff}
+#wall span{position:absolute;font:40px "DM Mono",monospace;color:var(--paper);background:#191b1dcc;padding:6px 14px;border-radius:8px}
+#flash{background:var(--paper)}
 
 /* miss */
 #strip{left:56px;right:56px;bottom:112px;height:58px;display:flex;gap:4px}
@@ -51,7 +51,7 @@ html,body{width:1280px;height:720px;overflow:hidden;background:var(--ink);font-f
 #sheetcap small{display:block;font:19px/1.6 "DM Mono",monospace;color:#191b1d99;margin-top:16px}
 
 /* rebuilt */
-#rebuilt{background:#000}
+#rebuilt{background:var(--ink)}
 .sprite{position:absolute;top:132px;width:600px;height:371px;border-radius:22px;background-repeat:no-repeat;background-size:500% 600%}
 .dlabel{position:absolute;top:84px;font:20px "DM Mono",monospace;color:#fcf8f5b3}
 #dnote{top:536px;font:16px "DM Mono",monospace;color:#fcf8f580}
@@ -100,7 +100,7 @@ html,body{width:1280px;height:720px;overflow:hidden;background:var(--ink);font-f
 
   <section class="shot" id="miss">
     <canvas class="full" id="Bv" width="1280" height="720"></canvas>
-    <div class="full" id="Bflash" style="background:#fff"></div>
+    <div class="full" id="Bflash" style="background:var(--paper)"></div>
     <div class="abs card" id="one" style="left:48px;top:44px"><b>1 of 30</b><small>frames of this second reach the model</small></div>
     <div class="abs" id="strip"></div>
   </section>
@@ -119,8 +119,7 @@ html,body{width:1280px;height:720px;overflow:hidden;background:var(--ink);font-f
     <div class="abs" id="eye"><svg viewBox="0 0 256 256" aria-hidden="true">
       <defs><clipPath id="lid"><path id="lidpath" d=""/></clipPath></defs>
       <g clip-path="url(#lid)">
-        <path d="M8 128C58 44 198 44 248 128C198 212 58 212 8 128Z" fill="#59715C"/>
-        <circle cx="170" cy="128" r="46" fill="#A8DAF9"/><circle cx="157" cy="128" r="45" fill="#59715C"/>
+        <path fill="#A8DAF9" d="M6 213 76 43h25L31 213zm40 0 70-170h25L71 213z"/><path fill="#FCF8F5" d="M86 213l32-78h74a37 37 0 0 1 0 78zm38-93 32-77h58a37 37 0 0 1 0 77z"/>
       </g>
       <path id="lash" d="" fill="none" stroke="#A8DAF9" stroke-width="7" stroke-linecap="round"/>
     </svg></div>
@@ -174,8 +173,7 @@ html,body{width:1280px;height:720px;overflow:hidden;background:var(--ink);font-f
     <div class="abs" id="Feye"><svg viewBox="0 0 256 256" aria-hidden="true">
       <defs><clipPath id="flid"><path id="flidpath" d=""/></clipPath></defs>
       <g clip-path="url(#flid)">
-        <path d="M8 128C58 44 198 44 248 128C198 212 58 212 8 128Z" fill="#59715C"/>
-        <circle cx="170" cy="128" r="46" fill="#A8DAF9"/><circle cx="157" cy="128" r="45" fill="#59715C"/>
+        <path fill="#59715C" d="M6 213 76 43h25L31 213zm40 0 70-170h25L71 213z"/><path fill="#191B1D" d="M86 213l32-78h74a37 37 0 0 1 0 78zm38-93 32-77h58a37 37 0 0 1 0 77z"/>
       </g>
     </svg></div>
     <div class="abs center" id="Fword">BLICK-NANO 1</div>
@@ -221,8 +219,8 @@ ORDER.forEach(([id, first], i) => {
 window.SFX = [];
 
 function lid(open) {
-  const h = 84 * open + 1;
-  return `M0 128C58 ${128 - h} 198 ${128 - h} 256 128C198 ${128 + h} 58 ${128 + h} 0 128Z`;
+  const h = 110 * open + 1;
+  return `M0 ${128-h}H256V${128+h}H0Z`;
 }
 
 /* wall · one frame a second, the same screen paid for again and again */
@@ -284,7 +282,7 @@ function shotMiss(t) {
     const seen = started && i <= f;
     const lost = u > shutter + 0.25 && i !== KEPT;
     c.style.opacity = !seen ? 0 : lost ? lerp(1, 0.18, out(prog(u, shutter + 0.25, shutter + 0.7))) : 1;
-    c.style.outline = i === KEPT && u >= shutter ? "3px solid #FCF8F5" : "none";
+    c.style.outline = i === KEPT && u >= shutter ? "3px solid #FFD12B" : "none";
     const p = out(prog(u, shutter, shutter + 0.3));
     c.style.transform = i === KEPT && u >= shutter ? `translateY(${-14 * p}px) scale(${1 + 0.35 * p})` : "none";
   });
@@ -354,15 +352,15 @@ function shotBlick(t) {
   const pad = lerp(120, 0, k);
   [[ROI[0] - pad, ROI[1] - pad], [ROI[2] + pad - 56, ROI[1] - pad], [ROI[0] - pad, ROI[3] + pad - 56], [ROI[2] + pad - 56, ROI[3] + pad - 56]]
     .forEach(([x, y], i) => { const el = $("k" + i); el.style.left = x + "px"; el.style.top = y + "px"; el.style.opacity = k * (1 - g); });
-  // The eye: closes in the middle as Blick falls asleep, opens on motion, then steps aside.
+  // The mark: closes in the middle as Blick falls asleep, opens on motion, then steps aside.
   const eye = $("eye");
   const shown = out(prog(t, sleep, sleep + 0.5));
   const open = t < wake ? 0.02 : back(prog(t, wake, wake + 0.28));
   $("lidpath").setAttribute("d", lid(clamp(open, 0.02, 1.15)));
-  $("lash").setAttribute("d", t < wake ? "M8 128C58 150 198 150 248 128" : "");
+  $("lash").setAttribute("d", t < wake ? "M24 128H232" : "");
   const aside = io(prog(t, wake + 0.45, wake + 1.0));
   const breathe = t < wake ? 1 + 0.025 * Math.sin((t - sleep) * 2.6) : 1;
-  eye.style.transform = `translate(${lerp(0, -536, aside)}px, ${lerp(0, -236, aside)}px) scale(${lerp(1, 0.4, aside) * breathe})`;
+  eye.style.transform = `translate(${lerp(0, -579, aside)}px, ${lerp(0, -236, aside)}px) scale(${lerp(1, 0.35, aside) * breathe})`;
   eye.style.opacity = shown * (1 - g);
   const r = prog(t, wake, wake + 0.7);
   $("ripple").style.opacity = t >= wake ? 1 - r : 0;
@@ -441,7 +439,7 @@ function shotModel(t) {
   ctx.globalAlpha = fade;
   for (let i = 0; i < 64; i++) {
     const x = ((i * 22 - u * 120) % span + span) % span - 40;
-    ctx.fillStyle = Math.abs(x + 3 - 640) < 26 ? "#59715C" : "#d9d5cc";
+    ctx.fillStyle = Math.abs(x + 3 - 640) < 26 ? "#59715C" : "#CDD6CD";
     ctx.fillRect(x, 6, 6, 28);
   }
   ctx.strokeStyle = "#59715C"; ctx.lineWidth = 2;
@@ -453,7 +451,7 @@ function shotModel(t) {
 function panelDesktop(ctx, u) {
   ctx.fillStyle = "#191B1D"; ctx.fillRect(0, 0, 352, 216);
   ctx.fillStyle = "#2a2d30"; ctx.fillRect(18, 18, 316, 180);
-  ctx.fillStyle = "#3a3e42"; for (let i = 0; i < 5; i++) ctx.fillRect(36, 44 + i * 22, 150 - i * 14, 8);
+  ctx.fillStyle = "#364539"; for (let i = 0; i < 5; i++) ctx.fillRect(36, 44 + i * 22, 150 - i * 14, 8);
   const pop = out(prog(u, 1.0, 1.3));
   if (pop > 0) {
     const y = 32 - (1 - pop) * 20;

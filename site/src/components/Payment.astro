@@ -1,0 +1,34 @@
+---
+const {full=false}=Astro.props;
+---
+<div class="payment">
+  <h2 id="comparison-title">{full?"Rebuilding a payment animation":"One second of motion."}</h2>
+  <p class="lead">We asked GPT-6.3 Astra to recreate the same second of an iPhone recording twice. First the agent planned its own frame extraction. Then Blick picked the moment on CPU and supplied a contact sheet.</p>
+  <div class="film">
+    {[
+      ["reference","Original","30 fps"],
+      ["agent","Agent’s rebuild","16 frames"],
+      ["blick","Blick’s rebuild","30 frames"]
+    ].map(([id,label,n])=><figure>
+      <figcaption>{label}<small>{n}</small></figcaption>
+      <div class="still" role="img" aria-label={label+" payment animation"} style={"--strip:url(/proof/"+id+".webp)"}></div>
+    </figure>)}
+  </div>
+  <div class="film-controls">
+    <button type="button" id="play-film" class="button button-sage">Play</button>
+    <input type="range" min="0" max="29" value="0" id="exposure" aria-label="Scrub all three animations"/>
+    <output id="timecode" for="exposure">0.000 s</output>
+  </div>
+  <p class="finding">Both captured the expanding pill and green smile. The agent kept more icon detail. Blick kept the purple phone edge but simplified the rings. One run each at a specified moment can’t establish a general cost or speed advantage.</p>
+  <details class="proof" open={full}>
+    <summary>See what the model saw</summary>
+    <div class="sheets">
+      {[["agent","Agent’s choice","16 frames, 640 px wide each"],["blick","Blick’s selection","30 frames, 256 px wide each"]].map(([id,title,n])=>
+        <figure class="input"><figcaption>{title}<small>{n}</small></figcaption>
+          <a href={"/proof/"+id+"-input.jpg"}><img loading="lazy" alt={"Open full contact sheet for "+title} src={"/proof/"+id+"-input.jpg"}/></a>
+        </figure>)}
+    </div>
+  </details>
+  {!full && <a class="read-on" href="/applications#comparisons">Explore the experiment →</a>}
+</div>
+<script>import "../lib/comparisonFilm";</script>

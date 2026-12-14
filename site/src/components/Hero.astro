@@ -1,19 +1,32 @@
 ---
-import { LINKS } from "../lib/data";
-const install = 'pip install "blick-sdk[mcp]"';
+const { touch = false } = Astro.props;
 ---
-<section class="shell hero" aria-labelledby="hero-title">
-  <h1 id="hero-title"><span>Peripheral vision</span> <em>for AI agents & video LLMs.</em></h1>
-  <div class="hero-side">
-    <p class="hero-lede">Blick skips static frames on your CPU and wakes your vision model only when something changes.</p>
-    <button class="command" type="button" data-copy={install} aria-label={"Copy " + install}>
-      <span class="prompt">$</span> {install}
-      <span class="state" data-copy-label>Copy</span>
-    </button>
-    <div class="actions">
-      <a class="button button-sage" href="#start">Get started</a>
-      <a class="plain" href={LINKS.github}>GitHub</a>
-      <a class="plain" href={LINKS.hf}>Model weights</a>
+<header class:list={["overture","shell",{touch}]}>
+  <div class="opening-copy">
+    <div class="signature"><img src="/brand/blick-mark.svg" width="38" height="38" alt="" />{touch ? "Applications" : "Blick-Nano 1"}</div>
+    <h1>{touch ? <>A tap lasts <em>a moment.</em></> : <>Peripheral<br/>vision <em>for AI.</em></>}</h1>
+    {touch ? <p>A screen can sit still for minutes, then change in a fraction of a second. Here’s what Blick catches, what it skips and where it needs help.</p> :
+      <p>Blick watches video on your CPU and sends your vision model the moments that matter. Fewer images to process, fewer tokens to pay for.</p>}
+    <div class="invites">
+      {touch ? <><a class="primary" href="#comparisons">See the experiment</a><a href="#uses">Field guide ↓</a></> :
+        <><a class="primary" href="#film" data-watch><span class="playhead"></span>Watch the film</a><a href="#start">Get Blick ↓</a></>}
     </div>
   </div>
-</section>
+  <figure class="exposure">
+    <div class="study-image">
+      <img fetchpriority="high" width="1254" height="1254" src={touch?"/brand/touch.webp":"/brand/flight.webp"} alt={touch?"Successive positions of a hand tapping a phone":"Five exposures of a swallow in flight"}/>
+    </div>
+    <figcaption>{touch?"Touch":"Flight"}<input type="range" min="1" max="100" value="100" aria-label="Reveal successive exposures" /></figcaption>
+  </figure>
+</header>
+<script>
+  const study = document.querySelector<HTMLElement>(".study-image")!;
+  const slider = document.querySelector<HTMLInputElement>(".exposure input")!;
+  slider.oninput = () => {
+    study.classList.add("manual");
+    study.style.setProperty("--seen",slider.value+"%");
+  };
+  document.querySelector("[data-watch]")?.addEventListener("click",()=>{
+    document.querySelector<HTMLVideoElement>("#film video")?.play().catch(()=>{});
+  });
+</script>

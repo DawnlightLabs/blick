@@ -8,7 +8,7 @@ const enter = new IntersectionObserver(entries=>{
   }
 },{rootMargin:"0px 0px -3% 0px"});
 
-document.querySelectorAll(".exposures,.print,.facts,.study,.chart,.section-heading,.start,.flight")
+document.querySelectorAll(".exposures,.print,.facts,.study,.chart,.section-heading,.start,.last-print,.contact,.use")
   .forEach(element=>enter.observe(element));
 
 const graph = document.querySelector<HTMLElement>(".chart");

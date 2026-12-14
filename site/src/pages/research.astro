@@ -3,7 +3,6 @@ import UsageMark from "../components/UsageMark.astro";
 import Site from "../layouts/Site.astro";
 import Recordings from "../components/Recordings.astro";
 import Gallop from "../components/Gallop.astro";
-import Comparisons from "../components/Comparisons.astro";
 import Ledger from "../components/Ledger.astro";
 import Chart from "../components/Chart.astro";
 import CodeBlock from "../components/CodeBlock.astro";
@@ -16,8 +15,8 @@ const contents = [
   ["how", "How Blick works"],
   ["benchmarks", "Benchmarks"],
   ["compare", "With and without Blick"],
-  ["comparisons", "One second of motion"],
   ["limits", "Limits"],
+  ["cite", "Citation"],
 ];
 
 const limits = [
@@ -31,8 +30,8 @@ const limits = [
 <Site path="/research" note title="Research · Blick" description="How Blick-Nano 1 decides which frames to send, the benchmarks behind it, and where it falls short.">
   <header class="shell research-intro">
     <div>
-      <h1>Research</h1>
-      <p>How Blick decides which frames to send, what we measured on a laptop CPU, and where it falls short. The raw results are <a href={LINKS.results}>on GitHub</a>.</p>
+      <div class="signature"><img src="/brand/blick-mark.svg" width="38" height="38" alt="" />Research</div><h1>The anatomy<br/>of <em>attention.</em></h1>
+      <p>How Blick decides which frames to send, what we measured on a laptop CPU, and where it falls short. <a href={LINKS.results}>Raw results</a> · <a href={LINKS.doi}>Zenodo release</a></p>
     </div>
     <nav aria-label="On this page">
       <p>On this page</p>
@@ -72,7 +71,7 @@ const limits = [
           <li><span class="k">Inference</span><span class="v">{SPEED.modelMs} per frame on CPU</span></li>
           <li><span class="k">Full 720p pipeline</span><span class="v">{SPEED.pipelineMs} per frame, {SPEED.pipelineFps}<small>decode, motion vectors, model and selection, on CPU</small></span></li>
           <li><span class="k">Pixels</span><span class="v">No RGB conversion or pixel analysis<small>RGB is decoded only for the frames it hands on</small></span></li>
-          <li><span class="k">Video-MME</span><span class="v">103.8% of 1 FPS accuracy<small>with 41.9% fewer Gemini prompt tokens</small></span></li>
+          <li><span class="k">Video-MME</span><span class="v">78.1% vs 75.2% at 1 FPS<small>with 41.9% fewer Gemini prompt tokens</small></span></li>
         </ul>
         <p class="footnote">Measured on an Intel Core Ultra 7 255H laptop CPU.</p>
       </div>
@@ -165,7 +164,7 @@ const limits = [
 
   
   <div class="applications shell research-proof">
-    <Comparisons />
+
     <section id="limits" aria-labelledby="limits-title">
       <div><h2 id="limits-title">Limits</h2><p>Where Blick falls short in our own tests.</p></div>
       <div>
@@ -173,4 +172,5 @@ const limits = [
       </div>
     </section>
   </div>
+  <section id="cite" class="shell citation"><h2>Cite Blick-Nano 1</h2><a href={LINKS.doi}>DOI 10.5281/zenodo.25155962</a><a href={LINKS.concept}>All versions · 10.5281/zenodo.25155961</a><a href={LINKS.hf}>Model weights ↗</a></section>
 </Site>

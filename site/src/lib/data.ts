@@ -3,6 +3,8 @@
 // and local runs of the `blick` package (Intel Core Ultra 7 255H, CPU only, 13 Dec 2026).
 
 export const LINKS = {
+  doi: "https://doi.org/10.5281/zenodo.25155962",
+  concept: "https://doi.org/10.5281/zenodo.25155961",
   github: "https://github.com/DawnlightLabs/blick",
   hf: "https://huggingface.co/DawnlightLabs/blick-nano",
   pypi: "https://pypi.org/project/blick-sdk/",

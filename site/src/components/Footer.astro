@@ -1,11 +1,12 @@
 ---
-import Flight from "./Flight.astro";
+
 import { LINKS, VERSION, SDK_VERSION } from "../lib/data";
 
 const groups = [
   { title: "Blick", links: [
     { label: "Applications", href: "/applications" },
     { label: "Research", href: "/research" },
+    { label: "Zenodo", href: LINKS.doi },
     { label: "Benchmarks", href: "/research#benchmarks" },
   ] },
   { title: "Get it", links: [
@@ -20,11 +21,11 @@ const groups = [
 ];
 ---
 <footer class="site-footer">
-  <Flight />
+  <div class="last-print" aria-hidden="true"><img loading="lazy" src="/brand/flight.webp" alt=""/><div><img src="/brand/blick-mark-paper.svg" alt=""/>BLICK</div></div>
   <div class="shell">
     <div class="footer-main">
       <div>
-        <p class="footer-name"><img src="/brand/blick-mark-paper.svg" alt="" width="28" height="28" />BLICK</p>
+        <a class="return" href="#main">Back to top ↑</a>
         <a class="endorse" href={LINKS.dawnlight}>by <img class="orb" src="/brand/dawnlight-orb.svg" alt="" width="18" height="18" /> Dawnlight Labs</a>
       </div>
       {groups.map((g) => (

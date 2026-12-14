@@ -1,4 +1,5 @@
 ---
+import Payment from "./Payment.astro";
 import UsageMark from "./UsageMark.astro";
 import wins from "../lib/wins.json";
 import morph from "../lib/morph.json";
@@ -11,36 +12,7 @@ const names = ["1 FPS", "Blick burst=3"];
 const isolate = (html:string)=>html.replace(/<!doctype html>(?:<html><head>)?/i,`$&<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">`);
 ---
 <section id="comparisons" aria-labelledby="comparison-title">
-  <h2 id="comparison-title">One second of motion</h2>
-  <div class="decision">
-    <div class="takeaway">
-      <p>Both runs recreated a comparable payment animation.</p>
-      <p>The difference is how the model got its frames. Blick’s trigger marked the one-second event in a 105-second recording on CPU and handed over one contact sheet, instead of 1 FPS sampling or a frame extraction the model planned first.</p>
-    </div>
-    {[
-      ["agent","What the agent asked for","16 frames at 640 px, after a planning call"],
-      ["blick","What Blick decided to send","1 sheet, 30 frames at 256 px, in 3.0 s on CPU"]
-    ].map(([id,label,detail])=><figure class={"input input-"+id}>
-      <figcaption>{label}<small>{detail}</small></figcaption>
-      <a href={"/proof/"+id+"-input.jpg"} aria-label={"Open "+label.toLowerCase()}><img src={"/proof/"+id+"-input.jpg"} alt={label+": the frames given to GPT-6.3 Astra"} loading="lazy" width="640" height="480"/></a>
-    </figure>)}
-  </div>
-  <div class="film">
-    {[
-      ["reference","Original","30 fps source"],
-      ["agent","Agent’s output","from 16 frames"],
-      ["blick","Blick’s output","from 1 sheet"]
-    ].map(([id,label,n])=><figure>
-      <figcaption>{label}<small>{n}</small></figcaption>
-      <div class="still" role="img" aria-label={label+" payment animation"} style={"--strip:url(/proof/"+id+".webp)"}></div>
-    </figure>)}
-  </div>
-  <div class="film-controls">
-    <button type="button" id="play-film" class="button button-sage">Play</button>
-    <input type="range" min="0" max="29" value="0" id="exposure" aria-label="Scrub all three animations"/>
-    <output id="timecode" for="exposure">0.000 s</output>
-  </div>
-  <p class="finding">Both caught the expanding pill and the final green smile. The agent’s sheet preserved more icon detail. Blick’s version kept the purple phone edge, but reduced the spinning rings to a single ellipse. One run each, at a moment we specified, so this shows the input decision, not a general cost result.</p>
+  <Payment full />
   <details class="proof">
     <summary>Input sheets, usage and timing</summary>
     <p>We specified the same second in a 105-second recording. The baseline model chose 16 frames and a three-column layout. A local script extracted them. For Blick we took the first balanced trigger after 18 s, backed up three frames and packed 30 consecutive full frames into a sheet.</p>
@@ -128,12 +100,12 @@ const isolate = (html:string)=>html.replace(/<!doctype html>(?:<html><head>)?/i,
       </article>
     ))}
   </div>
-  <p class="basis">Balanced used a 0.45 threshold and a 6-second heartbeat. <a href="https://huggingface.co/datasets/lmms-lab/Video-MME">Official questions</a> · <a href="#benchmarks">All benchmark results</a></p>
+  <p class="basis">Balanced used a 0.45 threshold and a 6-second heartbeat. <a href="https://huggingface.co/datasets/lmms-lab/Video-MME">Official questions</a> · <a href="/research#benchmarks">All benchmark results</a></p>
 
   </details>
 </section>
 <script>
-  import "../lib/comparisonFilm";
+
   const frames = document.querySelectorAll<HTMLIFrameElement>(".window iframe");
   const replay = document.querySelector<HTMLButtonElement>("#replay")!;
   const original = document.querySelector<HTMLVideoElement>(".evidence video")!;

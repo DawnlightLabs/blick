@@ -1,4 +1,6 @@
 ---
+import Hero from "../components/Hero.astro";
+import Comparisons from "../components/Comparisons.astro";
 import UsageMark from "../components/UsageMark.astro";
 import CodeBlock from "../components/CodeBlock.astro";
 import Site from "../layouts/Site.astro";
@@ -13,7 +15,7 @@ const uses = [
     skips: "Static screens between interactions.",
     sends: "A burst of crops around the moving region: at the trigger, then 100 ms and 250 ms later.",
     code: 'blick.watch("ui.mp4", burst=3, crop_roi=True)',
-    cheaper: ["Dynamic Island, 105 s: 3+ frames for 10/13 changes (1 FPS: 3/13) at 28% lower estimated LLM usage", " (126,776 → 91,761 image tokens). Notifications: 3/3 caught, first frame in 25 ms versus 661 ms, 80% lower."],
+    cheaper: ["Dynamic Island, 105 s: 3+ frames for 10/13 changes (1 FPS: 3/13) at 28% lower estimated LLM usage", " (126,776 → 91,761 image tokens). Notifications: 3/3 caught, first frame in 25 ms versus 661 ms, 80% lower estimated image-token usage."],
     caveat: "Under 0.5 s, only 2/19 animations yielded three frames. Of three flat one-second modals, balanced missed two.",
   },
   {
@@ -47,26 +49,18 @@ const uses = [
   },
 ];
 ---
-<Site path="/applications" note title="Applications · Blick" description="Where Blick helps video and desktop agents, what we measured on CPU, and which changes it misses.">
+<Site path="/applications" note title="Applications · Blick" description="A field guide to Blick for video and desktop agents, what we measured on CPU, and which changes it misses.">
+  <Hero touch />
   <div class="applications shell">
-    <header class="app-intro">
-      <div>
-        <h1>Applications</h1>
-        <p>Blick decides which frames are worth sending, so your vision model reads less and misses less. <a href="/#film">Watch the launch film</a></p>
-      </div>
-      <figure class="sequence" aria-label="Four successive exposures of a galloping horse">
-        {[0,3,6,9].map((n,i)=><span aria-hidden="true" style={"--x:"+(n%4)*100/3+"%;--y:"+Math.floor(n/4)*50+"%;--i:"+i}></span>)}
-        <figcaption><a href="https://commons.wikimedia.org/wiki/File:Muybridge_horse_gallop_animated.gif">Horse in motion by Eadweard Muybridge</a></figcaption>
-      </figure>
-    </header>
+    <Comparisons />
     <section id="uses" aria-labelledby="use-title">
       <h2 id="use-title">Where Blick helps</h2>
-      <div class="use-head" aria-hidden="true"><span></span><span>What Blick skips</span><span>What it sends</span><span>Why it’s cheaper</span></div>
+      <div class="use-head" aria-hidden="true"><span></span><span>What Blick skips</span><span>What it sends</span><span>What we measured</span></div>
       {uses.map((u)=><article id={u.id} class="use">
         <h3>{u.title}<small>{u.headline}</small></h3>
         <div><b>What Blick skips</b><p>{u.skips}</p></div>
         <div><b>What it sends</b><p>{u.sends}</p>{u.code && <pre><code>{u.code}</code></pre>}</div>
-        <div><b>Why it’s cheaper</b><p>{u.cheaper[0]}{u.cheaper.length > 1 && <><UsageMark />{u.cheaper[1]}</>}</p><p class="caveat">{u.caveat}</p></div>
+        <div><b>What we measured</b><p>{u.cheaper[0]}{u.cheaper.length > 1 && <><UsageMark />{u.cheaper[1]}</>}</p><p class="caveat">{u.caveat}</p></div>
       </article>)}
       <p class="basis"><a href={LINKS.examples}>Run the comparisons</a> · <a href="/research#benchmarks">See the benchmarks</a></p>
     </section>
