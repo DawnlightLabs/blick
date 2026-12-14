@@ -58,13 +58,39 @@ const {
           </a>
         </div>
       </nav>
+      <div class="phone-actions">
+        <a href="/docs" aria-current={path==="/docs"?"page":undefined}>Docs</a>
+        <button id="open-menu" aria-controls="phone-menu" aria-haspopup="dialog" aria-expanded="false">Menu <span aria-hidden="true"></span></button>
+      </div>
     </header>
+    <dialog id="phone-menu" aria-label="Site navigation">
+      <div class="menu-bar"><a href="/" class="lockup-word"><img width="30" height="30" src="/brand/blick-mark.svg" alt="" /><span class="lockup-name">BLICK</span></a>
+        <form method="dialog"><button autofocus>Close <span aria-hidden="true">×</span></button></form>
+      </div>
+      <nav aria-label="Mobile">
+        {["Home","Applications","Research","Docs"].map(name=>{
+          const href=name==="Home"?"/":"/"+name.toLowerCase();
+          return <a href={href} aria-current={path===href?"page":undefined}>{name}</a>
+        })}
+      </nav>
+      <div class="shortcuts">
+        <a href="/#start">Get Blick ↓</a><a href="/docs#hosted">Hosted MCP</a>
+        <a href={LINKS.github}>GitHub ↗</a><a href={LINKS.hf}>Hugging Face ↗</a>
+      </div>
+    </dialog>
     <main id="main"><slot />{note && <ImageEstimate />}</main>
     <Footer />
 
     <script>
       import "../lib/sequence";
       const header = document.querySelector(".site-header")!;
+      const menu=document.querySelector<HTMLDialogElement>("#phone-menu")!;
+      const openMenu=document.querySelector<HTMLButtonElement>("#open-menu")!;
+      openMenu.onclick=()=>{menu.showModal();openMenu.setAttribute("aria-expanded","true")};
+      menu.onclose=()=>openMenu.setAttribute("aria-expanded","false");
+      menu.onclick=e=>{if(e.target instanceof Element && e.target.closest("a"))menu.close()};
+      matchMedia("(max-width:820px)").addEventListener("change",()=>menu.close());
+      addEventListener("pageshow",()=>{if(menu.open)menu.close()});
       const footer = document.querySelector("footer")!;
       new IntersectionObserver(([e])=>header.classList.toggle("retired",e.isIntersecting),{threshold:.24}).observe(footer);
       const edge = () => header.classList.toggle("is-scrolled", scrollY > 4);

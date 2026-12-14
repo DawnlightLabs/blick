@@ -99,6 +99,14 @@
     h2{font-size:11vw}
   }
   @media(max-height:490px){.film-title{top:50%;font-size:9vw}.clip video{opacity:.48}}
+  @media(max-width:820px){
+    .reel{height:auto;--turn:1!important;--fade:1!important;--stretch:1!important}
+    .stage{height:clamp(285px,76vw,460px);position:relative}
+    .question{display:none}
+    .clip video{object-fit:cover;object-position:center 15%;opacity:.5}
+    .film-title{top:55%;font-size:clamp(40px,11vw,68px)}
+    .duration{bottom:10%}
+  }
   @media(prefers-reduced-motion:no-preference){
     dialog[open] video{animation:project .55s ease-out}
     @keyframes project{from{opacity:0;transform:scale(.94)}}

@@ -156,3 +156,46 @@
  .site-header .lockup-name{font-size:14px}
  .site-header .lockup-mark{width:23px;height:23px}
 }
+.phone-actions,.contents-toggle{display:none}
+html:has(#phone-menu[open]){overflow:hidden}
+#phone-menu{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;border:0;background:var(--paper);color:var(--ink);padding:0 var(--gutter) max(28px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+#phone-menu::backdrop{background:var(--paper)}
+.menu-bar,.phone-actions button,.menu-bar button{display:flex;align-items:center;justify-content:space-between}
+.menu-bar{height:var(--header);border-bottom:1px solid var(--line)}
+.phone-actions button,.menu-bar button,.contents-toggle{font:16px var(--font-text);color:var(--ink);border:0;background:none;padding:0;gap:12px;cursor:pointer;min-height:46px}
+.menu-bar button span{font-size:30px}
+.phone-actions button span{width:22px;height:8px;border-block:1.5px solid}
+#phone-menu nav{margin:6vh 0 4vh}
+#phone-menu nav a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);font:300 clamp(34px,10vw,54px)/1.1 var(--font-text);letter-spacing:-.05em}
+#phone-menu nav [aria-current]{color:var(--sage)}
+#phone-menu nav [aria-current]:after{content:"Here";font:15px var(--font-text);letter-spacing:0}
+.shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:16px}
+.shortcuts a{padding:14px 0}
+@media(prefers-reduced-motion:no-preference){#phone-menu[open] nav{animation:develop .32s both}}
+@media(max-width:820px){
+ .site-header .site-nav,.site-header .lockup-by{display:none}
+ .site-header .lockup-word,.phone-actions a{display:flex;align-items:center;min-height:46px}
+ .phone-actions{display:flex;gap:24px;align-items:center}
+ .phone-actions a[aria-current]{color:var(--sage);text-decoration:underline;text-underline-offset:5px}
+ .site-header .lockup-name{font-size:18px}
+ body .site-header.retired,body .site-header.screening{transform:none!important}
+ body .contents-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;border-bottom:1px solid var(--line)}
+ .contents-toggle:after{content:"+";font-size:24px}
+ .contents-toggle[aria-expanded=true]:after{content:"−"}
+ .contents-toggle[aria-expanded=false]+#contents{display:none}
+ .manual.shell{padding-top:8px}
+ #contents{padding-top:12px}
+ #contents a{padding-block:14px}
+ .code .copy,.pill button,.sdk-tabs button,.transport button,.print figcaption button{min-height:44px;min-width:44px}
+ .site-footer .footer-main nav a{display:flex;align-items:center;min-height:38px}
+ .site-footer .footer-main nav{gap:0}
+ .site-footer .return{margin-bottom:6px}
+ .site-footer .footer-main{padding-block:12px}
+ .site-footer .last-print{min-height:0}
+ .invites a,.agent-setup summary{padding-block:12px}
+ .payment .film-controls input{height:44px}
+ .exposure input{height:44px;touch-action:pan-y}
+}
+@media(max-width:699px) and (max-height:650px){.site-footer .footer-main nav a{min-height:30px}}
+@media(max-height:500px){.site-footer .footer-main nav a{min-height:24px}}
+@media(max-width:820px){.site-footer{height:calc(100dvh - var(--header));min-height:0;grid-template-rows:minmax(110px,1fr) auto}}

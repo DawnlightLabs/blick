@@ -9,6 +9,8 @@ import "../styles/docs.css";
   <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"TechArticle",headline:"Blick documentation",url:base+"/docs",author:{"@type":"Organization",name:"Dawnlight Labs"},about:{"@type":"SoftwareApplication",name:"blick-sdk",softwareVersion:"1.0.0",applicationCategory:"DeveloperApplication",operatingSystem:"Windows, macOS, Linux"}})} />
   <div class="manual shell">
     <aside class="directory">
+      <button class="contents-toggle" aria-expanded="false" aria-controls="contents">On this page</button>
+      <div id="contents">
       <label for="find">Find in docs</label>
       <input type="search" id="find" autocomplete="off" placeholder="Search tools, commands…" />
       <nav aria-label="Documentation">
@@ -17,6 +19,7 @@ import "../styles/docs.css";
       </nav>
       <p role="status" hidden>No matches. Try “sheet” or “screen”.</p>
       <div class="exports"><a href="/docs.md">Markdown ↗</a><a href="/llms.txt">Agent index ↗</a></div>
+      </div>
     </aside>
     <article class="guide">
       <header id="agent">
@@ -40,6 +43,9 @@ import "../styles/docs.css";
   </div>
 </Site>
 <script>
+  const toggle=document.querySelector<HTMLButtonElement>(".contents-toggle")!;
+  toggle.onclick=()=>toggle.setAttribute("aria-expanded",String(toggle.getAttribute("aria-expanded")!=="true"));
+  document.querySelectorAll("#contents a").forEach(link=>link.addEventListener("click",()=>{toggle.setAttribute("aria-expanded","false");input.blur()}));
   const input=document.querySelector<HTMLInputElement>("#find")!;
   const links=Array.from(document.querySelectorAll<HTMLAnchorElement>(".directory nav a"));
   const sections=links.map(a=>document.getElementById(a.hash.slice(1))!);

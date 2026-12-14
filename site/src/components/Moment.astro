@@ -62,9 +62,10 @@
     .sequence-strip{transform:translateX(calc((.5 - var(--progress)) * 408vw))}
     h2{font-size:11vw}
   }
-  @media(prefers-reduced-motion:reduce),(max-height:490px){
+  @media(prefers-reduced-motion:reduce),(max-height:490px),(max-width:820px){
     .moment,.bench{height:auto}
     .bench{padding-block:65px;gap:36px}
+    .sequence-strip div{width:30vw}
     .script{display:flex;flex-direction:column;gap:48px}
     article.current,article,.sequence-strip,.sequence-strip div{animation:none;transform:none;opacity:1;scale:1;pointer-events:auto}
     .transport-line{display:none}
